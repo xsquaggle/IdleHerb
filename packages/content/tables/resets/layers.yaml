@@ -61,6 +61,7 @@
     - { step: respec, count: 1 }
     - { step: chest, chest: chest.golden, first: chest.crystal, every: { n: 5, chest: chest.starlight } }
     - { step: heirloomPick, count: 1, onlyFirst: true }
+    - { step: crownHeads }                     # GDD 14.5; does nothing while HEAD_CROWN_TIERUPS is 0
   resets:
     save: [compost, compostShop, records, focus, combo, visitors]
     world: [era, run, lock]

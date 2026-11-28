@@ -52,6 +52,8 @@ interface ResetContext {
   runSeconds: number;
   /** How many times the layer has been taken, this one included. */
   n: number;
+  /** Worlds whose Head the crownHeads grant crowned, announced after the reset event. */
+  crowned: number[];
 }
 
 export interface GameOptions {
@@ -2073,7 +2075,7 @@ export class Game {
     const l = this.layer(id)!;
     const s = this.state;
     const gained = this.layerPending(id, w);
-    const ctx: ResetContext = { w, gained, eraBefore: s.compostEra, runSeconds: s.time - s.worlds[w]!.runStartedAt, n: 0 };
+    const ctx: ResetContext = { w, gained, eraBefore: s.compostEra, runSeconds: s.time - s.worlds[w]!.runStartedAt, n: 0, crowned: [] };
     for (const c of l.claim) this.addLayerCounter(c, w, gained);
     for (const t of l.tally) this.addTally(t, w);
     ctx.n = this.layerTally(l.times, w);
@@ -2083,6 +2085,7 @@ export class Game {
     for (const i of worlds) for (const step of l.resets.world) this.worldStep(step, i);
     this.invalidate();
     this.emit({ type: 'reset', layer: l.id, world: w, gained, n: ctx.n, runSeconds: ctx.runSeconds });
+    for (const cw of ctx.crowned) this.emit({ type: 'crowned', world: cw });
     return true;
   }
 
@@ -2162,6 +2165,16 @@ export class Game {
         return;
       case 'heirloomPick':
         s.heirloomPicks += g.count ?? 1;
+        return;
+      case 'crownHeads':
+        // Design 0.5 (GDD 14.5): a world with its 10th star has its Head crowned at this Festival.
+        if (t.HEAD_CROWN_TIERUPS <= 0) return;
+        s.worlds.forEach((ws, w) => {
+          if (!ws.crowned && ws.stars >= this.content.worlds[w]!.mastery.length) {
+            ws.crowned = true;
+            ctx.crowned.push(w);
+          }
+        });
         return;
     }
   }

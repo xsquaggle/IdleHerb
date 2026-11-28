@@ -17,7 +17,7 @@ export const LAYER_COUNTERS = ['world.lifetime', 'world.claimed', 'compost', 'co
 /** Counts of how often something happened, raised by one per reset. */
 export const LAYER_TALLIES = ['world.replantsEra', 'world.replantsEver', 'replants', 'festivals'] as const;
 /** What a reset can give. */
-export const GRANT_STEPS = ['compostRecordXp', 'replantChest', 'respec', 'chest', 'heirloomPick'] as const;
+export const GRANT_STEPS = ['compostRecordXp', 'replantChest', 'respec', 'chest', 'heirloomPick', 'crownHeads'] as const;
 /** World columns a gain can be scaled by, and global stats it can be multiplied by. */
 export const GAIN_SCALES = ['compostK'] as const;
 export const GAIN_STATS = ['compostGain'] as const;
