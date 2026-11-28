@@ -219,13 +219,13 @@ export class FloorView extends Container {
     // 7. UI plate.
     this.addChild(this.plate);
     this.nameText = new PixelText(F.body, floorName(0, index), { outline: true, color: C.white });
-    this.nameText.position.set(19, 10);
+    this.nameText.position.set(19, 6);
     this.levelText = new PixelText(F.body, '', { outline: true, color: C['gold-4'] });
-    this.levelText.position.set(19, 24);
-    this.rateText = new PixelText(F.small, '', { outline: true, color: C['cream-4'] });
-    this.rateText.position.set(19, 39);
+    this.levelText.position.set(19, 22);
+    this.rateText = new PixelText(F.body, '', { outline: true, color: C['cream-4'] });
+    this.rateText.position.set(19, 38);
     this.plate.addChild(this.plantIcons);
-    this.plantIcons.position.set(19, 48);
+    this.plantIcons.position.set(19, 56);
 
     this.bar = new Bar(336, 7, C['leaf-4'], C['leaf-5']);
     this.bar.position.set(12, 112);

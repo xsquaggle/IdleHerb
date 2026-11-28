@@ -42,7 +42,7 @@ async function boot(): Promise<void> {
   setBoot('Sprouting…');
   const [big, body, small] = await Promise.all([
     loadPixelFont({ id: 'big', family: 'Jersey10', url: jersey, size: 20, threshold: 110 }),
-    loadPixelFont({ id: 'body', family: 'Jersey10', url: jersey, size: 16, threshold: 110 }),
+    loadPixelFont({ id: 'body', family: 'Jersey10', url: jersey, size: 20, threshold: 110 }),
     loadPixelFont({ id: 'small', family: 'Tiny5', url: tiny5, size: 8, threshold: 110 }),
   ]);
   F.big = big;
