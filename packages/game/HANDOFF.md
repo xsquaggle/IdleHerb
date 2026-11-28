@@ -48,8 +48,19 @@ Debug bridge in the browser console: `__sprout.game` (the core), `__sprout.give(
 
 Nothing. PR #12 (design 0.4 in the tables, Auto-Gardener switches per floor) is merged in: the bundle loads the plain tables, and the simulator's 14-day active and 10-day idle runs are identical to PR #12's own. A Windows smoke run failed once at the second launch (the game did not start within 60 s) on a commit that changed no game code; the same test passes here on the Linux build, and the smoke test now prints the page state, the page console and the shell's output, with a screenshot, if a launch stalls again.
 
+Lawson's playtest notes of 2026-11-28 (screenshot with circles, 10:35 AM ET). Fixed the same day, usage near the limit:
+- The Coins counter widened and garbled as coins landed: interrupted `pop()` calls kept the squashed scale as their new base. Fixed in `engine/ui.ts`.
+- Unreadable blocky text: Jersey 10 only lands on whole pixels at 20 px, so body text now draws at 20 px, and the floor stats line uses it with an outline.
+
 ## Next
 
+0. **The decorated, rewarding UI rework (Lawson's ask, next session, Fable).** Lawson: "Some text ... looks too plain, flat out. The UI needs to be highly decorated and feel more rewarding and more useful when you're spending money and buying upgrades." They circled the plain grey and green buy buttons and the floor name label. Scope:
+   - Buy and hire buttons: framed wood and brass, a coin icon, "Level up" with the levels it buys (x1, x10, Max), the gain it adds (+income), a shine sweep and glow when affordable, a clear locked look when not.
+   - Purchase feel: coin burst from the button to the floor, number pop of the new income, a small sound sting, a milestone bar that fills toward the next x2.
+   - Floor name on a hanging wooden sign or banner instead of bare outlined text; level as a badge.
+   - The Coins chip framed with ornaments and the per-second rate in its own pill; the quest card on a parchment scroll with a reward shown.
+   - The "Lv" gold label is low contrast on the light World 1 walls; give it a badge.
+   - Use the art in `art/ui/` and the style bible's UI section (docs/art); ask the art thread for a UI kit batch if pieces are missing.
 1. Manager ability buttons (keys 1 to 4 and tap buttons), then the screenshot tour and the crispness test of docs/tech/08.
 2. Phase 2 per ROADMAP once Lawson has played the slice.
 
