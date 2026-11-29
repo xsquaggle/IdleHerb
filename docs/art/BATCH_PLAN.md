@@ -22,6 +22,7 @@ This page says which batch makes which art, so that nothing the launch needs is 
 | 3 | Loomington rooms and collection | 17 | Written 2026-11-26 as [ASSET_BATCH_03.md](ASSET_BATCH_03.md) and sent to Lawson as one master file. All 17 back on 2026-11-27, no redo, cleaned the same morning. **Done** |
 | 4 | Loomington cast, managers, weekend events, and the five new top rarities | 19 | Written 2026-11-27 as [ASSET_BATCH_04.md](ASSET_BATCH_04.md) and sent to Lawson in two parts. Revision 2 (2026-11-28) rewrote images 16 to 19 for Lawson's eleven-tier ladder; revision 3 (2026-11-29) fixed three Part 1 lines after the art audit (images 1 to 9 and 12). Every image states its size in art pixels. Part 1 back 2026-11-29 (image 12 redone), Part 2 back the same afternoon, no other redo; all cleaned the same day. **Done** |
 | 5 | Floor Improvements for Thymeford, the four top Sprouts, and fishing | 13 | Written 2026-11-29 as [ASSET_BATCH_05.md](ASSET_BATCH_05.md), after style bible v1.9 set the sizes, and sent to Lawson in two parts. Waiting for the images |
+| 5B | The arrivals kit (design 0.6): the chest stage, bar and widget icons, Pip with the seed packet and the arrival sprout, the compost heap and the Season ornament, feature card pictures, entrance props | 6 | Written 2026-11-29 as [ASSET_BATCH_05B.md](ASSET_BATCH_05B.md), after style bible v2.0, and sent to Lawson as one master file. Waiting for the images |
 | 6 | The daily rhythm, digging and the Workbench | 11 | Planned |
 | 7 | Mining, Full Bloom and the five top chests | 13 | Planned |
 | 8 | Style and achievement badges | 14 | Planned |
@@ -32,7 +33,7 @@ This page says which batch makes which art, so that nothing the launch needs is 
 | 13 | The other launch fishing and digging spots, and the four new heirloom sets | 10 | Planned |
 | 14 | Floor Improvements for Loomington, Papaya Cay and Mount Mitten | 12 | Planned |
 
-That is about **194 images after Batch 1**: 63 made (Batches 2 to 4) and about 131 to go, 73 of them for design 0.5. Mount Mitten, the fourth launch world, is Batches 11 and 12: about 29 images.
+That is about **200 images after Batch 1**: 63 made (Batches 2 to 4) and about 137 to go, 73 of them for design 0.5 and 6 for design 0.6. Mount Mitten, the fourth launch world, is Batches 11 and 12: about 29 images.
 
 **Managers.** On 2026-11-25 Lawson chose one fixed manager per floor instead of manager cards for any floor. Design version 0.3 (merged 2026-11-26) carries it out: 50 managers, one per floor, 34 at launch. Twelve are pictured in B5 and B21 and 22 are new. A manager belongs to one room, so it is drawn at work there, with four poses (style bible section 10). The ten World 1 managers are Batch 2, round 8. Each later world gets three manager sheets in its cast batch: floors 1 to 3, floors 4 to 6, and the two top floors. The manager rows below follow version 0.3.
 
@@ -100,7 +101,7 @@ Written 2026-11-27 as [ASSET_BATCH_04.md](ASSET_BATCH_04.md) (19 images in 6 rou
 | 2 | 4 | Worker sheets for floors 5 to 8. The bistro's second cook is from v2 floor 08; its first is new, because its manager Barley Biggs is a moustached chef too |
 | 3 | 5 | Managers of Loomington: Bram Applewhite, Olive Ledger and Tansy Treadle; Kit Foldaway, Barley Biggs and Hazel Thimble; Bjorn Barrow and Madame Loom (Head). Bram, Olive and Barley are redrawn from B5 and B21, Barley with a wooden spoon instead of the mortar. Then Baron Fauxliage (nine poses and expressions) and Mayor Thyme crowning a Head (four poses) |
 | 4 | 2 | Weekend events. First image: four event emblems (Herb Fair, Night Market, Hemp Harvest Home, Blossom Parade). The Fair Tickets icon is in Batch 2. Second image: fair-stall dressing for World 1 rooms 1 to 5 (one garland per event, awning, prize table, ticket booth, pennant pole) |
-| 5 | 4 | The five new top rarities: card frames for Mythic, Godly and Ungodly, then Holy and Grailed; five badges and the Godly crown; five reveal bursts. The Full Bloom bud is held until design 0.5 says where a card's rise to a new tier is shown, and the Mythic plant forms are dropped (Mythic now sits below Exotic, and a card that rises keeps its own picture) |
+| 5 | 4 | The five new top rarities: card frames for Mythic, Godly and Ungodly, then Holy and Grailed; five badges and the Godly crown; five reveal bursts. The Full Bloom blossom is held until design 0.5 says where a card's rise to a new tier is shown, and the Mythic plant forms are dropped (Mythic now sits below Exotic, and a card that rises keeps its own picture) |
 
 The Hemp Harvest Home emblem is a sheaf tied with rope. It never shows a leaf.
 
@@ -121,6 +122,21 @@ For Phase 2b steps 1 to 3 (ROADMAP section 3; EXPANSION 4.4, 5 and 6.1 to 6.3). 
 Fishing is catch and release: every fish is shown swimming, measured or waved off, never on a plate or a hook.
 
 As written (2026-11-29): the prompts run in this order: Improvements (images 1 to 5), Sprouts (6), the Millpond scene and its pieces (7, 8), rods with the bobber, splash and ripple frames (9), fish (10), Otis in six poses (11: sitting, blink, cast, reel, cheer, letting a fish go) and the Tackle Boxes (12, 13). The "Bite!" pop and the hold ring are drawn by hand as UI, because the word is game text. Sizes are in style bible v1.9, sections 3 and 13.
+
+## Batch 5B: the arrivals kit (design 0.6)
+
+Design 0.6 (`docs/design/ARRIVALS.md`, section 12.3) shows every feature to the player one at a time, and the Phase 1 build needs its art before Batch 6's content. It is Batch 5B, so Batches 6 to 14 keep their numbers. Sizes are in style bible v2.0, section 3.
+
+| # | Images | Contents |
+|---|---|---|
+| 1 | 1 | The chest stage: back drape, two curtain swags, stage floor, valance, lantern garland and rug, built around the view at the 2× push-in (bible section 15). Not on ARRIVALS' list, but its section 9.2 asks for a stage, and the chest fix is in Phase 1 now |
+| 2 | 1 | Bar and widget icons at 32 and 24: the Map signpost, the chest pile, the Morning Basket empty and full, the buy dial, the Gem Shop, the Seasons wheel and the Seedling |
+| 3 | 1 | Pip holding the seed packet (three poses), the packet, the seed in four turning frames, the shoot in five frames and the leaf burst in four |
+| 4 | 1 | The compost heap in five stages at 64×48 and at 32×32, and the "Season" title ornament |
+| 5 | 1 | Feature card pictures (108×100) for Managers, Plants, Goals, Trophies, Skills, Replant, Research, Heirlooms and the Map |
+| 6 | 1 | The entrance props: parcel shelf, noticeboard, seed cabinet, trophy shelf, attic lamp and signpost. They can ship after the rest |
+
+Not prompted: the sprout arrow, spotlight ring, ribbons, badges and panels (hand-built UI, bible section 16), the fireflies (hand-made particles), and dusk, night and dawn (band tables and tints, bible section 14; a strip follows only if the tint does not read).
 
 ## Batch 6: The daily rhythm, digging and the Workbench
 
@@ -152,7 +168,7 @@ For Phase 2b step 6, and the chests of step 9 (EXPANSION 3, 4.3 and 6.5).
 | 4 | 1 | The Gnome Crew, three garden gnomes: idle, strike and cheer |
 | 5 | 1 | The eleven ores, 48×48: Pebble to Grailstone |
 | 6 | 2 | Geodes in eleven tiers, closed and popped open |
-| 7 | 1 | The Full Bloom bud: four frames of a bud opening on the Pollination Bench while a plant's tier-up job runs. The plant keeps its own picture; the bud is the bench's |
+| 7 | 1 | The Full Bloom blossom: four frames of a blossom opening on the Pollination Bench while a plant's tier-up job runs. The plant keeps its own picture; the blossom is the bench's. Never called a "bud" (GDD 2.3) |
 | 8 | 3 | The Prism, Sunburst, Eclipse, Pearl and Grail Chests, 96×80, base and lid in the four opening steps of the Batch 1 chests, each in its tier's look |
 
 Words in the prompts follow EXPANSION 14: rocks break, split or pop open and are mined with picks, hammers and carts, never blasted, and nothing cracks.
