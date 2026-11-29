@@ -781,7 +781,9 @@ def rarity_kit():
         mf = manifest(rel)
         if not mf:
             continue
-        done = mf.get('frames') or mf.get('emblems') or mf.get('bursts')
+        key = next(k for k in ('frames', 'emblems', 'bursts') if k in mf)
+        mf[key] = {r: mf[key][r] for r in LADDER if r in mf[key]}   # listed in ladder order, like order
+        done = mf[key]
         mf['order'] = [r for r in LADDER if r in done]
         mf['to_come'] = [r for r in LADDER if r not in done]
         if rel.startswith('effects') and not mf['to_come']:

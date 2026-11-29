@@ -66,15 +66,6 @@
     "legendary_coins_04_scatter_48.png"
    ]
   },
-  "exotic": {
-   "what": "prism_shards",
-   "frames": [
-    "exotic_prism_shards_01_start_48.png",
-    "exotic_prism_shards_02_expand_48.png",
-    "exotic_prism_shards_03_peak_48.png",
-    "exotic_prism_shards_04_scatter_48.png"
-   ]
-  },
   "mythic": {
    "what": "aurora_petals",
    "frames": [
@@ -90,6 +81,15 @@
    "origin": [
     32,
     32
+   ]
+  },
+  "exotic": {
+   "what": "prism_shards",
+   "frames": [
+    "exotic_prism_shards_01_start_48.png",
+    "exotic_prism_shards_02_expand_48.png",
+    "exotic_prism_shards_03_peak_48.png",
+    "exotic_prism_shards_04_scatter_48.png"
    ]
   },
   "godly": {

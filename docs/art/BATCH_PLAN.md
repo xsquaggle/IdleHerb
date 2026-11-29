@@ -2,13 +2,14 @@
 
 Part of the [Style Bible](STYLE_BIBLE.md). Owner: Art Director.
 
-This page says which batch makes which art, so that nothing the launch needs is forgotten and nobody is asked for the same image twice. It follows the game design document, version 0.5 (on main), which plans **four worlds at launch**: Thymeford, Loomington, Papaya Cay and Mount Mitten, and six worlds in all. Its new art families (fishing, digging, mining, floor kits, cosmetics) get their own batches after Batch 4; see design 0.5's `EXPANSION.md` section 15.3 and `ROADMAP.md` section 5. A renamed row changes a label in a prompt, not this plan.
+This page says which batch makes which art, so that nothing the launch needs is forgotten and nobody is asked for the same image twice. It follows the game design document, version 0.5 (on main), which plans **four worlds at launch**: Thymeford, Loomington, Papaya Cay and Mount Mitten, and six worlds in all. Its new art families (fishing, digging, mining, floor kits, cosmetics) are Batches 5 to 8, 13 and 14, from design 0.5's `EXPANSION.md` section 15.3 in the order of `ROADMAP.md` sections 3 and 5. A renamed row changes a label in a prompt, not this plan.
 
 ## How the plan works
 
 - A batch is 10 to 20 images that Lawson generates in ChatGPT from a prompt file like [ASSET_BATCH_01.md](ASSET_BATCH_01.md).
 - **Batches 1 to 4 are written** ([ASSET_BATCH_02.md](ASSET_BATCH_02.md) and [ASSET_BATCH_03.md](ASSET_BATCH_03.md) since 2026-11-26, [ASSET_BATCH_04.md](ASSET_BATCH_04.md) since 2026-11-27). Each later batch becomes a prompt file once the batch before it has been checked, because the results show what to ask for next. The image counts below are estimates.
-- The order follows what a player sees first.
+- The order follows what the build needs next (ROADMAP sections 3 and 5). The long-game systems of Phase 2b come before the content of Phase 3, so their batches (5 to 8) come before the last two launch worlds (9 to 12). Until 2026-11-29 the world batches were numbered 5 to 8; ROADMAP section 5 still calls them that. Inside a batch, what a player sees first comes first.
+- Before a batch's prompts are written, its screen layouts and sizes are agreed with the build thread and its names taken from the Writer. Until the Writer's names arrive, the first-pass names in EXPANSION are used; a renamed row changes a label, not a picture.
 - Every prompt carries the fixed style suffix v1 and, where hemp appears, a hemp guard. Nothing on this page changes the look.
 - Each batch keeps a few places free for redos of the batch before it.
 
@@ -20,12 +21,18 @@ This page says which batch makes which art, so that nothing the launch needs is 
 | 2 | Finish World 1, the rarity reveal kit and the World 1 managers | 27 | Written 2026-11-26, with Lawson. Prompts 1 to 23 back and cleaned the same day (round 7, the rarity reveal kit, was added after Lawson asked for bigger rare reveals). Round 8 (prompts 24 to 27, the ten World 1 managers) added that evening, once design 0.3 merged, and back and cleaned the same night (sheets 26 and 27 redone at the right size). **Done** |
 | 3 | Loomington rooms and collection | 17 | Written 2026-11-26 as [ASSET_BATCH_03.md](ASSET_BATCH_03.md) and sent to Lawson as one master file. All 17 back on 2026-11-27, no redo, cleaned the same morning. **Done** |
 | 4 | Loomington cast, managers, weekend events, and the five new top rarities | 19 | Written 2026-11-27 as [ASSET_BATCH_04.md](ASSET_BATCH_04.md) and sent to Lawson in two parts. Revision 2 (2026-11-28) rewrote images 16 to 19 for Lawson's eleven-tier ladder; revision 3 (2026-11-29) fixed three Part 1 lines after the art audit (images 1 to 9 and 12). Every image states its size in art pixels. Part 1 back 2026-11-29 (image 12 redone), Part 2 back the same afternoon, no other redo; all cleaned the same day. **Done** |
-| 5 | Papaya Cay rooms | 16 | Planned |
-| 6 | Papaya Cay cast and managers | 13 | Planned |
-| 7 | Mount Mitten rooms | 16 | Planned |
-| 8 | Mount Mitten cast and managers | 13 | Planned |
+| 5 | Floor Improvements for Thymeford, the four top Sprouts, and fishing | 13 | Planned. Next to write |
+| 6 | The daily rhythm, digging and the Workbench | 11 | Planned |
+| 7 | Mining, Full Bloom and the five top chests | 13 | Planned |
+| 8 | Style and achievement badges | 14 | Planned |
+| 9 | Papaya Cay rooms | 16 | Planned (was Batch 5) |
+| 10 | Papaya Cay cast and managers | 13 | Planned (was Batch 6) |
+| 11 | Mount Mitten rooms | 16 | Planned (was Batch 7) |
+| 12 | Mount Mitten cast and managers | 13 | Planned (was Batch 8) |
+| 13 | The other launch fishing and digging spots, and the four new heirloom sets | 10 | Planned |
+| 14 | Floor Improvements for Loomington, Papaya Cay and Mount Mitten | 12 | Planned |
 
-That is about **118 images after Batch 1**. Mount Mitten, the fourth launch world, is Batches 7 and 8: about 29 images.
+That is about **194 images after Batch 1**: 63 made (Batches 2 to 4) and about 131 to go, 73 of them for design 0.5. Mount Mitten, the fourth launch world, is Batches 11 and 12: about 29 images.
 
 **Managers.** On 2026-11-25 Lawson chose one fixed manager per floor instead of manager cards for any floor. Design version 0.3 (merged 2026-11-26) carries it out: 50 managers, one per floor, 34 at launch. Twelve are pictured in B5 and B21 and 22 are new. A manager belongs to one room, so it is drawn at work there, with four poses (style bible section 10). The ten World 1 managers are Batch 2, round 8. Each later world gets three manager sheets in its cast batch: floors 1 to 3, floors 4 to 6, and the two top floors. The manager rows below follow version 0.3.
 
@@ -42,7 +49,7 @@ That is about **118 images after Batch 1**. Mount Mitten, the fourth launch worl
 | A world background in parallax layers | 2 per world |
 | An icon set | 1 |
 
-**The biggest block is the lead worker sheets:** 31 of the 118 images. Batch 1 prompts 8 to 10, the first three sheets, came back clean: nine frames each, the same character in every frame, and a shared head with body layers. So from Batch 2 on, a worker sheet asks for two workers. That would save about 15 images. Batch 2 puts two workers on every sheet (prompt 10 is the first). If that fails, its fallback sentence splits a sheet in two, and the later batches go back to one worker per sheet. The tables for Batches 3 to 8 below still count one worker per sheet.
+**The biggest block is the lead worker sheets:** 31 of the 118 images. Batch 1 prompts 8 to 10, the first three sheets, came back clean: nine frames each, the same character in every frame, and a shared head with body layers. So from Batch 2 on, a worker sheet asks for two workers. That would save about 15 images. Batch 2 puts two workers on every sheet (prompt 10 is the first). If that fails, its fallback sentence splits a sheet in two, and the later batches go back to one worker per sheet. The tables for Batches 9 to 12 below still count one worker per sheet.
 
 ## Batch 2: Finish World 1
 
@@ -97,7 +104,77 @@ Written 2026-11-27 as [ASSET_BATCH_04.md](ASSET_BATCH_04.md) (19 images in 6 rou
 
 The Hemp Harvest Home emblem is a sheaf tied with rope. It never shows a leaf.
 
-## Batch 5: Papaya Cay rooms
+## Batch 5: Floor Improvements for Thymeford, the four top Sprouts, and fishing
+
+For Phase 2b steps 1 to 3 (ROADMAP section 3; EXPANSION 4.4, 5 and 6.1 to 6.3). The field screen's layout and sizes are agreed with the build thread first.
+
+| # | Images | Contents |
+|---|---|---|
+| 1 | 5 | Floor Improvement props for Thymeford's ten floors, two floors per image, three props per floor: I a small tool or sign, II a second rack or a helper prop, III a showpiece (EXPANSION 5, rule 5; examples in rule 7, names from the Writer). Each prop stands on the floor line in a free spot of its room, and its place goes into that room's `floor.json` |
+| 2 | 1 | The four top Sprouts, 32×32 in two-frame loops: the Godly, Ungodly, Holy and Grailed Sprouts, each the Golden Sprout dressed in its tier's look (bible section 8). The glow and trail of a rolled visitor's tier are drawn by the game |
+| 3 | 2 | The Millpond: the pond, its bank and a little jetty as one diorama with a front layer of reeds, drawn so the later spots can be redressed from it |
+| 4 | 1 | The rod in eleven tiers, the Bamboo Rod to Grailed, all held the same way; the bobber, the splash, the "Bite!" pop and the hold ring |
+| 5 | 1 | Otis the Otter: idle, cast, reel and cheer |
+| 6 | 1 | The Millpond's eleven fish, 48×48, one per tier: Pebble Minnow to Grandpa Gill |
+| 7 | 2 | The Tackle Box in eleven tiers, closed and open: a small chest whose trim follows the tier |
+
+Fishing is catch and release: every fish is shown swimming, measured or waved off, never on a plate or a hook.
+
+## Batch 6: The daily rhythm, digging and the Workbench
+
+For Phase 2b steps 4 and 5 (EXPANSION 6.4, 9.2, 11.1 and 11.2).
+
+| # | Images | Contents |
+|---|---|---|
+| 1 | 1 | Garden Diary covers for the eleven volumes, I to XI, one per tier (each cover is also a Wardrobe item) |
+| 2 | 1 | Season Almanac covers for the first two seasons, Spring Seedlings and Kite Festival. Later seasons' covers come with their seasons |
+| 3 | 2 | The Old Allotments in Loomington: the dig patch as a diorama, and the tile states (untouched soil, three stages of digging, an emptied tile, the sparkle hint) |
+| 4 | 1 | The spade in eleven tiers |
+| 5 | 1 | Digby the Mole: idle, dig, pop up and cheer |
+| 6 | 1 | The Old Allotments' eleven finds, 48×48: Odd Button to the Grail Trowel |
+| 7 | 2 | The Buried Chest in eleven tiers, closed and open |
+| 8 | 1 | The Workbench, where heirlooms, tools and helpers tier up |
+| 9 | 1 | The seven Garden Treats, 48×48: Sunshine Jar, Rain Cloud in a Bottle, Golden Seed, Bait Bucket, Spare Spade, Gnome Snacks, Time Capsule. A Treat's tier shows by its frame and pips, not by a new drawing |
+
+The Baron's Challenges use the Baron's Batch 4 poses and a board drawn by hand with the UI kit.
+
+## Batch 7: Mining, Full Bloom and the five top chests
+
+For Phase 2b step 6, and the chests of step 9 (EXPANSION 3, 4.3 and 6.5).
+
+| # | Images | Contents |
+|---|---|---|
+| 1 | 1 | The Mitten Mine: the rock face with six rock places, timber props, carts and lanterns |
+| 2 | 3 | Rocks in eleven tiers, four tiers per image, each whole, split and broken open. A rock shows its tier by colour. A depth that is not open yet is a silhouette made by the game |
+| 3 | 1 | The pickaxe in eleven tiers |
+| 4 | 1 | The Gnome Crew, three garden gnomes: idle, strike and cheer |
+| 5 | 1 | The eleven ores, 48×48: Pebble to Grailstone |
+| 6 | 2 | Geodes in eleven tiers, closed and popped open |
+| 7 | 1 | The Full Bloom bud: four frames of a bud opening on the Pollination Bench while a plant's tier-up job runs. The plant keeps its own picture; the bud is the bench's |
+| 8 | 3 | The Prism, Sunburst, Eclipse, Pearl and Grail Chests, 96×80, base and lid in the four opening steps of the Batch 1 chests, each in its tier's look |
+
+Words in the prompts follow EXPANSION 14: rocks break, split or pop open and are mined with picks, hammers and carts, never blasted, and nothing cracks.
+
+## Batch 8: Style and achievement badges
+
+For Phase 2b steps 7 and 9 (EXPANSION 10 and 12.1).
+
+| # | Images | Contents |
+|---|---|---|
+| 1 | 4 | Tower skins: Autumn Lanterns, Spring Blossom, Frost Fair Lights and Kite Day, each a roof, frame trim and sky that lie over the tower pieces |
+| 2 | 1 | Pip outfits, six, on Pip's standing pose |
+| 3 | 1 | The hat kit: twelve hats drawn to sit on the shared head anchor of the managers and workers |
+| 4 | 1 | Tap trail shapes, six, rebuilt by hand as small particle sprites (bible: effects are hand-built) |
+| 5 | 1 | Chest skins, four, shown on the Wooden Crate |
+| 6 | 1 | Card backs, six |
+| 7 | 1 | Golden Sprout costumes, six |
+| 8 | 1 | The four weekend event banners. A banner's tier shows by its trim, laid over by the game |
+| 9 | 1 | Achievement badge rims in eleven tiers, 48×48 |
+| 10 | 2 | The 30 achievement family signs, fifteen per image, drawn to sit inside any rim |
+
+The first outfit sets match their tower skins (for example Autumn Lanterns: the skin, a tap trail, a Pip outfit and a chest skin). Bumper bursts are effects and are made by hand.
+
+## Batch 9: Papaya Cay rooms (was Batch 5)
 
 | # | Images | Contents |
 |---|---|---|
@@ -107,7 +184,7 @@ The Hemp Harvest Home emblem is a sheaf tied with rope. It never shows a leaf.
 | 4 | 1 | Plant cards: Golden Chamomile, Elfin Thyme, Clockwork Thyme |
 | 5 | 1 | Four weather signs: sunshine, rain, breeze, rainbow. The Shells icon is in Batch 2 |
 
-## Batch 6: Papaya Cay cast and managers
+## Batch 10: Papaya Cay cast and managers (was Batch 6)
 
 | # | Images | Contents |
 |---|---|---|
@@ -115,7 +192,7 @@ The Hemp Harvest Home emblem is a sheaf tied with rope. It never shows a leaf.
 | 2 | 2 | Second workers on short sheets |
 | 3 | 3 | Managers of Papaya Cay: Sandy Tidewell, Marigold Mayhew and Marina Bolt; Ned Knotwell, Professor Thistlewick and The Amazing Marrow; Pepper Finch and Skipper Papaya (Head). Sandy is redrawn from B5 |
 
-## Batch 7: Mount Mitten rooms
+## Batch 11: Mount Mitten rooms (was Batch 7)
 
 The look of this world is fixed in the style bible, section 7.
 
@@ -129,7 +206,7 @@ The look of this world is fixed in the style bible, section 7.
 
 Fire is drawn only in a hearth or closed stove in the herb rooms. The two hemp rooms have a closed tiled stove with no visible flame, and no chimney has a smoke plume.
 
-## Batch 8: Mount Mitten cast and managers
+## Batch 12: Mount Mitten cast and managers (was Batch 8)
 
 | # | Images | Contents |
 |---|---|---|
@@ -141,22 +218,45 @@ Fire is drawn only in a hearth or closed stove in the herb rooms. The two hemp r
 
 The places left over in this batch are for redos before launch.
 
+## Batch 13: The other launch spots and the four new heirloom sets
+
+For Phase 3 (ROADMAP section 3; EXPANSION 6.3, 6.4, 6.7 and 9.1). Written after Batches 9 and 11, because the spots take their worlds' looks.
+
+| # | Images | Contents |
+|---|---|---|
+| 1 | 3 | Fishing spots redressed from the Millpond: Loomington's Old Canal, Papaya Cay's Lagoon and Mount Mitten's Ice Hole |
+| 2 | 3 | Their fish, eleven per spot, 48×48 |
+| 3 | 2 | Papaya Cay's Dunes, redressed from the Old Allotments, and its eleven finds |
+| 4 | 1 | The twelve pieces of the four new heirloom sets: Angler's Luck, Treasure Hunter, Deep Delver and County Fair |
+| 5 | 1 | The Museum in Thymeford: display cases and the wall for record fish |
+
+## Batch 14: Floor Improvements for Loomington, Papaya Cay and Mount Mitten
+
+For Phase 3. 72 props, three for each of the 24 floors, two floors per image: about 12 images. Each world's part is written once its rooms are cleaned (Batches 3, 9 and 11), so the props fit the rooms.
+
 ## Launch check
 
 Every "new for launch" count in the design document's section 13 has a batch.
 
 | Content | New for launch | Where |
 |---|---|---|
-| Rooms | 24 | Batch 1 (1), Batch 3 (7), Batch 5 (8), Batch 7 (8) |
-| Managers | 22 new, and the 12 pictured ones redrawn with poses (design 0.3) | Batch 2 round 8 (World 1, ten), Batch 4 (Loomington, eight), Batch 6 (Papaya Cay, eight), Batch 8 (Mount Mitten, eight) |
-| Plants | 29 | Batch 1 (6 hemp), Batch 2 (13), Batch 3 (7), Batch 5 (3) |
+| Rooms | 24 | Batch 1 (1), Batch 3 (7), Batch 9 (8), Batch 11 (8) |
+| Managers | 22 new, and the 12 pictured ones redrawn with poses (design 0.3) | Batch 2 round 8 (World 1, ten), Batch 4 (Loomington, eight), Batch 10 (Papaya Cay, eight), Batch 12 (Mount Mitten, eight) |
+| Plants | 29 | Batch 1 (6 hemp), Batch 2 (13), Batch 3 (7), Batch 9 (3) |
 | Heirlooms | 6, and 1 redraw | Batch 3 |
 | Visitors | 6 | Batch 2 |
-| World backgrounds | 1 new, 2 drawn again as layers | Batch 7, and Batches 3 and 5 |
+| World backgrounds | 1 new, 2 drawn again as layers | Batch 11, and Batches 3 and 9 |
 | Currency icons | 6 | Batch 2 (all six) |
 | Story characters | 2 | Batch 2 (Pip), Batch 4 (Baron Fauxliage) |
-| Chests | 4 more tiers | Batch 2 (round 7), done |
+| Chests | 4 more tiers, then 5 above them (design 0.5) | Batch 2 (round 7), done; the Prism, Sunburst, Eclipse, Pearl and Grail Chests in Batch 7 |
 | Rarity kit | 11 emblems, 11 card frames, 11 bursts | Batch 2 (round 7), done for Common to Legendary and Exotic. Mythic, Godly, Ungodly, Holy and Grailed: Batch 4 round 5 (revision 2), with the Godly crown, done. A card that rises a tier keeps its picture and takes the new frame, emblem and glow; a Godly Head wears the crown, placed by hand |
+| Floor Improvements (design 0.5) | 102 props, three for each of 34 floors | Batch 5 (Thymeford, 30), Batch 14 (the other three worlds, 72) |
+| Field activities (design 0.5) | 4 fishing spots, 2 digging spots, the Mitten Mine; 44 fish, 22 finds, 11 ores, Geodes, rocks, Tackle Boxes and Buried Chests in eleven tiers; three tools in eleven tiers; Otis, Digby and the Gnome Crew | Batches 5, 6 and 7 (first spot of each), Batch 13 (the rest) |
+| Daily rhythm and Treats (design 0.5) | 11 Diary covers, Almanac covers, 7 Garden Treats, the Workbench | Batch 6 |
+| Style (design 0.5) | Four tower skins and their outfit sets, Pip outfits, hats, tap trails, chest skins, card backs, Sprout costumes, event banners | Batch 8 |
+| Achievement badges (design 0.5) | 30 families in eleven tiers, from 11 rims and 30 signs | Batch 8 |
+| Heirlooms (design 0.5) | 12 for four new sets | Batch 13 |
+| Top visitors (design 0.5) | Godly, Ungodly, Holy and Grailed Sprouts | Batch 5 |
 
 ## Made by hand, with no prompt
 
@@ -168,4 +268,4 @@ These already exist and get a new prompt only if clean-up falls short: the ten v
 
 ## After launch
 
-The Moon and Nebula Nursery follow the same pattern, about 26 images each: eight rooms with back walls and cast, background layers (the Moon has B27 as a guide), the Moonpennies and Stardust icons, Commander Comet and The Stargardener. Their two exotic herbs, Moonlit Lavender and Starlight Chamomile, are already pictured.
+The Moon and Nebula Nursery follow the same pattern, about 26 images each: eight rooms with back walls and cast, background layers (the Moon has B27 as a guide), the Moonpennies and Stardust icons, Commander Comet and The Stargardener. Their two exotic herbs, Moonlit Lavender and Starlight Chamomile, are already pictured. Design 0.5 adds per update: v1.1, the Hall of Fame wall, its portrait kit and rooftop ornaments; v1.2, the Moon's Crater Pond, Crater Sands and Moon Quarry, redressed from the launch spots; v1.3, the Star Pool, the Asteroid Garden and the Constellation sky.
