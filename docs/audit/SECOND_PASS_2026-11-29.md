@@ -224,6 +224,8 @@ All are designed in ARRIVALS.md. The short list, for whoever reads only this fil
 **Done**
 - This file, and design 0.6: ARRIVALS.md with the matching edits in GDD, EXPANSION, CONTENT, ROADMAP, CHANGES part D and AUDIT section 13.
 - Notes on the audit's items 1 to 5, sent to the Phase 1 build thread.
+- Art PR #21 (the batch plan for design 0.5, Batch 5 and style bible v1.9) checked against the order features arrive, and merged. Its batch order needs no change.
+- The Phase 1 build thread has the pointer to section 5, and the art thread has the arrivals kit list and the style bible asks.
 
 **In progress**
 - Nothing.
