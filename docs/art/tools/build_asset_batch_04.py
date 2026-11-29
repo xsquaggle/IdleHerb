@@ -78,8 +78,8 @@ WALK = ("Row 2, walking to the right, seen from the side: (4) right leg forward,
         "the body, body slightly higher. (6) left leg forward, arms swinging the other way.")
 STAND = ("Row 1: (1) standing relaxed, facing the viewer, smiling. (2) the same standing pose with eyes closed in a "
          "happy blink. (3) ")
-AWAKE = ("Both characters look cheerful and wide awake in every pose. Their hands stay at chest height or lower and "
-         "nothing is held up to a face. Nothing gives off steam, smoke or mist.")
+AWAKE = ("Both characters look cheerful and wide awake in every pose. Anything they hold stays at chest height or lower, "
+         "only the cheering pose raises empty hands, and nothing is held up to a face. Nothing gives off steam, smoke or mist.")
 
 
 def room_ref(what):
@@ -310,8 +310,8 @@ manager_sheet(9, "Managers of Loomington floors 1 to 3: Bram Applewhite, Olive L
      "red ribbon, a sky-blue dress with rolled sleeves, a cream canvas apron with a simple rope knot stitched on its "
      "pocket, a long woven scarf striped cream, red and sky blue, and brown lace-up boots. Her item is a wooden "
      "weaving shuttle wound with cream thread.\n"
-     "(1) standing with the shuttle in one hand, eyes half closed and a small happy closed-mouth smile, as if humming "
-     "to herself. (2) passing the shuttle from one hand to the other at chest height, as if weaving. (3) cheering, the "
+     "(1) standing with the shuttle in one hand, eyes closed in a happy smile, bright and cheerful, as if humming "
+     "a tune to herself. (2) passing the shuttle from one hand to the other at chest height, as if weaving. (3) cheering, the "
      "shuttle held high, one heel kicked up. (4) holding up a long finished strip of striped canvas in both hands at "
      "chest height, beaming with pride."],
     MSTYLE + "The attached lineup of six people on a cream background, with a beekeeper in the middle, shows two of "
@@ -393,8 +393,8 @@ add(12, "Baron Fauxliage, the plastic-plant salesman: poses and expressions", "b
     "proportions in every pose, exactly like the attached animation sheet reference. He is chunky, about two and a "
     "half heads tall. SIZE: draw him about 76 big square pixels tall from his feet to the top of his hat, with wide "
     "empty space around every pose. Feet in each row stand on the same baseline.\n\n"
-    "THE CHARACTER: a tall, thin, dapper salesman in his fifties with pale skin, rosy cheeks, a long nose and a thin "
-    "black moustache curled up at the tips, slicked-back black hair with one grey streak, a lime-green bowler hat with "
+    "THE CHARACTER: a tall, thin, dapper salesman in his fifties with pale skin, rosy cheeks, a round button nose, big "
+    "bushy black eyebrows and a clean-shaven chin with no moustache, slicked-back black hair with one grey streak, a lime-green bowler hat with "
     "a shiny bright pink plastic flower in its band, a loud checked suit in lime green and bubblegum pink, a yellow "
     "bow tie, white spats and shiny black shoes. His item is a too-perfect plastic plant in a shiny bright pink "
     "planter: its leaves are glossy, all exactly alike and an unnaturally bright green, and a small blank price tag "
@@ -689,7 +689,7 @@ if __name__ == '__main__':
     w = L.append
     w("# Production Asset Batch 4: Loomington cast, managers, events and the top rarities")
     w("")
-    w("Part of the [Style Bible](STYLE_BIBLE.md). Batch revision: **2**. Style suffix version: **v1**. Hemp guards "
+    w("Part of the [Style Bible](STYLE_BIBLE.md). Batch revision: **3**. Style suffix version: **v1**. Hemp guards "
       "version: **v1**. Written by `tools/build_asset_batch_04.py`, which copies the suffix and guards word for word "
       "from section 21 of the bible. Never edit this file by hand.")
     w("")
@@ -702,6 +702,12 @@ if __name__ == '__main__':
       "Mythic, Exotic, Godly, Ungodly, Holy, Grailed. Images 1 to 15 are unchanged. Images 16 to 19 are new: they "
       "replace revision 1's Mythic and Godly kit, its Full Bloom bud (held until design 0.5 says where a card's rise "
       "to a new tier is shown) and its Mythic plant forms (dropped, because Mythic now sits below Exotic).")
+    w("")
+    w("**Revision 3** (2026-11-29), from the fresh-eyes audit of the art pull request: the worker sheets (images 1 "
+      "to 8) now say that only the cheering pose raises empty hands; Tansy Treadle (image 9) hums with her eyes "
+      "closed in a happy smile instead of half closed, so the hemp cast stays wide awake; and Baron Fauxliage "
+      "(image 12) has a round button nose, bushy eyebrows and no moustache, so he looks like nobody else. Images 13 "
+      "to 19 are unchanged.")
     w("")
     w("Every sheet carries two workers, as in Batch 2, so the plan's separate \"second worker\" sheets are no longer "
       "needed. **Every image now says its size in art pixels** (\"big square pixels\"): in Batches 2 and 3, sheets "

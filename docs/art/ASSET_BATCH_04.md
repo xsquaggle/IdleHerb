@@ -1,10 +1,12 @@
 # Production Asset Batch 4: Loomington cast, managers, events and the top rarities
 
-Part of the [Style Bible](STYLE_BIBLE.md). Batch revision: **2**. Style suffix version: **v1**. Hemp guards version: **v1**. Written by `tools/build_asset_batch_04.py`, which copies the suffix and guards word for word from section 21 of the bible. Never edit this file by hand.
+Part of the [Style Bible](STYLE_BIBLE.md). Batch revision: **3**. Style suffix version: **v1**. Hemp guards version: **v1**. Written by `tools/build_asset_batch_04.py`, which copies the suffix and guards word for word from section 21 of the bible. Never edit this file by hand.
 
 **19 images in 5 rounds.** They bring Loomington to life: moving sheets for the sixteen workers of its eight rooms, its eight managers, Baron Fauxliage, Mayor Thyme crowning a Head and the weekend events. Then come the frames, badges and bursts of the five new top rarities, Mythic, Godly, Ungodly, Holy and Grailed, and the crown a Godly Head wears.
 
 **Revision 2** (2026-11-28): Lawson set an eleven-rarity ladder: Common, Uncommon, Rare, Epic, Legendary, Mythic, Exotic, Godly, Ungodly, Holy, Grailed. Images 1 to 15 are unchanged. Images 16 to 19 are new: they replace revision 1's Mythic and Godly kit, its Full Bloom bud (held until design 0.5 says where a card's rise to a new tier is shown) and its Mythic plant forms (dropped, because Mythic now sits below Exotic).
+
+**Revision 3** (2026-11-29), from the fresh-eyes audit of the art pull request: the worker sheets (images 1 to 8) now say that only the cheering pose raises empty hands; Tansy Treadle (image 9) hums with her eyes closed in a happy smile instead of half closed, so the hemp cast stays wide awake; and Baron Fauxliage (image 12) has a round button nose, bushy eyebrows and no moustache, so he looks like nobody else. Images 13 to 19 are unchanged.
 
 Every sheet carries two workers, as in Batch 2, so the plan's separate "second worker" sheets are no longer needed. **Every image now says its size in art pixels** ("big square pixels"): in Batches 2 and 3, sheets that did not say it came back with people up to 40% too big and cards up to four times too big.
 
@@ -123,7 +125,7 @@ Row 1: (1) standing relaxed, facing the viewer, smiling. (2) the same standing p
 Row 2, walking to the right, seen from the side: (4) right leg forward, arms swinging. (5) legs passing under the body, body slightly higher. (6) left leg forward, arms swinging the other way.
 Row 3, working, facing right: (7) holding a wooden tray of tiny seedlings at waist height and smiling at it. (8) bending a little to set one seedling down in front of her at knee height. (9) walking to the right carrying the tray of seedlings in both hands.
 
-Both characters look cheerful and wide awake in every pose. Their hands stay at chest height or lower and nothing is held up to a face. Nothing gives off steam, smoke or mist. No sparkles, glints, light rays, motion lines, music notes, stars or floating dots anywhere in the image. The game adds those.
+Both characters look cheerful and wide awake in every pose. Anything they hold stays at chest height or lower, only the cheering pose raises empty hands, and nothing is held up to a face. Nothing gives off steam, smoke or mist. No sparkles, glints, light rays, motion lines, music notes, stars or floating dots anywhere in the image. The game adds those.
 
 CAST: characters invented for this game, not based on any real person or any existing cartoon character.
 
@@ -164,7 +166,7 @@ Row 1: (1) standing relaxed, facing the viewer, smiling. (2) the same standing p
 Row 2, walking to the right, seen from the side: (4) right leg forward, arms swinging. (5) legs passing under the body, body slightly higher. (6) left leg forward, arms swinging the other way.
 Row 3, working, facing right: (7) holding out a paper cone of fresh mint to the right at chest height, as if handing it to a customer. (8) wrapping a bunch of mint in brown paper at chest height. (9) walking to the right carrying a crate of mint bunches.
 
-Both characters look cheerful and wide awake in every pose. Their hands stay at chest height or lower and nothing is held up to a face. Nothing gives off steam, smoke or mist. No sparkles, glints, light rays, motion lines, music notes, stars or floating dots anywhere in the image. The game adds those.
+Both characters look cheerful and wide awake in every pose. Anything they hold stays at chest height or lower, only the cheering pose raises empty hands, and nothing is held up to a face. Nothing gives off steam, smoke or mist. No sparkles, glints, light rays, motion lines, music notes, stars or floating dots anywhere in the image. The game adds those.
 
 CAST: characters invented for this game, not based on any real person or any existing cartoon character.
 
@@ -205,7 +207,7 @@ Row 1: (1) standing relaxed, facing the viewer, smiling. (2) the same standing p
 Row 2, walking to the right, seen from the side: (4) right leg forward, arms swinging. (5) legs passing under the body, body slightly higher. (6) left leg forward, arms swinging the other way.
 Row 3, working, facing right: (7) standing with a rolled bolt of cream canvas on one shoulder. (8) setting the bolt down in front of him at waist height. (9) walking to the right with the bolt on his shoulder.
 
-Both characters look cheerful and wide awake in every pose. Their hands stay at chest height or lower and nothing is held up to a face. Nothing gives off steam, smoke or mist. No sparkles, glints, light rays, motion lines, music notes, stars or floating dots anywhere in the image. The game adds those.
+Both characters look cheerful and wide awake in every pose. Anything they hold stays at chest height or lower, only the cheering pose raises empty hands, and nothing is held up to a face. Nothing gives off steam, smoke or mist. No sparkles, glints, light rays, motion lines, music notes, stars or floating dots anywhere in the image. The game adds those.
 
 CAST: characters invented for this game, not based on any real person or any existing cartoon character.
 
@@ -248,7 +250,7 @@ Row 1: (1) standing relaxed, facing the viewer, smiling. (2) the same standing p
 Row 2, walking to the right, seen from the side: (4) right leg forward, arms swinging. (5) legs passing under the body, body slightly higher. (6) left leg forward, arms swinging the other way.
 Row 3, working, facing right: (7) holding a finished diamond-shaped paper kite in red and sunny yellow with a short ribbon tail at her side, proudly. (8) folding a sheet of cream paper at chest height. (9) walking to the right with the kite tucked under one arm.
 
-Both characters look cheerful and wide awake in every pose. Their hands stay at chest height or lower and nothing is held up to a face. Nothing gives off steam, smoke or mist. No sparkles, glints, light rays, motion lines, music notes, stars or floating dots anywhere in the image. The game adds those.
+Both characters look cheerful and wide awake in every pose. Anything they hold stays at chest height or lower, only the cheering pose raises empty hands, and nothing is held up to a face. Nothing gives off steam, smoke or mist. No sparkles, glints, light rays, motion lines, music notes, stars or floating dots anywhere in the image. The game adds those.
 
 CAST: characters invented for this game, not based on any real person or any existing cartoon character.
 
@@ -297,7 +299,7 @@ Row 1: (1) standing relaxed, facing the viewer, smiling. (2) the same standing p
 Row 2, walking to the right, seen from the side: (4) right leg forward, arms swinging. (5) legs passing under the body, body slightly higher. (6) left leg forward, arms swinging the other way.
 Row 3, working, facing right: (7) tearing fresh basil leaves into a wooden bowl held at waist height. (8) holding out a plate with a basil-topped dish to the right at chest height. (9) walking to the right carrying a wicker basket of fresh basil.
 
-Both characters look cheerful and wide awake in every pose. Their hands stay at chest height or lower and nothing is held up to a face. Nothing gives off steam, smoke or mist. No sparkles, glints, light rays, motion lines, music notes, stars or floating dots anywhere in the image. The game adds those.
+Both characters look cheerful and wide awake in every pose. Anything they hold stays at chest height or lower, only the cheering pose raises empty hands, and nothing is held up to a face. Nothing gives off steam, smoke or mist. No sparkles, glints, light rays, motion lines, music notes, stars or floating dots anywhere in the image. The game adds those.
 
 CAST: characters invented for this game, not based on any real person or any existing cartoon character.
 
@@ -338,7 +340,7 @@ Row 1: (1) standing relaxed, facing the viewer, smiling. (2) the same standing p
 Row 2, walking to the right, seen from the side: (4) right leg forward, arms swinging. (5) legs passing under the body, body slightly higher. (6) left leg forward, arms swinging the other way.
 Row 3, working, facing right: (7) holding up a finished sage-green linen shirt on a wooden hanger at chest height. (8) pinning the hem of a cream cloth draped over her arm. (9) walking to the right carrying the shirt on its hanger.
 
-Both characters look cheerful and wide awake in every pose. Their hands stay at chest height or lower and nothing is held up to a face. Nothing gives off steam, smoke or mist. No sparkles, glints, light rays, motion lines, music notes, stars or floating dots anywhere in the image. The game adds those.
+Both characters look cheerful and wide awake in every pose. Anything they hold stays at chest height or lower, only the cheering pose raises empty hands, and nothing is held up to a face. Nothing gives off steam, smoke or mist. No sparkles, glints, light rays, motion lines, music notes, stars or floating dots anywhere in the image. The game adds those.
 
 CAST: characters invented for this game, not based on any real person or any existing cartoon character.
 
@@ -381,7 +383,7 @@ Row 1: (1) standing relaxed, facing the viewer, smiling. (2) the same standing p
 Row 2, walking to the right, seen from the side: (4) right leg forward, arms swinging. (5) legs passing under the body, body slightly higher. (6) left leg forward, arms swinging the other way.
 Row 3, working, facing right: (7) setting a pale speckled block down in front of her at chest height. (8) smoothing the top of it with a trowel at chest height. (9) walking to the right with a block under one arm and the trowel in her other hand.
 
-Both characters look cheerful and wide awake in every pose. Their hands stay at chest height or lower and nothing is held up to a face. Nothing gives off steam, smoke or mist. No sparkles, glints, light rays, motion lines, music notes, stars or floating dots anywhere in the image. The game adds those.
+Both characters look cheerful and wide awake in every pose. Anything they hold stays at chest height or lower, only the cheering pose raises empty hands, and nothing is held up to a face. Nothing gives off steam, smoke or mist. No sparkles, glints, light rays, motion lines, music notes, stars or floating dots anywhere in the image. The game adds those.
 
 CAST: characters invented for this game, not based on any real person or any existing cartoon character.
 
@@ -424,7 +426,7 @@ Row 1: (1) standing relaxed, facing the viewer, smiling. (2) the same standing p
 Row 2, walking to the right, seen from the side: (4) right leg forward, arms swinging. (5) legs passing under the body, body slightly higher. (6) left leg forward, arms swinging the other way.
 Row 3, working, facing right: (7) holding a stack of three gift boxes tied with ribbons at chest height. (8) setting the stack down in front of him at waist height. (9) walking to the right carrying the stack of boxes.
 
-Both characters look cheerful and wide awake in every pose. Their hands stay at chest height or lower and nothing is held up to a face. Nothing gives off steam, smoke or mist. No sparkles, glints, light rays, motion lines, music notes, stars or floating dots anywhere in the image. The game adds those.
+Both characters look cheerful and wide awake in every pose. Anything they hold stays at chest height or lower, only the cheering pose raises empty hands, and nothing is held up to a face. Nothing gives off steam, smoke or mist. No sparkles, glints, light rays, motion lines, music notes, stars or floating dots anywhere in the image. The game adds those.
 
 CAST: characters invented for this game, not based on any real person or any existing cartoon character.
 
@@ -472,7 +474,7 @@ ROW 2, CHARACTER 2: a curvy, brisk businesswoman with light skin, big glossy che
 (1) standing with her arms folded and the ledger tucked under one arm, a confident smile. (2) writing in the open ledger held at chest height with a pencil. (3) cheering, holding the closed ledger high above her head. (4) holding out a bunch of fresh mint at chest height in one hand while tapping the ledger with the other, with a brisk, satisfied nod.
 
 ROW 3, CHARACTER 3: a slim, lively weaver in her thirties with light olive skin, rosy cheeks and a tall bun of black hair tied with a red ribbon, a sky-blue dress with rolled sleeves, a cream canvas apron with a simple rope knot stitched on its pocket, a long woven scarf striped cream, red and sky blue, and brown lace-up boots. Her item is a wooden weaving shuttle wound with cream thread.
-(1) standing with the shuttle in one hand, eyes half closed and a small happy closed-mouth smile, as if humming to herself. (2) passing the shuttle from one hand to the other at chest height, as if weaving. (3) cheering, the shuttle held high, one heel kicked up. (4) holding up a long finished strip of striped canvas in both hands at chest height, beaming with pride.
+(1) standing with the shuttle in one hand, eyes closed in a happy smile, bright and cheerful, as if humming a tune to herself. (2) passing the shuttle from one hand to the other at chest height, as if weaving. (3) cheering, the shuttle held high, one heel kicked up. (4) holding up a long finished strip of striped canvas in both hands at chest height, beaming with pride.
 
 Every character looks cheerful and wide awake in every pose. Nothing is held up to a face or a mouth, and nothing gives off steam, smoke or mist. No sparkles, glints, light rays, motion lines, music notes, stars or floating dots anywhere in the image. The game adds those.
 
@@ -584,7 +586,7 @@ Use the attached animation sheet and the lineup with a robot in it for style onl
 
 A character sheet for a cozy pixel-art idle game: the SAME character in nine poses and expressions, in a grid of three rows and three columns, evenly spaced, each in its own cell, nothing touching or overlapping, nothing cut off by the edge. Full body in every cell, the same face, outfit, colours, size and proportions in every pose, exactly like the attached animation sheet reference. He is chunky, about two and a half heads tall. SIZE: draw him about 76 big square pixels tall from his feet to the top of his hat, with wide empty space around every pose. Feet in each row stand on the same baseline.
 
-THE CHARACTER: a tall, thin, dapper salesman in his fifties with pale skin, rosy cheeks, a long nose and a thin black moustache curled up at the tips, slicked-back black hair with one grey streak, a lime-green bowler hat with a shiny bright pink plastic flower in its band, a loud checked suit in lime green and bubblegum pink, a yellow bow tie, white spats and shiny black shoes. His item is a too-perfect plastic plant in a shiny bright pink planter: its leaves are glossy, all exactly alike and an unnaturally bright green, and a small blank price tag hangs from it on a string. His face is friendly and a little silly, never sly or mean.
+THE CHARACTER: a tall, thin, dapper salesman in his fifties with pale skin, rosy cheeks, a round button nose, big bushy black eyebrows and a clean-shaven chin with no moustache, slicked-back black hair with one grey streak, a lime-green bowler hat with a shiny bright pink plastic flower in its band, a loud checked suit in lime green and bubblegum pink, a yellow bow tie, white spats and shiny black shoes. His item is a too-perfect plastic plant in a shiny bright pink planter: its leaves are glossy, all exactly alike and an unnaturally bright green, and a small blank price tag hangs from it on a string. His face is friendly and a little silly, never sly or mean.
 
 Row 1: (1) standing proudly, presenting the plastic plant on one palm at chest height with a big salesman's smile. (2) the same pose with eyes closed in a happy blink. (3) talking, one hand held out palm up in the middle of a sales pitch, the plant tucked under his other arm.
 Row 2: (4) walking to the right, mid-stride, carrying the plant. (5) polishing a plastic leaf with a small cloth at chest height, very pleased with himself. (6) surprised, eyes wide and eyebrows up, his hat hopping up a little off his head.

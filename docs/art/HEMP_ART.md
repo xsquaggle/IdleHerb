@@ -132,7 +132,7 @@ None of these appears anywhere in the game, its text or its art.
 
 - No lone fan leaf as an icon, emblem, pattern, logo, badge or decoration. Ever.
 - No flat, frontal fan with seven or more fingers, even on a whole plant. Leaf groups are small, side-on and overlapping.
-- The only plant emblem in the game is the two-leaf sprout.
+- The two-leaf sprout is the game's only brand emblem. No hemp plant or hemp leaf is ever used as an emblem, badge or mark.
 
 **Hemp close-ups**
 

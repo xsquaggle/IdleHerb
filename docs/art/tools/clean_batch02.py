@@ -542,6 +542,9 @@ def workers():
 # sapphire, amethyst, sun medallion, winged prism) and the bursts grow honestly from Common to Exotic.
 # That set came with exact native sprites (one image pixel per art pixel), so nothing is resampled here.
 RARITIES = ['common', 'uncommon', 'rare', 'epic', 'legendary', 'exotic']
+# Lawson's eleven-tier ladder (2026-11-28, style bible v1.7). The five not in RARITIES arrive with Asset Batch 4.
+LADDER = ['common', 'uncommon', 'rare', 'epic', 'legendary', 'mythic', 'exotic', 'godly', 'ungodly', 'holy', 'grailed']
+TO_COME = [r for r in LADDER if r not in RARITIES]
 
 
 def emblems():
@@ -557,9 +560,10 @@ def emblems():
     mf = manifest('icons/rarity/rarity.json')
     mf.clear()
     mf.update(size=[48, 48], order=RARITIES, emblems={},
-              free_slots=['mythic', 'godly'],
-              note='One badge per rarity (style bible sections 8 and 19). Two free slots above Exotic wait for '
-                   'the design. Smaller sizes are drawn by hand from these.')
+              ladder=LADDER, to_come=TO_COME,
+              note='One badge per rarity (style bible sections 8 and 19). ladder is the full order of the eleven '
+                   'rarities; the five in to_come arrive with Asset Batch 4. Smaller sizes are drawn by hand from '
+                   'these.')
     pairs = []
     for r in RARITIES:
         raw = load(os.path.join(pkg(key), 'sprites', '%s_emblem.png' % r))
@@ -674,7 +678,7 @@ def card_frames():
     mf = manifest('cards/frames/frames.json')
     mf.clear()
     mf.update(size=[180, 240], order=RARITIES, frames={}, card_art_at=list(CARD_ART_AT), card_art_size=[108, 100],
-              free_slots=['mythic', 'godly'],
+              ladder=LADDER, to_come=TO_COME,
               note='Large card frames. Draw order: the rarity backdrop filling the window, then the card picture '
                    'at card_art_at, then the frame. The name ribbon and the two panel rows are blank; the game '
                    'writes on them. Small card frames are drawn by hand from these.')
@@ -770,7 +774,7 @@ def bursts():
     key = 'b02_23_reveal_effects'
     mf = manifest('effects/reveal/bursts.json')
     mf.clear()
-    mf.update(frame=[48, 48], origin=[24, 24], order=RARITIES, bursts={}, free_slots=['mythic', 'godly'],
+    mf.update(frame=[48, 48], origin=[24, 24], order=RARITIES, bursts={}, ladder=LADDER, to_come=TO_COME,
               note='One burst per rarity, four frames: start, expand, peak, scatter. Played at the Burst beat of '
                    'the reveal ladder (style bible section 19). The game adds the light, rays, beams and colour '
                    'flood around them.')

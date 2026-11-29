@@ -19,9 +19,25 @@
   "legendary": "rarity_legendary_48.png",
   "exotic": "rarity_exotic_48.png"
  },
- "free_slots": [
+ "ladder": [
+  "common",
+  "uncommon",
+  "rare",
+  "epic",
+  "legendary",
   "mythic",
-  "godly"
+  "exotic",
+  "godly",
+  "ungodly",
+  "holy",
+  "grailed"
  ],
- "note": "One badge per rarity (style bible sections 8 and 19). Two free slots above Exotic wait for the design. Smaller sizes are drawn by hand from these."
+ "to_come": [
+  "mythic",
+  "godly",
+  "ungodly",
+  "holy",
+  "grailed"
+ ],
+ "note": "One badge per rarity (style bible sections 8 and 19). ladder is the full order of the eleven rarities; the five in to_come arrive with Asset Batch 4. Smaller sizes are drawn by hand from these."
 }

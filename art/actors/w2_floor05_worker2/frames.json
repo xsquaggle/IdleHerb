@@ -1,0 +1,50 @@
+{
+ "who": "Spice Kitchen Bistro, second: the cook in the yellow headscarf (from v2 floor 08)",
+ "world": 2,
+ "floor": 5,
+ "frame": [
+  80,
+  80
+ ],
+ "baseline_y": 76,
+ "source": "b04_05_workers_w2_floor05_bistro.png",
+ "frames": [
+  {
+   "name": "idle",
+   "file": "01_idle_80x80.png"
+  },
+  {
+   "name": "blink",
+   "file": "02_blink_80x80.png"
+  },
+  {
+   "name": "cheer",
+   "file": "03_cheer_80x80.png"
+  },
+  {
+   "name": "walk_right_leg_forward",
+   "file": "04_walk_right_leg_forward_80x80.png"
+  },
+  {
+   "name": "walk_passing",
+   "file": "05_walk_passing_80x80.png"
+  },
+  {
+   "name": "walk_left_leg_forward",
+   "file": "06_walk_left_leg_forward_80x80.png"
+  },
+  {
+   "name": "tear_basil_into_bowl",
+   "file": "07_tear_basil_into_bowl_80x80.png"
+  },
+  {
+   "name": "offer_basil_dish",
+   "file": "08_offer_basil_dish_80x80.png"
+  },
+  {
+   "name": "walk_with_basil_basket",
+   "file": "09_walk_with_basil_basket_80x80.png"
+  }
+ ],
+ "note": "Flip-book frames: idle, blink, cheer, three walk frames, three work frames. The face is replaced later by one hand-drawn head per person."
+}

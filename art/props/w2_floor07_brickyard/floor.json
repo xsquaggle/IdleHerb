@@ -22,17 +22,18 @@
    ],
    "cls": "prop"
   },
-  "mixing_worker": {
-   "file": "../../actors/w2_floor07_brickyard/mixing_worker_43x64.png",
+  "worker1": {
+   "file": "../../actors/w2_floor07_worker1/01_idle_80x80.png",
    "size": [
-    43,
-    64
+    80,
+    80
    ],
    "origin_on_floor": [
-    72,
-    48
+    53,
+    36
    ],
-   "cls": "actor"
+   "cls": "actor",
+   "frames": "../../actors/w2_floor07_worker1/frames.json"
   },
   "mixing_trough_mould_block": {
    "file": "mixing_trough_mould_block_66x38.png",
@@ -46,17 +47,18 @@
    ],
    "cls": "prop"
   },
-  "bricklaying_worker": {
-   "file": "../../actors/w2_floor07_brickyard/bricklaying_worker_40x62.png",
+  "worker2": {
+   "file": "../../actors/w2_floor07_worker2/01_idle_80x80.png",
    "size": [
-    40,
-    62
+    80,
+    80
    ],
    "origin_on_floor": [
-    194,
-    50
+    174,
+    36
    ],
-   "cls": "actor"
+   "cls": "actor",
+   "frames": "../../actors/w2_floor07_worker2/frames.json"
   },
   "block_wall_tools": {
    "file": "block_wall_tools_52x38.png",
@@ -83,5 +85,5 @@
    "cls": "prop"
   }
  },
- "note": "Loomington. Drawn on a finer pixel than the game grid, so every item was brought to five sixths in the clean-up. The two workers are single standing frames until their Batch 4 sheets. Workers are drawn after the props."
+ "note": "Loomington. Drawn on a finer pixel than the game grid, so every item was brought to five sixths in the clean-up. The two workers are the Batch 4 flip-books (worker1 and worker2, 80x80, feet on the floor line); the layout shows their idle frame. Workers are drawn after the props."
 }

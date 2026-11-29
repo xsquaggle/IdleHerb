@@ -22,17 +22,18 @@
    ],
    "cls": "prop"
   },
-  "parcel_wrapping_worker": {
-   "file": "../../actors/w2_floor08_emporium/parcel_wrapping_worker_42x66.png",
+  "worker1": {
+   "file": "../../actors/w2_floor08_worker1/01_idle_80x80.png",
    "size": [
-    42,
-    66
+    80,
+    80
    ],
    "origin_on_floor": [
-    75,
-    46
+    56,
+    36
    ],
-   "cls": "actor"
+   "cls": "actor",
+   "frames": "../../actors/w2_floor08_worker1/frames.json"
   },
   "grand_display_stand": {
    "file": "grand_display_stand_71x82.png",
@@ -46,17 +47,18 @@
    ],
    "cls": "prop"
   },
-  "gift_box_porter": {
-   "file": "../../actors/w2_floor08_emporium/gift_box_porter_39x71.png",
+  "worker2": {
+   "file": "../../actors/w2_floor08_worker2/01_idle_80x80.png",
    "size": [
-    39,
-    71
+    80,
+    80
    ],
    "origin_on_floor": [
-    202,
-    41
+    181,
+    36
    ],
-   "cls": "actor"
+   "cls": "actor",
+   "frames": "../../actors/w2_floor08_worker2/frames.json"
   },
   "linen_gift_shelf": {
    "file": "linen_gift_shelf_45x59.png",
@@ -83,5 +85,5 @@
    "cls": "prop"
   }
  },
- "note": "Loomington. Drawn on a finer pixel than the game grid, so every item was brought to five sixths in the clean-up. The two workers are single standing frames until their Batch 4 sheets. Workers are drawn after the props."
+ "note": "Loomington. Drawn on a finer pixel than the game grid, so every item was brought to five sixths in the clean-up. The two workers are the Batch 4 flip-books (worker1 and worker2, 80x80, feet on the floor line); the layout shows their idle frame. Workers are drawn after the props."
 }

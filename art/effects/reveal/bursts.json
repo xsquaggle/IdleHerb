@@ -71,9 +71,25 @@
    ]
   }
  },
- "free_slots": [
+ "ladder": [
+  "common",
+  "uncommon",
+  "rare",
+  "epic",
+  "legendary",
   "mythic",
-  "godly"
+  "exotic",
+  "godly",
+  "ungodly",
+  "holy",
+  "grailed"
+ ],
+ "to_come": [
+  "mythic",
+  "godly",
+  "ungodly",
+  "holy",
+  "grailed"
  ],
  "note": "One burst per rarity, four frames: start, expand, peak, scatter. Played at the Burst beat of the reveal ladder (style bible section 19). The game adds the light, rays, beams and colour flood around them."
 }

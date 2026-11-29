@@ -22,17 +22,18 @@
    ],
    "cls": "prop"
   },
-  "mint_bundling_worker": {
-   "file": "../../actors/w2_floor02_herb_kiosk/mint_bundling_worker_41x62.png",
+  "worker1": {
+   "file": "../../actors/w2_floor02_worker1/01_idle_80x80.png",
    "size": [
-    41,
-    62
+    80,
+    80
    ],
    "origin_on_floor": [
-    60,
-    50
+    40,
+    36
    ],
-   "cls": "actor"
+   "cls": "actor",
+   "frames": "../../actors/w2_floor02_worker1/frames.json"
   },
   "herb_kiosk": {
    "file": "herb_kiosk_78x89.png",
@@ -46,17 +47,18 @@
    ],
    "cls": "prop"
   },
-  "mint_serving_worker": {
-   "file": "../../actors/w2_floor02_herb_kiosk/mint_serving_worker_39x65.png",
+  "worker2": {
+   "file": "../../actors/w2_floor02_worker2/01_idle_80x80.png",
    "size": [
-    39,
-    65
+    80,
+    80
    ],
    "origin_on_floor": [
-    188,
-    47
+    167,
+    36
    ],
-   "cls": "actor"
+   "cls": "actor",
+   "frames": "../../actors/w2_floor02_worker2/frames.json"
   },
   "mint_handcart": {
    "file": "mint_handcart_55x45.png",
@@ -83,5 +85,5 @@
    "cls": "prop"
   }
  },
- "note": "Loomington. Drawn on a finer pixel than the game grid, so every item was brought to five sixths in the clean-up. The two workers are single standing frames until their Batch 4 sheets. Workers are drawn after the props."
+ "note": "Loomington. Drawn on a finer pixel than the game grid, so every item was brought to five sixths in the clean-up. The two workers are the Batch 4 flip-books (worker1 and worker2, 80x80, feet on the floor line); the layout shows their idle frame. Workers are drawn after the props."
 }

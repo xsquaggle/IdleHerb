@@ -1,0 +1,50 @@
+{
+ "who": "Rooftop Garden Beds, lead: the young man with the watering can",
+ "world": 2,
+ "floor": 1,
+ "frame": [
+  80,
+  80
+ ],
+ "baseline_y": 76,
+ "source": "b04_01_workers_w2_floor01_rooftop.png",
+ "frames": [
+  {
+   "name": "idle",
+   "file": "01_idle_80x80.png"
+  },
+  {
+   "name": "blink",
+   "file": "02_blink_80x80.png"
+  },
+  {
+   "name": "cheer_hop",
+   "file": "03_cheer_hop_80x80.png"
+  },
+  {
+   "name": "walk_right_leg_forward",
+   "file": "04_walk_right_leg_forward_80x80.png"
+  },
+  {
+   "name": "walk_passing",
+   "file": "05_walk_passing_80x80.png"
+  },
+  {
+   "name": "walk_left_leg_forward",
+   "file": "06_walk_left_leg_forward_80x80.png"
+  },
+  {
+   "name": "water_soil",
+   "file": "07_water_soil_80x80.png"
+  },
+  {
+   "name": "pat_soil",
+   "file": "08_pat_soil_80x80.png"
+  },
+  {
+   "name": "walk_with_watering_can",
+   "file": "09_walk_with_watering_can_80x80.png"
+  }
+ ],
+ "note": "Flip-book frames: idle, blink, cheer, three walk frames, three work frames. The face is replaced later by one hand-drawn head per person."
+}
