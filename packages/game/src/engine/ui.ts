@@ -350,25 +350,29 @@ export function icon(t: Texture, x = 0, y = 0): Sprite {
 }
 
 /** Squash-and-pop on any display object, about 120 ms (style bible 19). */
-/** The scale a target rests at while a pop plays on it. */
-const popRest = new WeakMap<Container, { x: number; y: number }>();
+/** The scale a target rests at while a pop plays on it, and which pop owns it now. */
+const popRest = new WeakMap<Container, { x: number; y: number; run: number }>();
 
 /**
  * Squash and stretch once. A pop that starts while another is playing begins
  * from the target's resting scale, not from the scale the last pop left it at:
  * coins land many times a second, and taking the mid-pop scale as the new base
- * made the counter grow wider and flatter with every coin.
+ * made the counter grow wider and flatter with every coin. Only the newest pop
+ * of a target may move it or forget its resting scale.
  */
 export function pop(target: Container, amount = 0.15, dur = 0.14): void {
   let rest = popRest.get(target);
   if (!rest) {
-    rest = { x: target.scale.x, y: target.scale.y };
+    rest = { x: target.scale.x, y: target.scale.y, run: 0 };
     popRest.set(target, rest);
   }
+  const mine = ++rest.run;
   const { x: sx, y: sy } = rest;
   clock.killOwner(target.scale);
   let t = 0;
   clock.every((dt) => {
+    const now = popRest.get(target);
+    if (!now || now.run !== mine) return false;
     t += dt;
     const k = Math.min(1, t / dur);
     const s = Math.sin(k * Math.PI);

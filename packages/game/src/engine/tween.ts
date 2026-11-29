@@ -41,6 +41,8 @@ interface Handle {
 
 export class Clock {
   private jobs: { fn: Job; h: Handle; owner?: object }[] = [];
+  /** The jobs of the frame being run, so a job can kill another job of the same frame. */
+  private running: { fn: Job; h: Handle; owner?: object }[] = [];
   /** Scales every job's time. 0 freezes the presentation (used for hit-pause). */
   speed = 1;
   private freezeLeft = 0;
@@ -113,9 +115,13 @@ export class Clock {
     });
   }
 
-  /** Stops every job started with this owner. */
+  /**
+   * Stops every job started with this owner, including jobs of the frame being run: a job that
+   * starts a new pop (a landing coin) must be able to stop the pop already running.
+   */
   killOwner(owner: object): void {
     for (const j of this.jobs) if (j.owner === owner) j.h.dead = true;
+    for (const j of this.running) if (j.owner === owner) j.h.dead = true;
   }
 
   /** Freezes the presentation for a moment (a hit-pause). Real time keeps running for the game. */
@@ -132,6 +138,7 @@ export class Clock {
     this.time += dt;
     const jobs = this.jobs;
     this.jobs = [];
+    this.running = jobs;
     const keep: typeof jobs = [];
     for (const j of jobs) {
       if (j.h.dead) continue;
@@ -144,6 +151,7 @@ export class Clock {
       }
       if (alive !== false && !j.h.dead) keep.push(j);
     }
+    this.running = [];
     // Jobs added while running go after the survivors.
     this.jobs = keep.concat(this.jobs);
   }
