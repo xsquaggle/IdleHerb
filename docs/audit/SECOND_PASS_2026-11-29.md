@@ -44,7 +44,7 @@ How each finding was found: **code** (read in the slice's source), **docs** (rea
 | W1 | "There is no Book button in this build" | True for the build. The plan had its parts coming (S5). ARRIVALS 3.7 folds the Codex, the Milestones panel, the Chests panel, the Quests panel and the Events screen into things the player already uses |
 | W2 | I7, D4: buy modes should arrive at the first milestone, as GDD 5.6 says | The design moves instead. At 0:35 the player has one floor and has just learned to buy a level. The buy dial now arrives when a second floor has reached level 25, and holding the level button repeats from the first second (ARRIVALS 3.3) |
 | W3 | A7: "the chest is tiny" | Scaling the chest sprite breaks style bible section 3 (every pixel on screen is the same size). The fix is a whole-screen push-in to 2× on a stage backdrop: the whole view zooms by a whole number, so the rule holds (ARRIVALS 9.2) |
-| W4 | G2: a PC window shows two floors | The 640×360 view at 3× is a locked decision of the tech plan and the style bible. The fix is a taller view, 540 to 720 art pixels at 2× on a 1080p screen, with side columns for the widgets. Sprites then draw at 2× on PC, which the Art Director must accept in the bible (ARRIVALS 3.1 and 12.3) |
+| W4 | G2: a PC window shows two floors | The 640×360 view at 3× is a locked decision of the tech plan and the style bible. The fix is a taller view on a screen 1080 tall or more: at least 540 art pixels at a whole-number scale (2× at 1080p), with the bar docked in the right column, which shows about 4.3 floors. Smaller windows keep today's rule, because no whole-number scale gives them more. Sprites then draw at 2× on a 1080p screen, which the Art Director must accept in the bible, and docs/tech/03 and 08 follow (ARRIVALS 3.1, 12.1 and 12.3) |
 | W5 | G8, G9: text and targets too small on a phone | The bible's button sizes (16 to 24 tall) are mouse sizes. Touch gets its own floor: capital height 7 art pixels, targets 44 by 44 points, a bar 48 tall. A bible change as well |
 | W6 | I3, D8: seven unlocked features have no screen | Building all seven is outside Phase 1's scope. Five get a small home in the slice because the first session needs them (goals, milestones, abilities, trophies, the Morning Basket). The skill tree and Research are **fenced**: they do not arrive in this build and what they would give waits (ARRIVALS 10) |
 | W7 | G5: the income number counts floors nobody harvests | A gap in the definition, not only in the build. The rate on the Coins chip is what the managed floors earn, and it first appears with the first hire (ARRIVALS 3.4) |
@@ -78,7 +78,7 @@ These notes were sent to the build thread on 2026-11-29. They change how five fi
 |---|---|---|
 | 1 | G1, the Coins counter | Fix `Clock.killOwner` so it also reaches jobs that `update()` has moved to its local list, and make `pop()` keep one resting size per target for good. Add a test that pops from inside a running job |
 | 2 | G8, G9, G10, a phone | Touch sizes as W5. One gesture rule for the tower: a press that moves less than 8 pixels in 150 ms is a tap, a press held still taps at `HOLD_RATE`, and a press that moves scrolls and never taps (also closes G12). A tap anywhere on the tower harvests the floor that has been ready longest |
-| 3 | G2, G11, a PC | The taller view as W4, and the screen zones of section 3.1. The top bar becomes a solid strip |
+| 3 | G2, G11, a PC | The taller view as W4, by the formula and table of section 3.1, with its numbers kept as data until the Art Director and the tech plan settle them. The screen zones of section 3.1. The top bar becomes a solid strip |
 | 4 | A1, A4, buying | Section 9.1. Leave the bottom bar and the Chests panel plain for now: steps 10 and 12 replace both |
 | 5 | A2, A6 to A10, D1, the chest | Section 9.2: the stage with a whole-screen push-in (W3), odds and pity on the stage, tap to open, the end screen. The Welcome Chest, Hiring Crates and the seed packet become chests the player opens (S7), with the simulator opening them at once so its runs do not move |
 
@@ -197,7 +197,7 @@ Named sound events for every arrival beat, the eight-note buying scale, the ches
 | Fresh-eyes reviewer | Audit design 0.6 (this PR) before it merges, as for every design version |
 | Art Director | Update style bible sections 3 and 16 (W3, W4, W5). The arrivals kit of ARRIVALS 12.3, about one small batch. PR #21's batch order was checked against the unlock order by this thread |
 | Audio Director | The sound plan, still owed from Phase 0, now with the arrival sounds of ARRIVALS 12.5 |
-| Balance simulator | Nothing to rerun now. Confirm that collecting at once and opening special chests at once leave the accepted run identical. The six flags of ARRIVALS 11.2 when their systems are built |
+| Balance simulator | Nothing to rerun now. Confirm that collecting at once and opening special chests at once leave the accepted run identical. The flags of ARRIVALS 11.2 when their systems are built |
 | Writer | Pip's line for every arrival, the "?" notes, each manager's first-hire line, and plain words for every shop item |
 | Game Designer | Fold the audit's notes on 0.6 in. Write each later arrival row when its system is built |
 
@@ -231,10 +231,10 @@ All are designed in ARRIVALS.md. The short list, for whoever reads only this fil
 - Nothing.
 
 **Next**
-1. A fresh-eyes audit of design 0.6, then merge.
+1. Design 0.6 passed its fresh-eyes audit and merged on 2026-11-29 (PR #22). Its seven notes are folded in (CHANGES D.5).
 2. The Phase 1 build thread takes section 5 from step 6.
 3. The Art Director updates the bible and fits the arrivals kit into a batch.
 
 **Open questions**
-- None for Lawson. The six flags of ARRIVALS 11.2 wait for the simulator or a playtest.
+- None for Lawson. The seven flags of ARRIVALS 11.2 wait for the simulator or a playtest.
 - One played check is owed for S1 (Pip after a Reset) and one for S2 (levels by time).

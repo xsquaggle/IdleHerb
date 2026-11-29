@@ -377,7 +377,7 @@ Idle builds get the mirror image: up to 100% offline efficiency, up to 33 hours 
    That is 13 Common, 13 Uncommon and 6 each of Rare, Epic, Legendary and Exotic. At launch: 9, 9, 4, 4, 4, 4.
 7. **Abilities.** Rare and better managers have an ability: a button with a cooldown. So every world has four. An ability works in its manager's own world.
 8. **The Head.** The manager of a world's top floor is its Head, and the Head is Exotic. A Head is hired like anyone else. Copies of a Head never come from a chest roll. They come from World Mastery (section 14.5) and the Starlight Chest (section 8.3).
-9. **The first session never depends on luck.** A manager arrives with their floor. The Welcome Chest gives two copies each of the managers of floors 1 to 3. From design 0.6 the player taps it open, the Hire button of floor 1 appears first, and those of floors 2 and 3 follow the first card level-up, seconds later (ARRIVALS section 7). The first time each of floors 4 to 9 opens in world 1, a Hiring Crate gives two copies of that floor's manager plus two random cards (CONTENT.md section 2.3).
+9. **The first session never depends on luck.** A manager arrives with their floor. The Welcome Chest gives two copies each of the managers of floors 1 to 3. From design 0.6 the player taps it open, the Hire button of floor 1 appears first, and those of floors 2 and 3 follow the first card level-up, seconds later, or the end of that arrival if the player skips the level-up (ARRIVALS section 7). The first time each of floors 4 to 9 opens in world 1, a Hiring Crate gives two copies of that floor's manager plus two random cards (CONTENT.md section 2.3).
 
 **What the player decides.** Which floor to hire first, when to press each ability, and which plants and heirlooms go where (sections 8.5 and 8.7). Build choices live in planters, heirloom slots and the skill tree (section 9.2). Managers are the cast: a player learns who runs the Tea House and watches them grow.
 
@@ -681,6 +681,8 @@ Three quests a day, drawn without repeats from the pool in CONTENT.md section 10
 | XP | 1,000 (`XP_DAILY`) | 1,000 (`XP_DAILY_ALL`) |
 | Pollen (once the bench is unlocked) | 20 | 40 |
 
+From design 0.6 a finished quest holds its reward until the player collects it with a tap, on the Goals tab (ARRIVALS section 5, rule 10). Nothing expires when the day changes: yesterday's finished quests can still be collected. The same holds for weekly quests and achievements below. The simulator collects at once.
+
 ### 11.3 Weekly quests
 
 Unlock with world 2. Five a week, drawn from a pool of ten. The week starts on Monday.
@@ -691,12 +693,15 @@ Unlock with world 2. Five a week, drawn from a pool of ten. The week starts on M
 | Gems | 20 | 100 |
 | XP | 5,000 | 10,000 |
 
+From design 0.6 the rewards wait to be collected, on the Week page of the Goals tab.
+
 ### 11.4 Achievements
 
 Twenty families with five tiers each: 100 achievements. Rows are in CONTENT.md section 11.
 
 - Each achievement gives **+1% profit**, permanently. All achievements add together (`ACHIEVEMENT_PCT = 0.01`), so the full set is ×2.
 - Each also gives Gems (5, 10, 15, 25, 50 by tier) and XP (`XP_ACHIEVEMENT` = 100, 200, 400, 750, 1,500 by tier).
+- From design 0.6 an achievement is collected with a tap on the Trophies page, and its profit, Gems and XP start with that tap (ARRIVALS section 5, rule 10). A page with three or more waiting has a "Collect all" button.
 
 ### 11.5 Codex
 

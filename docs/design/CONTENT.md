@@ -291,7 +291,7 @@ A manager arrives with their floor, so the first session never depends on luck. 
 | Welcome Chest (the first time the player holds 1,000 Coins with floor 3 open) | 2 copies each of M01 Nana Sprig, M02 Basil Brumble and M03 Rowan Rake. That is enough to take each of them to level 2 |
 | Hiring Crate, as each of World 1 floors 4 to 9 opens for the first time | 2 copies of that floor's manager, plus 2 Wooden Crate slots |
 
-The Welcome Chest arrives at the moment the player can pay the first hire fee (1,000 Coins). It teaches both halves of a manager in one beat: hire Nana Sprig, then level her up. From design 0.6 the player taps the Welcome Chest open, as with every Hiring Crate and the first seed packet. The Hire button of floor 1 appears then, and those of floors 2 and 3 follow the first card level-up (ARRIVALS section 7). Floor 10 has no Hiring Crate, because its manager is the Head and Head copies never come from a crate.
+The Welcome Chest arrives at the moment the player can pay the first hire fee (1,000 Coins). It teaches both halves of a manager in one beat: hire Nana Sprig, then level her up. From design 0.6 the player taps the Welcome Chest open, as with every Hiring Crate and the first seed packet. The Hire button of floor 1 appears then, and those of floors 2 and 3 follow the first card level-up, or the end of that arrival if the player skips it (ARRIVALS section 7). Floor 10 has no Hiring Crate, because its manager is the Head and Head copies never come from a crate.
 
 ### 2.4 Art status
 
@@ -604,18 +604,18 @@ Everything except Blue Ribbon Polish costs 3,600 Ribbons. The first Festival's 8
 
 Rules are in GDD 11.1. One step is active at a time. A step whose goal is already met completes at once. "Unlocks" is the feature the step introduces.
 
-From design 0.6 the active step is shown on the Goal card, and the feature in "Unlocks" is introduced by its arrival (ARRIVALS sections 6.1 and 7). The rows below are unchanged. One order is flagged and not changed: step 24, "Start a research project", follows the first Replant, when the cheapest project is still about an hour of Insight away, so steps 25 and 26 wait behind it. The proposed order is 25, 26, then 24, once the simulator has run it (ARRIVALS 11.2, flag 1).
+From design 0.6 the active step is shown on the Goal card, and the feature in "Unlocks" is introduced by its arrival (ARRIVALS sections 6.1 and 7). Every goal, reward and XP value below is unchanged. The "Unlocks" column names the homes of design 0.6 in rows 3, 8, 19, 20 and 22. One order is flagged and not changed: step 24, "Start a research project", follows the first Replant, when the cheapest project is still about an hour of Insight away, so steps 25 and 26 wait behind it. The proposed order is 25, 26, then 24, once the simulator has run it (ARRIVALS 11.2, flag 1).
 
 | # | `id` | `name` | Goal | Reward | Unlocks | XP |
 |---|---|---|---|---|---|---|
 | 1 | `quest.story.first_harvest` | First Harvest | Harvest the Windowsill Planter | | Floor levels | 30 |
 | 2 | `quest.story.grow_up` | Grow Up | Windowsill Planter at level 10 | | | 30 |
-| 3 | `quest.story.proper_milestone` | A Proper Milestone | Any floor at level 25 | | Milestones panel, buy modes | 30 |
+| 3 | `quest.story.proper_milestone` | A Proper Milestone | Any floor at level 25 | | Milestones (the ring on the level badge, and the floor sheet) | 30 |
 | 4 | `quest.story.fresh_air` | Fresh Air | Open floor 2 | | | 30 |
 | 5 | `quest.story.flagship_crop` | The Flagship Crop | Open floor 3, the Backyard Hemp Patch | | | 30 |
 | 6 | `quest.story.helping_hands` | Helping Hands | Hold 1,000 Coins at once | Welcome Chest | Chests, managers | 50 |
 | 7 | `quest.story.youre_hired` | You're Hired | Hire a manager | 5 Gems | Tap bonus, Combo | 50 |
-| 8 | `quest.story.moving_up` | Moving Up | Open floor 4 | | Quests panel, daily quests | 75 |
+| 8 | `quest.story.moving_up` | Moving Up | Open floor 4 | | Quests: the Goal card, then the Goals tab with daily quests | 75 |
 | 9 | `quest.story.full_swing` | Full Swing | Fill the Combo meter | 5 Gems | | 75 |
 | 10 | `quest.story.under_glass` | Under Glass | Open floor 5 | First seed packet | Plants, planters | 100 |
 | 11 | `quest.story.right_plant` | Right Plant, Right Place | Plant a card on a floor that favours its family | 10 Gems | | 100 |
@@ -626,10 +626,10 @@ From design 0.6 the active step is shown on the Goal card, and the feature in "U
 | 16 | `quest.story.level_best` | Level Best | Level up any card | Copper Chest | | 200 |
 | 17 | `quest.story.know_the_ropes` | Know the Ropes | Open floor 8, the Ropewalk | | Growth Spurt | 250 |
 | 18 | `quest.story.spurt` | Spurt! | Trigger a Growth Spurt | 15 Gems | | 250 |
-| 19 | `quest.story.squeaky_clean` | Squeaky Clean | Open floor 9 | Wooden Crate | Achievements, Codex | 300 |
-| 20 | `quest.story.head_office` | Head Office | Open floor 10 | Silver Chest | The Replant button, with a bar that fills toward 440 Compost pending | 400 |
+| 19 | `quest.story.squeaky_clean` | Squeaky Clean | Open floor 9 | Wooden Crate | Achievements (the Trophies page) and the Codex (the collection header on Cards) | 300 |
+| 20 | `quest.story.head_office` | Head Office | Open floor 10 | Silver Chest | The Replant Seedling, with a ring that fills toward 440 Compost pending | 400 |
 | 21 | `quest.story.even_growth` | Even Growth | Every World 1 floor at level 25 | 20 Gems | | 400 |
-| 22 | `quest.story.turn_the_heap` | Turn the Heap | Replant for the first time (the button is live at 440 Compost pending) | Silver Chest | Compost Shop, Research | 500 |
+| 22 | `quest.story.turn_the_heap` | Turn the Heap | Replant for the first time (the button is live at 440 Compost pending) | Silver Chest | Compost Shop. Research is earned here and arrives when Insight covers its first project | 500 |
 | 23 | `quest.story.richer_soil` | Richer Soil | Buy Rich Soil | 10 Gems | | 300 |
 | 24 | `quest.story.bright_idea` | Bright Idea | Start a research project | 10 Gems | | 300 |
 | 25 | `quest.story.back_again` | Back Again | Open floor 10 again | Copper Chest | | 300 |
