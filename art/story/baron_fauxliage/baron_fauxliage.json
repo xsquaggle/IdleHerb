@@ -1,0 +1,49 @@
+{
+ "who": "Baron Fauxliage",
+ "role": "story character: the plastic-plant salesman, the comic foil at the Harvest Festival",
+ "frame": [
+  96,
+  96
+ ],
+ "baseline_y": 92,
+ "source": "b04_12_baron_fauxliage.png",
+ "frames": [
+  {
+   "name": "presenting",
+   "file": "01_presenting_96x96.png"
+  },
+  {
+   "name": "happy_blink",
+   "file": "02_happy_blink_96x96.png"
+  },
+  {
+   "name": "sales_pitch",
+   "file": "03_sales_pitch_96x96.png"
+  },
+  {
+   "name": "walking_right",
+   "file": "04_walking_right_96x96.png"
+  },
+  {
+   "name": "polishing_leaf",
+   "file": "05_polishing_leaf_96x96.png"
+  },
+  {
+   "name": "surprised",
+   "file": "06_surprised_96x96.png"
+  },
+  {
+   "name": "second_place",
+   "file": "07_second_place_96x96.png"
+  },
+  {
+   "name": "polite_clap",
+   "file": "08_polite_clap_96x96.png"
+  },
+  {
+   "name": "comic_despair",
+   "file": "09_comic_despair_96x96.png"
+  }
+ ],
+ "note": "Nine poses for his short scenes and the Festival, built like a manager. Clean-shaven, button nose, bushy eyebrows (Batch 4 revision 3). The face is replaced later by one hand-drawn head."
+}

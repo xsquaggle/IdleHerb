@@ -13,7 +13,12 @@
   "rare",
   "epic",
   "legendary",
-  "exotic"
+  "mythic",
+  "exotic",
+  "godly",
+  "ungodly",
+  "holy",
+  "grailed"
  ],
  "bursts": {
   "common": {
@@ -69,6 +74,91 @@
     "exotic_prism_shards_03_peak_48.png",
     "exotic_prism_shards_04_scatter_48.png"
    ]
+  },
+  "mythic": {
+   "what": "aurora_petals",
+   "frames": [
+    "mythic_aurora_petals_01_start_64.png",
+    "mythic_aurora_petals_02_expand_64.png",
+    "mythic_aurora_petals_03_peak_64.png",
+    "mythic_aurora_petals_04_scatter_64.png"
+   ],
+   "frame": [
+    64,
+    64
+   ],
+   "origin": [
+    32,
+    32
+   ]
+  },
+  "godly": {
+   "what": "sunburst_pearls",
+   "frames": [
+    "godly_sunburst_pearls_01_start_64.png",
+    "godly_sunburst_pearls_02_expand_64.png",
+    "godly_sunburst_pearls_03_peak_64.png",
+    "godly_sunburst_pearls_04_scatter_64.png"
+   ],
+   "frame": [
+    64,
+    64
+   ],
+   "origin": [
+    32,
+    32
+   ]
+  },
+  "ungodly": {
+   "what": "eclipse_shards",
+   "frames": [
+    "ungodly_eclipse_shards_01_start_64.png",
+    "ungodly_eclipse_shards_02_expand_64.png",
+    "ungodly_eclipse_shards_03_peak_64.png",
+    "ungodly_eclipse_shards_04_scatter_64.png"
+   ],
+   "frame": [
+    64,
+    64
+   ],
+   "origin": [
+    32,
+    32
+   ]
+  },
+  "holy": {
+   "what": "pearls_and_clouds",
+   "frames": [
+    "holy_pearls_and_clouds_01_start_64.png",
+    "holy_pearls_and_clouds_02_expand_64.png",
+    "holy_pearls_and_clouds_03_peak_64.png",
+    "holy_pearls_and_clouds_04_scatter_64.png"
+   ],
+   "frame": [
+    64,
+    64
+   ],
+   "origin": [
+    32,
+    32
+   ]
+  },
+  "grailed": {
+   "what": "golden_fountain",
+   "frames": [
+    "grailed_golden_fountain_01_start_64.png",
+    "grailed_golden_fountain_02_expand_64.png",
+    "grailed_golden_fountain_03_peak_64.png",
+    "grailed_golden_fountain_04_scatter_64.png"
+   ],
+   "frame": [
+    64,
+    64
+   ],
+   "origin": [
+    32,
+    32
+   ]
   }
  },
  "ladder": [
@@ -84,12 +174,6 @@
   "holy",
   "grailed"
  ],
- "to_come": [
-  "mythic",
-  "godly",
-  "ungodly",
-  "holy",
-  "grailed"
- ],
- "note": "One burst per rarity, four frames: start, expand, peak, scatter. Played at the Burst beat of the reveal ladder (style bible section 19). The game adds the light, rays, beams and colour flood around them."
+ "to_come": [],
+ "note": "One burst per rarity, four frames: start, expand, peak, scatter. Played at the Burst beat of the reveal ladder (style bible section 19). The game adds the light, rays, beams and colour flood around them. Common to Exotic are 48x48 (frame and origin at the top); the five top rarities are bigger, 64x64, and give their own frame and origin."
 }
