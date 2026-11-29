@@ -17,8 +17,8 @@ import { content, ui, floorName, txt } from './app/content';
 import { session } from './app/session';
 import { loadSave, loadSettings, saveSettings, writeSave } from './app/save';
 import { Backdrop } from './scene/backdrop';
-import { Tower, floorTop } from './scene/tower';
-import { Hud, TOP_H, BOTTOM_H } from './scene/hud';
+import { Tower } from './scene/tower';
+import { Hud } from './scene/hud';
 import { Toasts } from './scene/toast';
 import { Pip } from './scene/pip';
 import { Visitors } from './scene/visitors';
@@ -28,7 +28,7 @@ import { ChestsPanel, CardsPanel, ReplantPanel, SettingsPanel, TheatrePanel, Wel
 import type { Window } from './scene/window';
 import { coinFlight, flash } from './scene/fx';
 import jersey from '@fontsource/jersey-10/files/jersey-10-latin-400-normal.woff2?url';
-import tiny5 from '@fontsource/tiny5/files/tiny5-latin-400-normal.woff2?url';
+import galmuri9 from './assets/fonts/Galmuri9-latin.woff2?url';
 
 const bootEl = document.getElementById('boot');
 const setBoot = (t: string) => {
@@ -40,14 +40,16 @@ async function boot(): Promise<void> {
   setMuted(settings.muted);
 
   setBoot('Sprouting…');
-  const [big, body, small] = await Promise.all([
-    loadPixelFont({ id: 'big', family: 'Jersey10', url: jersey, size: 20, threshold: 110 }),
-    loadPixelFont({ id: 'body', family: 'Jersey10', url: jersey, size: 20, threshold: 110 }),
-    loadPixelFont({ id: 'small', family: 'Tiny5', url: tiny5, size: 8, threshold: 110 }),
+  // Each font is drawn at the one size where its own pixels land on whole pixels: Jersey 10's
+  // capitals are 10 pixels tall at 18.66 px (any other size breaks its strokes), Galmuri9's are 7
+  // at 10 px. Display text and body text share Jersey; `mid` is the small, still readable text.
+  const [display, mid] = await Promise.all([
+    loadPixelFont({ id: 'display', family: 'Jersey10', url: jersey, size: 18.66, threshold: 128 }),
+    loadPixelFont({ id: 'mid', family: 'Galmuri9', url: galmuri9, size: 10, threshold: 128 }),
   ]);
-  F.big = big;
-  F.body = body;
-  F.small = small;
+  F.big = display;
+  F.body = display;
+  F.mid = mid;
   await loadArt((f) => setBoot(`Sprouting… ${Math.round(f * 100)}%`));
 
   // The game: a save if there is one, else a new tower.
@@ -136,34 +138,29 @@ async function boot(): Promise<void> {
     applyView(canvas, view, size.w, size.h);
     app.stage.hitArea = new Rectangle(0, 0, view.w, view.h);
     backdrop.resize(view.w, view.h);
-    tower.setView(TOP_H, view.h - BOTTOM_H);
-    hud.layout(view.w, view.h);
-    const besideTower = Math.floor((view.w - 360) / 2) - 54;
-    pip.layout(view.w, view.h - BOTTOM_H, besideTower >= 120 ? besideTower : view.w - 70);
-    toasts.layout(view.w, () => hud.pinnedBottom());
-    visitors.layout(view.w, TOP_H + 30, view.h - BOTTOM_H - 30);
+    hud.layout(view.w, view.h, view.tall);
+    toasts.layout(() => hud.toastSpot());
+    fitTower();
     panel?.layout(view.w, view.h);
     for (const r of reveals) r.layout(view.w, view.h);
   }
+  /** The tower and the visitors take the band the HUD leaves; it moves when a HUD strip appears. */
+  function fitTower(): void {
+    const band = hud.band();
+    tower.setView(band.top, band.bottom);
+    visitors.layout(view.w, band.top + 30, band.bottom - 30);
+    pip.layout(hud.pipSpot());
+  }
+  toasts.hold = () => reveals.length > 0;
   layout();
   window.addEventListener('resize', layout);
   window.visualViewport?.addEventListener('resize', layout);
   new ResizeObserver(() => layout()).observe(stageEl);
 
-  // Start the camera on the highest open floor.
-  const openCount = game.state.worlds[0]!.floors.filter((f) => f.level > 0).length;
-  // The top open floor and the shutter above it share the view.
-  tower.camY = -232 - Math.max(1, openCount) * 120;
-  tower.glideTo(tower.camY);
+  // Start the camera on the newest part of the tower, with the open floors under it.
+  tower.showTop();
 
-  // Input: drag and wheel scroll the tower; taps are handled by each floor.
-  app.stage.on('pointerdown', (e: FederatedPointerEvent) => {
-    unlockAudio();
-    if (!panel && reveals.length === 0) tower.onDown(e);
-  });
-  app.stage.on('globalpointermove', (e: FederatedPointerEvent) => tower.onMove(e));
-  app.stage.on('pointerup', (e: FederatedPointerEvent) => tower.onUp(e));
-  app.stage.on('pointerupoutside', (e: FederatedPointerEvent) => tower.onUp(e));
+  // Input: the wheel scrolls the tower; presses are the tap-and-scroll gesture further down.
   app.stage.on('wheel', (e: FederatedWheelEvent) => {
     if (!panel && reveals.length === 0) tower.onWheel(e);
   });
@@ -192,7 +189,8 @@ async function boot(): Promise<void> {
     if (e.code === 'Space') spaceHeld = false;
   });
   function keyTap(): void {
-    if (panel || reveals.length) return;
+    if (panel || reveals.length || tapBudget < 1) return;
+    tapBudget -= 1;
     lastTapFloor = -1;
     game.dispatch({ type: 'tap', count: 1 });
   }
@@ -222,6 +220,8 @@ async function boot(): Promise<void> {
     const fv = tower.floors[i];
     return fv ? { layer: fv as Container, x: 180, y: 60 } : center();
   };
+  const HANDED_CHESTS = new Set(['chest.welcome', 'chest.hiring', 'chest.seed_packet']);
+  const TEXT_NOTE = (chest: string) => txt('chest_notes', chest);
   let comboWasFull = false;
   let recordPow = game.state.compostRecordPow;
   const queue: GameEvent[] = [];
@@ -258,7 +258,7 @@ async function boot(): Promise<void> {
         const top = e.floor === content.worlds[e.world]!.floors.length - 1;
         clock.after(0.05, () => {
           fv?.opened();
-          tower.glideTo(floorTop(e.floor));
+          tower.showTop(true);
         });
         clock.after(0.45, () => namedMoment('floor_open', floorPlace(e.floor), { cases: top ? ['top'] : [] }));
         toasts.show(`${ui('new_floor')} ${floorName(e.world, e.floor)}`);
@@ -289,9 +289,11 @@ async function boot(): Promise<void> {
         newCards.add(e.id);
         break;
       case 'chestOpened': {
+        // A chest the game hands over (Welcome Chest, Hiring Crate, seed packet) lands and waits
+        // for the player's tap; one opened from the Chests panel was tapped already.
+        const handed = HANDED_CHESTS.has(e.chest);
         const welcome = e.chest === 'chest.welcome';
-        if (welcome) pip.say('welcome_chest', 'jump');
-        void queueReveal({ chestId: e.chest, cards: e.cards, isNew: new Set(newCards) }).then(() => {
+        void queueReveal({ chestId: e.chest, cards: e.cards, isNew: new Set(newCards), wait: handed, note: handed ? TEXT_NOTE(e.chest) : undefined }).then(() => {
           if (welcome) pip.say('hire');
         });
         newCards.clear();
@@ -344,8 +346,95 @@ async function boot(): Promise<void> {
     }
   }
 
-  // Floors tell main which floor a tap landed on, for its numbers and coins.
-  for (const f of tower.floors) f.on('pointerdown', () => (lastTapFloor = f.index));
+  // Taps on the tower (GDD 6.1), with one gesture rule for the mouse and for a finger:
+  //  - released within HOLD_AFTER seconds, having moved less than MOVE_MAX pixels: one tap;
+  //  - held still for HOLD_AFTER: taps at HOLD_RATE until released, and this touch no longer scrolls;
+  //  - moved MOVE_MAX first: a scroll, which never taps.
+  // A tap on a floor harvests that floor; a tap anywhere else harvests the floor ready longest.
+  // All counted taps together stay under TAP_RATE_CAP.
+  const HOLD_AFTER = 0.15;
+  const MOVE_MAX = 8;
+  let tapBudget = 3;
+  let downFloor = -1;
+  interface Gesture {
+    x: number;
+    y: number;
+    t: number;
+    floor: number;
+    mode: 'wait' | 'hold' | 'scroll';
+    acc: number;
+  }
+  /** One gesture per finger, so two thumbs can tap in turn. */
+  const gestures = new Map<number, Gesture>();
+  function towerTap(floor: number, at: { x: number; y: number }): void {
+    if (panel || reveals.length || tapBudget < 1) return;
+    tapBudget -= 1;
+    const fv = floor >= 0 ? tower.floors[floor] : undefined;
+    if (fv && fv.canTap()) {
+      lastTapFloor = floor;
+      game.dispatch({ type: 'tap', count: 1, floor });
+      fv.tapFx(at);
+    } else {
+      lastTapFloor = -1;
+      game.dispatch({ type: 'tap', count: 1 });
+    }
+  }
+  // The floor under a press hears it before the stage does.
+  for (const f of tower.floors) f.on('pointerdown', () => (downFloor = f.index));
+  app.stage.on('pointerdown', (e: FederatedPointerEvent) => {
+    unlockAudio();
+    const floor = downFloor;
+    downFloor = -1;
+    if (panel || reveals.length) return;
+    tower.onDown(e);
+    gestures.set(e.pointerId, { x: e.global.x, y: e.global.y, t: 0, floor, mode: 'wait', acc: 0 });
+  });
+  app.stage.on('globalpointermove', (e: FederatedPointerEvent) => {
+    const g = gestures.get(e.pointerId);
+    if (g) {
+      if (g.mode === 'wait' && Math.hypot(e.global.x - g.x, e.global.y - g.y) >= MOVE_MAX) g.mode = 'scroll';
+      if (g.mode === 'hold') {
+        g.x = e.global.x;
+        g.y = e.global.y;
+        return;
+      }
+    }
+    tower.onMove(e);
+  });
+  const endGesture = (e: FederatedPointerEvent, tap: boolean) => {
+    tower.onUp(e);
+    const g = gestures.get(e.pointerId);
+    if (!g) return;
+    gestures.delete(e.pointerId);
+    if (tap && g.mode === 'wait') towerTap(g.floor, g);
+  };
+  app.stage.on('pointerup', (e: FederatedPointerEvent) => endGesture(e, true));
+  app.stage.on('pointerupoutside', (e: FederatedPointerEvent) => endGesture(e, false));
+  app.stage.on('pointercancel', (e: FederatedPointerEvent) => endGesture(e, false));
+  window.addEventListener('blur', () => gestures.clear());
+  /** Runs the held part of each gesture; called every frame. */
+  function stepGestures(dt: number): void {
+    if (gestures.size === 0) return;
+    if (panel || reveals.length) {
+      gestures.clear();
+      return;
+    }
+    for (const [id, g] of gestures) {
+      g.t += dt;
+      if (g.mode === 'wait' && g.t >= HOLD_AFTER) {
+        g.mode = 'hold';
+        tower.cancelDrag(id);
+        towerTap(g.floor, g);
+      } else if (g.mode === 'hold') {
+        g.acc += dt;
+        const every = 1 / game.t.HOLD_RATE;
+        while (g.acc >= every) {
+          g.acc -= every;
+          towerTap(g.floor, g);
+        }
+      }
+    }
+  }
 
   // Time away since the last save is paid now (GDD 13, offline).
   if (saved) {
@@ -381,10 +470,12 @@ async function boot(): Promise<void> {
     const dt = Math.min(dtMs, 100) / 1000;
 
     coinBudget = Math.min(6, coinBudget + dt * 8);
+    tapBudget = Math.min(3, tapBudget + dt * game.t.TAP_RATE_CAP);
+    stepGestures(dt);
     if (spaceHeld) {
       spaceT += dt;
-      while (spaceT >= 1 / 6) {
-        spaceT -= 1 / 6;
+      while (spaceT >= 1 / game.t.HOLD_RATE) {
+        spaceT -= 1 / game.t.HOLD_RATE;
         keyTap();
       }
     }
@@ -395,8 +486,11 @@ async function boot(): Promise<void> {
     clock.update(dt);
     tower.place(view.w);
     backdrop.update(tower.y, tower.x);
-    visitors.update(dt);
     hud.update(dt);
+    fitTower();
+    // A reveal owns the screen: banners wait behind it.
+    toasts.visible = reveals.length === 0;
+    visitors.update(dt);
     panel?.update(dt);
 
     // Screen shake moves everything but the overlay by whole pixels.
@@ -421,6 +515,8 @@ async function boot(): Promise<void> {
     hud,
     hooks: session.hooks,
     view: () => view,
+    /** The touches in progress and what each has become (tests). */
+    gestures: () => [...gestures.values()].map((g) => ({ ...g })),
     /** Drops every queued chest reveal (screenshot runs). */
     skipReveals: () => {
       for (const r of reveals.splice(0)) r.destroy({ children: true });

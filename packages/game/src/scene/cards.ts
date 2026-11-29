@@ -134,8 +134,9 @@ export function bigCard(id: string, level: number, opts: { newCard?: boolean; co
   let line2 = '';
   if (def.kind === 'manager') line2 = describeEffect(def.perk, level, content.tuning.PERK_PER_LEVEL);
   else line2 = def.traitDefs.map((t) => `${STAT_WORDS[t.stat] ?? t.stat} +${Math.round(t.base * 100)}%`).join(', ');
-  const row2 = new PixelText(F.small, line2.toUpperCase(), { align: 'center', color: C['ink-2'], maxWidth: 120 });
-  row2.position.set(90, 188 - F.small.capTop);
+  // What the card does, in the small readable face; two lines at most fit above the copies bar.
+  const row2 = new PixelText(F.mid, line2, { align: 'center', color: C['ink-1'], maxWidth: 126 });
+  row2.position.set(90, (row2.textHeight > F.mid.lineHeight ? 181 : 187) - F.mid.capTop);
   c.addChild(row2);
   if (opts.copies) {
     const [have, need] = opts.copies;
@@ -155,29 +156,41 @@ export function bigCard(id: string, level: number, opts: { newCard?: boolean; co
   return c;
 }
 
-/** A small collection tile: 76x96. */
-export const TILE_W = 76;
-export const TILE_H = 96;
+/** A small collection tile. Its name and level are in the small readable face, so the tile is roomy. */
+export const TILE_W = 100;
+export const TILE_H = 124;
+const ART = 56;
 export function smallCard(id: string, level: number, copies: number, need: number, owned: boolean): Container {
   const def = content.cards.get(id)!;
   const look = tierAt(cardTierIndex(id));
   const c = new Container();
   const g = new Graphics();
-  // Frame in the rarity colours: dark outline, main body, light top line.
-  box(g, 0, 0, TILE_W, TILE_H, C['ink-1'], 2);
-  box(g, 1, 1, TILE_W - 2, TILE_H - 2, owned ? look.main : C['ash-2'], 1);
-  g.rect(2, 1, TILE_W - 4, 1).fill(owned ? look.light : C['ash-3']);
-  g.rect(4, 4, TILE_W - 8, 56).fill(owned ? look.dark : C['ash-1']);
-  box(g, 4, 62, TILE_W - 8, 30, C['cream-3'], 1);
+  const W = TILE_W;
+  const H = TILE_H;
+  // Drop shadow, then the frame in the rarity colours: dark outline, main body, light top line.
+  box(g, 1, 2, W, H, C['ink-1'], 2).alpha = 1;
+  box(g, 0, 0, W, H, C['ink-1'], 2);
+  box(g, 1, 1, W - 2, H - 2, owned ? look.main : C['ash-2'], 1);
+  g.rect(2, 1, W - 4, 1).fill(owned ? look.light : C['ash-3']);
+  g.rect(2, H - 3, W - 4, 1).fill(owned ? look.dark : C['ash-1']);
+  // Picture window with soft rays in the rarity's colour.
+  const winH = 64;
+  g.rect(4, 4, W - 8, winH).fill(C['ink-1']);
+  g.rect(5, 5, W - 10, winH - 2).fill(owned ? look.dark : C['ash-1']);
+  if (owned) for (let i = 0; i < 5; i++) g.rect(11 + i * 18, 5, 4, winH - 2).fill({ color: look.main, alpha: 0.3 });
+  // Name plate.
+  box(g, 4, winH + 6, W - 8, H - winH - 10, C['ink-1'], 1);
+  g.rect(5, winH + 7, W - 10, H - winH - 12).fill(C['cream-3']);
+  g.rect(5, winH + 7, W - 10, 1).fill(C['cream-4']);
   c.addChild(g);
   const tex0 = cardArt(def);
   const art = new Sprite(tex0);
   if (def.kind === 'plant') {
-    art.texture = new Texture({ source: tex0.source, frame: new Rectangle(tex0.frame.x + 26, tex0.frame.y + 22, Math.min(56, tex0.width), Math.min(54, tex0.height)) });
-    art.position.set(10, 5);
+    art.texture = new Texture({ source: tex0.source, frame: new Rectangle(tex0.frame.x + 26, tex0.frame.y + 22, Math.min(ART, tex0.width), Math.min(54, tex0.height)) });
+    art.position.set(Math.floor((W - ART) / 2), 10);
   } else {
-    art.texture = new Texture({ source: tex0.source, frame: new Rectangle(tex0.frame.x + 20, tex0.frame.y + 2, 56, 56) });
-    art.position.set(10, 4);
+    art.texture = new Texture({ source: tex0.source, frame: new Rectangle(tex0.frame.x + 20, tex0.frame.y + 2, ART, ART) });
+    art.position.set(Math.floor((W - ART) / 2), 11);
   }
   if (!owned) art.tint = C['ink-2'];
   c.addChild(art);
@@ -185,32 +198,37 @@ export function smallCard(id: string, level: number, copies: number, need: numbe
   const pips = new Graphics();
   if (look.pips <= 5) {
     for (let i = 0; i < look.pips; i++) {
-      pips.rect(6 + i * 5, 6, 3, 3).fill(C['ink-1']);
-      pips.rect(7 + i * 5, 7, 1, 1).fill(look.light);
+      pips.rect(7 + i * 6, 7, 4, 4).fill(C['ink-1']);
+      pips.rect(8 + i * 6, 8, 2, 2).fill(look.light);
     }
   } else {
-    pips.rect(6, 6, 18, 3).fill(C['ink-1']);
-    pips.rect(7, 7, 16, 1).fill(C['gold-4']);
+    pips.rect(7, 7, 22, 4).fill(C['ink-1']);
+    pips.rect(8, 8, 20, 2).fill(C['gold-4']);
     for (let i = 0; i < look.pips - 5; i++) {
-      pips.rect(26 + i * 5, 6, 3, 3).fill(C['ink-1']);
-      pips.rect(27 + i * 5, 7, 1, 1).fill(look.light);
+      pips.rect(31 + i * 6, 7, 4, 4).fill(C['ink-1']);
+      pips.rect(32 + i * 6, 8, 2, 2).fill(look.light);
     }
   }
   c.addChild(pips);
-  const name = new PixelText(F.small, cardName(id).toUpperCase(), { align: 'center', color: C['ink-1'], maxWidth: TILE_W - 10 });
-  name.position.set(TILE_W / 2, 66 - F.small.capTop);
+  const name = new PixelText(F.mid, cardName(id), { align: 'center', color: C['ink-1'], maxWidth: W - 14, leading: -1 });
+  const oneLine = name.textHeight <= F.mid.lineHeight;
+  name.position.set(W / 2, winH + (oneLine ? 16 : 10) - F.mid.capTop);
   c.addChild(name);
   if (owned) {
-    const lv = new PixelText(F.small, `LV ${level}`, { color: C['ink-1'] });
-    lv.position.set(8, 84 - F.small.capTop);
+    const lv = new PixelText(F.mid, `Lv ${level}`, { color: C['wood-2'] });
+    lv.position.set(8, H - 17 - F.mid.capTop);
     c.addChild(lv);
     const bar = new Graphics();
-    box(bar, 30, 82, 40, 6, C['ink-1'], 1);
-    bar.rect(31, 83, 38, 4).fill(C['ink-2']);
-    const fw = Math.round(38 * Math.min(1, copies / Math.max(1, need)));
-    if (fw > 0) bar.rect(31, 83, fw, 4).fill(copies >= need ? C['leaf-4'] : look.main);
+    const bx = 12 + lv.textWidth;
+    const bw = W - 8 - bx;
+    box(bar, bx, H - 17, bw, 7, C['ink-1'], 1);
+    bar.rect(bx + 1, H - 16, bw - 2, 5).fill(C['ink-2']);
+    const fw = Math.round((bw - 2) * Math.min(1, copies / Math.max(1, need)));
+    if (fw > 0) {
+      bar.rect(bx + 1, H - 16, fw, 5).fill(copies >= need ? C['leaf-4'] : look.main);
+      bar.rect(bx + 1, H - 16, fw, 1).fill(copies >= need ? C['leaf-5'] : look.light);
+    }
     c.addChild(bar);
   }
   return c;
 }
-

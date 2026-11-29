@@ -79,7 +79,7 @@ export class CardsPanel extends Window {
   private sig = '';
 
   constructor() {
-    super(ui('cards'), 360, 520);
+    super(ui('cards'), 580, 560);
   }
 
   private signature(): string {
@@ -106,7 +106,7 @@ export class CardsPanel extends Window {
       const t = ink(title, { color: C['wood-2'] });
       t.position.set(0, y);
       this.body.addChild(t);
-      y += 16;
+      y += 20;
       ids.forEach((id, i) => {
         const own = s.cards[id];
         const def = content.cards.get(id)! as CardDef;
@@ -119,13 +119,13 @@ export class CardsPanel extends Window {
           tile.on('pointertap', () => this.showDetail(id));
           if (own.level < def.maxLevel && own.copies >= need) {
             const up = new Sprite(tex('icons/ui/upgrade_arrow_16.png'));
-            up.position.set(TILE_W - 20, 4);
+            up.position.set(TILE_W - 22, 6);
             tile.addChild(up);
             let t0 = Math.random() * 3;
             clock.every(() => {
               if (up.destroyed) return false;
               t0 += 0.016;
-              up.y = 4 + Math.round(Math.sin(t0 * 5));
+              up.y = 6 + Math.round(Math.sin(t0 * 5));
               return true;
             });
           }
@@ -312,15 +312,15 @@ export class ReplantPanel extends Window {
     for (const r of content.compostShop) {
       const lv = s.compostShop[r.id] ?? 0;
       const cost = g.compostShopCost(r.id);
-      const h = 46;
+      const name = ink(`${txt('shop', r.id)}  ${lv}/${r.maxLevel}`, { maxWidth: width - 106 });
+      const eff = new PixelText(F.mid, txt('shop_effects', r.id), { color: C['wood-2'], maxWidth: width - 106 });
+      const h = Math.max(46, name.textHeight + eff.textHeight + 14);
       row(rows, y, width, h);
-      const name = ink(`${txt('shop', r.id)}  ${lv}/${r.maxLevel}`);
       name.position.set(6, y + 5);
-      const eff = new PixelText(F.small, txt('shop_effects', r.id).toUpperCase(), { color: C['wood-3'], maxWidth: width - 100 });
-      eff.position.set(6, y + 22);
-      const buy = new Button({ w: 82, h: 26, look: 'leaf', label: cost ? formatCost(cost) : ui('max'), icon: tex('ui/compost_10.png') });
+      eff.position.set(6, y + 6 + name.textHeight);
+      const buy = new Button({ w: 88, h: 32, look: 'leaf', label: cost ? formatCost(cost) : ui('max'), icon: tex('ui/compost_10.png'), pad: [6, 4, 6, 4] });
       buy.enabled = !!cost && s.compost.gte(cost);
-      buy.position.set(width - 88, y + 10);
+      buy.position.set(width - 94, y + Math.floor((h - 32) / 2));
       buy.onTap = () => {
         if (g.dispatch({ type: 'buyCompostShop', id: r.id })) {
           sfx.levelUp();
@@ -383,7 +383,7 @@ export class SettingsPanel extends Window {
       mk(ui('open_saves'), 'wood', () => sh.openSaveFolder());
     }
     const where = shell ? ` · v${shell.info.version}${shell.info.portable ? ' portable' : ''}` : '';
-    const info = ink(`${ui('build')} ${__BUILD__}${where}`, { font: F.small, color: C['wood-3'] });
+    const info = ink(`${ui('build')} ${__BUILD__}${where}`, { font: F.mid, color: C['wood-3'] });
     info.position.set(0, y + 4);
     this.body.addChild(info);
     const help = ink(shell ? `${ui('controls_help')} ${ui('controls_help_desktop')}` : ui('controls_help'), { maxWidth: width, color: C['wood-2'] });

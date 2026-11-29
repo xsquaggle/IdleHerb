@@ -82,6 +82,22 @@ export class Tower extends Container {
     this.target = y;
   }
 
+  /**
+   * Puts the newest part of the tower (the next floor's shutter, or the top floor) just under the
+   * top of the view, so as many open floors as fit show below it.
+   */
+  showTop(glide = false): void {
+    const n = this.openCount();
+    const top = floorTop(session.game.nextFloor(0) >= 0 ? n : n - 1);
+    const y = top - 36 + (this.viewBottom - this.viewTop) / 2;
+    if (glide) this.target = y;
+    else {
+      this.camY = y;
+      this.clamp();
+      this.target = null;
+    }
+  }
+
   focusFloor(i: number): void {
     if (i < 0) this.glideTo(-ENTRANCE_H / 2);
     else this.glideTo(floorTop(i) + FLOOR_H / 2);
@@ -99,7 +115,7 @@ export class Tower extends Container {
     if (!d || e.pointerId !== d.id) return;
     const dy = e.global.y - d.y;
     d.moved = Math.max(d.moved, Math.abs(dy));
-    if (d.moved < 6) return;
+    if (d.moved < 8) return;
     const now = performance.now();
     const prev = this.camY;
     this.camY = d.cam - dy;
@@ -113,8 +129,15 @@ export class Tower extends Container {
 
   onUp(e: FederatedPointerEvent): void {
     if (!this.drag || e.pointerId !== this.drag.id) return;
-    if (this.drag.moved < 6) this.vel = 0;
+    if (this.drag.moved < 8) this.vel = 0;
     this.drag = null;
+  }
+
+  /** Drops the drag in progress: the touch became a hold and no longer scrolls. */
+  cancelDrag(pointerId: number): void {
+    if (!this.drag || this.drag.id !== pointerId) return;
+    this.drag = null;
+    this.vel = 0;
   }
 
   onWheel(e: FederatedWheelEvent): void {

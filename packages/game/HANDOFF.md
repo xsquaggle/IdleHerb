@@ -1,6 +1,38 @@
 # Game client handoff (Phase 1 vertical slice)
 
-Last updated 2026-11-28, about 07:25 UTC, by the Phase 1 build thread. Branch `claude/project-thread-da91tw`.
+Last updated 2026-11-29, 22:05 UTC, by the Phase 1 build thread. Branch `claude/project-thread-da91tw`.
+
+## PAUSED 2026-11-29 22:03 UTC (Lawson: "Pause all work.")
+
+Work on the game audit's fix-first list (`docs/audit/GAME_AUDIT_2026-11-29.md`, items 1 to 5) stopped mid-way. Everything below is committed and pushed. `pnpm check` and `pnpm test` (80 tests) pass on it. Nothing has been republished: the Artifact still shows the 2026-11-28 build.
+
+### Done in this pass
+
+1. **Coins counter (G1):** fixed for good in `engine/tween.ts` (a job can now stop a job of the same frame) and `pop()` in `engine/ui.ts`. The audit's 40-second tap test ends at rest.
+2. **Phone (G8, G9, G10, G12):**
+   - Fonts: Jersey 10 at its one crisp size (18.66 px, capitals 10) for `F.big` and `F.body`; Galmuri9 at 10 px (capitals 7, OFL, subset in `src/assets/fonts`, made by `tools/fonts/subset_galmuri.sh`) as `F.mid`, the smallest text. `F.small` is gone.
+   - Buttons pad their touch area to `MIN_HIT` 44 (`ButtonOpts.pad` sets it by hand). Bottom bar buttons are 36 tall.
+   - The gesture rule in `main.ts`: lifted inside 150 ms and 8 px is one tap; held still 150 ms taps at `HOLD_RATE` and locks scrolling for that touch; moved 8 px first is a scroll and never taps; a tap off a floor harvests the floor ready longest.
+3. **PC (G2, G11, G3):** `engine/resolution.ts` gives 1080p a 960x540 view at 2x (1440p 1280x720, 4K 960x540 at 4x), 2x with a shorter view under 1080 tall. `scene/hud.ts` is rewritten: a tall view has a solid board on top with quest and Combo strips under it; a wide view has two columns beside the tower (Coins, level, Gems, quest, Pip on the left; Combo and Spurt on the right) and no top bar. `hud.band()` gives the tower its part of the screen. The camera starts with the shutter near the top and the open floors under it (`tower.showTop()`).
+4. **Buy feel and decoration (A1, A3, A4):** new button look (stepped corners, bevel, gloss, shadow), a glint on pressable buttons, a hop when one becomes pressable, and a locked button fills as Coins come in. Each floor has a wooden name sign, a level chip with a milestone bar, and a pay chip. The buy button says "+N Levels" over the price. Buying makes the button and level hop, "+N" and the pay gain rise, the chip flash, leaves fly, workers cheer, and the sound climbs while held. Windows fit their content and have brass corners.
+5. **Chest reveal (A2, A6, A7, A9):** `scene/reveal.ts` has an opaque theatre stage pushed in 2x to 4x for Arrive to Burst and pulled back to 1x for the Show. The Welcome Chest, Hiring Crate and seed packet land and wait for the player's tap (client side: the core has already granted the cards, so the simulator is untouched). Banners wait behind a reveal.
+
+### In progress when paused
+
+- The touch test (`f_touch.cjs` from the audit's scripts) passes for hold (13 taps in 2 s), quick taps, tap on the entrance and hold-to-buy. Its drag case reads as a hold only because the test tool sends touch moves about 250 ms apart; check a real drag on a phone.
+- Screens checked by screenshot: phone 390x844, PC 720p and 1080p, Lawson's 1256x928 window, phone sideways. Not yet checked: Settings panel, the card detail view, a Spurt running, the wide view with Combo and Spurt both on, iPad.
+
+### Next
+
+1. Art Director's notes (style bible v2.0, PR #24), not yet applied: the push-in move takes at most 0.2 s and is a cut with Reduce motion (it is 0.3 s now); buttons drawn 32 or 40 tall (floor buy is 38, hire 30, panel buttons 28 to 30); bottom bar 48 tall (46 now); badges never red (the chest count badge is red).
+2. View and bar sizes as data (`VIEW_TALL_FROM`, `VIEW_TALL_HEIGHT`, `BAR_DOCK_FROM`, bar heights): today they are constants in `resolution.ts` and `hud.ts`. Then bring `docs/tech/03` and `08` in line.
+3. Merge `main` into this branch (it has PRs #18 to #24) before anything goes public.
+4. Republish the Artifact: `pnpm build:single`, the artifact-page script, publish to the same link.
+5. Then the second-pass list from step 6 (`docs/audit/SECOND_PASS_2026-11-29.md`, section 5; design in `docs/design/ARRIVALS.md`).
+
+### Open questions
+
+- None for Lawson. For the design thread: my scale rule keeps 2x down to a 1200-wide window (theirs divides by 640); small windows under 1200x720 fall to 1x.
 
 ## What this is
 

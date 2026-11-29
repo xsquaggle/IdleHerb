@@ -94,6 +94,8 @@ export function wipeSave(): void {
   try {
     localStorage.removeItem(KEY);
     localStorage.removeItem(BACKUP);
+    // Pip's "already said" list lives beside the save for now; a new tower hears Pip again.
+    localStorage.removeItem('sprout-tower.pip');
   } catch {
     /* storage blocked */
   }

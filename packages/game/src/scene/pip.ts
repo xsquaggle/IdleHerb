@@ -26,15 +26,20 @@ export class Pip extends Container {
   private readonly bubble = new Container();
   private readonly bubbleBg = new Graphics();
   private readonly text: PixelText;
+  /** The same line in the smaller font, for when the big one will not fit over Pip's head. */
+  private readonly small: PixelText;
   private seen: Record<string, true> = {};
   private queue: { id: string; pose: Pose }[] = [];
   private showing = false;
   private hideJob: { kill(): void } | null = null;
   private dismiss: (() => void) | null = null;
   private baseY = 0;
-  private w = 0;
   private talkT = 0;
   private room = 300;
+  private above = false;
+  private top = 0;
+  private spotSig = '';
+  private line = '';
 
   constructor() {
     super();
@@ -43,8 +48,9 @@ export class Pip extends Container {
     } catch {
       this.seen = {};
     }
-    this.text = new PixelText(F.body, '', { color: C['ink-1'], maxWidth: 200 });
-    this.bubble.addChild(this.bubbleBg, this.text);
+    this.text = new PixelText(F.body, '', { color: C['ink-1'], maxWidth: 200, leading: -4 });
+    this.small = new PixelText(F.mid, '', { color: C['ink-1'], maxWidth: 200, leading: 1 });
+    this.bubble.addChild(this.bubbleBg, this.text, this.small);
     this.addChild(this.bubble, this.sprite);
     this.visible = false;
     this.eventMode = 'static';
@@ -61,14 +67,63 @@ export class Pip extends Container {
     });
   }
 
-  /** `room`: how wide the bubble may be (wide screens keep it beside the tower). */
-  layout(w: number, bottom: number, room = w - 70): void {
-    this.w = w;
-    this.room = room;
-    this.baseY = bottom - 52;
-    this.x = 4;
+  /**
+   * `x`, `bottom`: where Pip stands. `room`: how wide the bubble may be. `above`: the bubble sits
+   * over Pip's head (a column beside the tower) and not beside him (a phone's full width).
+   */
+  layout(spot: { x: number; bottom: number; room: number; above: boolean; top: number }): void {
+    const sig = `${spot.x},${spot.bottom},${spot.room},${spot.above},${spot.top}`;
+    if (sig === this.spotSig) return;
+    this.spotSig = sig;
+    this.room = spot.room;
+    this.above = spot.above;
+    this.top = spot.top;
+    this.baseY = spot.bottom - 52;
+    this.x = spot.x;
     if (!this.showing) this.y = this.baseY + 60;
-    else this.y = this.baseY;
+    else {
+      this.y = this.baseY;
+      this.drawBubble();
+    }
+  }
+
+  /** Draws the bubble for the current line and room. It grows from its bottom-left corner. */
+  private drawBubble(): void {
+    const maxW = Math.max(104, Math.min(260, this.room));
+    this.text.setMaxWidth(maxW - 14);
+    this.text.text = this.line;
+    // Over Pip's head in a column, a long line in the big font can reach the quest note: go smaller.
+    const room = this.baseY - 6 - this.top;
+    const useSmall = this.above && this.text.textHeight + 6 > room;
+    this.text.visible = !useSmall;
+    this.small.visible = useSmall;
+    const t = useSmall ? this.small : this.text;
+    if (useSmall) {
+      this.small.setMaxWidth(maxW - 14);
+      this.small.text = this.line;
+    }
+    const bw = t.textWidth + 14;
+    const bh = 7 + t.font.cap + (t.lineCount - 1) * (t.font.lineHeight + (t.opts.leading ?? 0)) + 9;
+    const g = this.bubbleBg;
+    g.clear();
+    box(g, 0, 0, bw, bh, C['ink-1'], 2);
+    box(g, 1, 1, bw - 2, bh - 2, C['cream-4'], 1);
+    g.rect(2, bh - 3, bw - 4, 1).fill(C['cream-2']);
+    t.position.set(7, 7 - t.font.capTop);
+    this.bubble.pivot.set(0, bh);
+    if (this.above) {
+      // Tail down toward Pip.
+      g.rect(14, bh - 1, 5, 4).fill(C['ink-1']);
+      g.rect(15, bh - 2, 3, 4).fill(C['cream-4']);
+      this.bubble.position.set(0, -6);
+      this.hitArea = new Rectangle(0, -6 - bh, Math.max(48, bw), bh + 6 + 52);
+    } else {
+      // Tail left toward Pip.
+      g.rect(-4, bh - 12, 5, 3).fill(C['ink-1']);
+      g.rect(-2, bh - 11, 3, 1).fill(C['cream-4']);
+      this.bubble.position.set(50, 44);
+      this.hitArea = new Rectangle(0, 44 - bh, 50 + bw, bh + 10);
+    }
   }
 
   /** Says a line once ever, by its id in text/en.yaml `pip`. */
@@ -99,23 +154,9 @@ export class Pip extends Container {
       /* storage blocked */
     }
     const line = pipLine(item.id)!;
-    const maxW = Math.max(120, Math.min(260, this.room));
-    this.text.setMaxWidth(maxW - 14);
-    this.text.text = line;
-    const bw = this.text.textWidth + 14;
-    const bh = this.text.textHeight + 12;
-    const g = this.bubbleBg;
-    g.clear();
-    box(g, 0, 0, bw, bh, C['ink-1'], 2);
-    box(g, 1, 1, bw - 2, bh - 2, C['cream-4'], 1);
-    g.rect(2, bh - 3, bw - 4, 1).fill(C['cream-2']);
-    // Tail toward Pip.
-    g.rect(-4, bh - 12, 5, 3).fill(C['ink-1']);
-    g.rect(-2, bh - 11, 3, 1).fill(C['cream-4']);
-    this.text.position.set(7, 6 - F.body.capTop + 2);
-    this.bubble.position.set(50, 44 - bh);
+    this.line = line;
+    this.drawBubble();
     this.bubble.scale.set(0.3);
-    this.hitArea = new Rectangle(0, 44 - bh, 50 + bw, bh + 10);
     this.visible = true;
     this.sprite.texture = poseTex(item.pose === 'talk' ? 'wave' : item.pose);
     sfx.pip();

@@ -109,9 +109,12 @@ export const sfx = {
     tone(880, 0.18, { type: 'square', vol: 0.08, at: 0.05 });
     tone(1320, 0.2, { type: 'square', vol: 0.07, at: 0.1 });
   },
-  buy(): void {
-    tone(520, 0.06, { type: 'triangle', vol: 0.3 });
-    tone(780, 0.08, { type: 'triangle', vol: 0.25, at: 0.05 });
+  /** Buying a level. `streak`: buys in a row (a held button), each one a little higher. */
+  buy(streak = 0): void {
+    const up = 2 ** (Math.min(14, streak) / 12);
+    tone(520 * up, 0.06, { type: 'triangle', vol: 0.3 });
+    tone(780 * up, 0.08, { type: 'triangle', vol: 0.25, at: 0.05 });
+    if (streak >= 5) tone(1560 * up, 0.05, { type: 'square', vol: 0.05, at: 0.08 });
   },
   levelUp(): void {
     [0, 2, 4, 5].forEach((s, i) => tone(note(s), 0.16, { type: 'square', vol: 0.1, at: i * 0.07 }));

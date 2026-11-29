@@ -275,3 +275,12 @@ ui:
   theatre_all: Play all eleven
   player_level: Level
   quest_done: Quest done!
+  level_one: Level
+  level_many: Levels
+  speed: Speed
+
+# One line under a chest's name while it waits to be opened (chests the game hands over).
+chest_notes:
+  chest.welcome: Three gardeners want to work here!
+  chest.hiring: A new manager has brought friends.
+  chest.seed_packet: Seeds for your first plants.

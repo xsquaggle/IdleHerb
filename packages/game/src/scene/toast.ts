@@ -8,23 +8,24 @@ import { clock, ease } from '../engine/tween';
 export class Toasts extends Container {
   private queue: { text: string; color: number }[] = [];
   private busy = false;
-  private w = 0;
-  private top: () => number = () => 40;
+  private current = '';
+  private spot: () => { x: number; y: number; maxW: number } = () => ({ x: 180, y: 40, maxW: 300 });
+  /** True while something owns the screen (a reveal): banners wait for it. */
+  hold: () => boolean = () => false;
 
   constructor() {
     super();
     this.eventMode = 'none';
   }
 
-  /** `top` gives the y where banners hang, below whatever is pinned at the top. */
-  layout(w: number, top: () => number): void {
-    this.w = w;
-    this.top = top;
+  /** `spot` gives where banners hang (their top middle) and how wide they may be. */
+  layout(spot: () => { x: number; y: number; maxW: number }): void {
+    this.spot = spot;
   }
 
   show(text: string, color = C['gold-4']): void {
-    // Drop repeats of the toast already waiting.
-    if (this.queue.some((q) => q.text === text)) return;
+    // Drop repeats of the banner showing now or already waiting.
+    if (text === this.current || this.queue.some((q) => q.text === text)) return;
     this.queue.push({ text, color });
     if (!this.busy) void this.next();
   }
@@ -33,21 +34,25 @@ export class Toasts extends Container {
     const item = this.queue.shift();
     if (!item) {
       this.busy = false;
+      this.current = '';
       return;
     }
     this.busy = true;
+    this.current = item.text;
+    while (this.hold()) await clock.wait(0.25);
+    const spot = this.spot();
     const c = new Container();
-    const t = new PixelText(F.body, item.text, { align: 'center', color: item.color, maxWidth: Math.min(300, this.w - 40) });
+    const t = new PixelText(F.body, item.text, { align: 'center', color: item.color, maxWidth: Math.min(300, spot.maxW - 20), leading: -4 });
     const bw = t.textWidth + 20;
-    const bh = t.textHeight + 12;
+    const bh = 7 + t.font.cap + (t.lineCount - 1) * (t.font.lineHeight - 4) + 8;
     const g = new Graphics();
     box(g, -Math.floor(bw / 2), 0, bw, bh, C['ink-1'], 2);
     box(g, -Math.floor(bw / 2) + 1, 1, bw - 2, bh - 2, C['ink-2'], 1);
     g.rect(-Math.floor(bw / 2) + 2, 1, bw - 4, 1).fill(C['lavender-2']);
-    t.position.set(0, 6 - t.font.capTop + Math.floor((t.font.lineHeight - t.font.cap) / 2) - 1);
+    t.position.set(0, 7 - t.font.capTop);
     c.addChild(g, t);
-    const y0 = this.top();
-    c.position.set(Math.floor(this.w / 2), y0 - 6);
+    const y0 = spot.y;
+    c.position.set(spot.x, y0 - 6);
     c.alpha = 0;
     this.addChild(c);
     void clock.tween(c, { alpha: 1 }, 0.1);

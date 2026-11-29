@@ -1,7 +1,9 @@
 /**
  * A modal window: a dim shade, a wood-framed parchment panel with a title and a
  * close button, and a body that scrolls when its content is taller than the
- * screen. Panels (chests, cards, Replant, settings) build on it.
+ * screen. The panel is as tall as its content needs, up to its limit, so a short
+ * list is not one row on an empty sheet. Panels (chests, cards, Replant,
+ * settings) build on it.
  */
 import { Container, Graphics, Rectangle, type FederatedPointerEvent, type FederatedWheelEvent } from 'pixi.js';
 import { PixelText } from '../engine/font';
@@ -39,7 +41,7 @@ export abstract class Window extends Container {
     this.shade = new Shade(1, 1);
     this.shade.on('pointertap', () => this.close());
     this.titleText = new PixelText(F.big, title, { align: 'center', color: C.white, outline: true });
-    this.closeBtn = new Button({ w: 24, h: 24, look: 'red', icon: tex('icons/ui/close_16.png') });
+    this.closeBtn = new Button({ w: 26, h: 24, look: 'red', icon: tex('icons/ui/close_16.png'), pad: [8, 8, 12, 12] });
     this.closeBtn.onTap = () => this.close();
     this.viewport.addChild(this.body);
     this.viewport.mask = this.clip;
@@ -72,36 +74,52 @@ export abstract class Window extends Container {
     this.sw = sw;
     this.sh = sh;
     this.shade.resize(sw, sh);
-    const w = Math.min(this.maxW, sw - 12);
-    const h = Math.min(this.maxH, sh - 12);
-    const x = Math.floor((sw - w) / 2);
-    const y = Math.floor((sh - h) / 2);
-    this.frame.clear();
-    panel(this.frame, x, y, w, h);
-    // Title bar on the wood.
-    this.frame.rect(x + 5, y + 5, w - 10, 22).fill(C['wood-3']);
-    this.frame.rect(x + 5, y + 26, w - 10, 1).fill(C['wood-2']);
-    this.titleText.position.set(x + Math.floor(w / 2), y + 16 - F.big.capTop - Math.ceil(F.big.cap / 2));
-    this.closeBtn.position.set(x + w - 28, y + 4);
-    this.bw = w - 22;
-    this.bh = h - 40;
-    this.viewport.position.set(x + 11, y + 32);
-    this.viewport.hitArea = new Rectangle(0, 0, this.bw, this.bh);
-    this.clip.clear();
-    this.clip.rect(x + 6, y + 28, w - 12, h - 34).fill(0xffffff);
+    this.bw = Math.min(this.maxW, sw - 12) - 22;
     this.rebuild();
   }
 
-  /** Rebuilds the body content in place, keeping the scroll. */
+  /** Rebuilds the body content in place, keeping the scroll, and fits the frame to it. */
   rebuild(): void {
     for (const c of this.body.removeChildren()) c.destroy({ children: true });
     this.build(this.bw);
     this.contentH = this.body.height;
+    this.place();
     this.setScroll(this.scrollY);
   }
 
+  /** Draws the frame round the content: as tall as it needs, no taller than the screen allows. */
+  private place(): void {
+    const w = this.bw + 22;
+    const h = Math.min(this.maxH, this.sh - 12, Math.max(90, this.contentH + 48));
+    const x = Math.floor((this.sw - w) / 2);
+    const y = Math.floor((this.sh - h) / 2);
+    const f = this.frame;
+    f.clear();
+    // A soft shadow under the panel lifts it off the shade.
+    f.rect(x + 3, y + h, w - 6, 2).fill({ color: C['ink-1'], alpha: 0.4 });
+    panel(f, x, y, w, h);
+    // Title board on the wood, with a brass line under it.
+    f.rect(x + 5, y + 5, w - 10, 22).fill(C['wood-3']);
+    f.rect(x + 5, y + 5, w - 10, 1).fill(C['wood-4']);
+    f.rect(x + 5, y + 25, w - 10, 1).fill(C['wood-1']);
+    f.rect(x + 5, y + 26, w - 10, 1).fill(C['gold-3']);
+    f.rect(x + 5, y + 27, w - 10, 1).fill(C['wood-2']);
+    // A thin ruled border on the parchment.
+    f.rect(x + 7, y + 30, w - 14, 1).fill(C['cream-2']);
+    f.rect(x + 7, y + h - 8, w - 14, 1).fill(C['cream-2']);
+    f.rect(x + 7, y + 30, 1, h - 37).fill(C['cream-2']);
+    f.rect(x + w - 8, y + 30, 1, h - 37).fill(C['cream-2']);
+    this.titleText.position.set(x + Math.floor(w / 2), y + 16 - F.big.capTop - Math.ceil(F.big.cap / 2));
+    this.closeBtn.position.set(x + w - 31, y + 3);
+    this.bh = h - 42;
+    this.viewport.position.set(x + 11, y + 34);
+    this.viewport.hitArea = new Rectangle(0, 0, this.bw, this.bh);
+    this.clip.clear();
+    this.clip.rect(x + 8, y + 31, w - 16, h - 39).fill(0xffffff);
+  }
+
   private setScroll(s: number): void {
-    const max = Math.max(0, this.contentH - this.bh + 6);
+    const max = Math.max(0, this.contentH - this.bh + 4);
     this.scrollY = Math.max(0, Math.min(max, s));
     this.body.y = -Math.round(this.scrollY);
   }

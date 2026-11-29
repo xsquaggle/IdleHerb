@@ -193,6 +193,8 @@ export class PixelText extends Container {
   private _color: number;
   textWidth = 0;
   textHeight = 0;
+  /** How many lines the text wrapped to. */
+  lineCount = 1;
 
   constructor(
     readonly font: PixelFont,
@@ -297,5 +299,6 @@ export class PixelText extends Container {
     this.used = 1;
     this.textWidth = widest;
     this.textHeight = lines.length * lh - (this.opts.leading ?? 0);
+    this.lineCount = lines.length;
   }
 }
