@@ -1,6 +1,6 @@
 # Sprout Tower Style Bible v1
 
-Status: v1.9, Phase 0. Owner: Art Director. Applies to every sprite, background, UI piece, icon, effect and marketing image in the game.
+Status: v2.0, Phase 0. Owner: Art Director. Applies to every sprite, background, UI piece, icon, effect and marketing image in the game.
 
 This is the single source of truth for how Sprout Tower looks. If an asset and this document disagree, the asset is wrong, or this document gets a new version. Nobody "interprets around" it.
 
@@ -8,7 +8,7 @@ Companion pages:
 
 - [HEMP_ART.md](HEMP_ART.md): the exact look of hemp, the planned hemp art, and the never list.
 - [CLEANUP_ROUTE.md](CLEANUP_ROUTE.md): how a generated image becomes a production sprite, with real before/after results.
-- [ASSET_BATCH_01.md](ASSET_BATCH_01.md) to [ASSET_BATCH_04.md](ASSET_BATCH_04.md): the numbered prompt batches.
+- [ASSET_BATCH_01.md](ASSET_BATCH_01.md) to [ASSET_BATCH_05B.md](ASSET_BATCH_05B.md): the numbered prompt batches.
 - [BATCH_PLAN.md](BATCH_PLAN.md): what each later batch holds, up to a four-world launch.
 - [palette/](palette/): the locked master palette in four file formats.
 
@@ -72,10 +72,18 @@ Things found in the references that production must fix:
 
 ## 3. Canvas and pixel scale
 
-One rule: **every art pixel in the game is the same size on screen.** The game renders a 640×360 art-pixel canvas and scales it by a whole number (3× at 1080p, 4× at 1440p, 6× at 4K). Ultrawide screens show a wider view, never a stretched one.
+One rule: **every art pixel in a layer is the same size on screen.** The game draws a view of whole art pixels and scales it by a whole number. Ultrawide screens show a wider view, never a stretched one.
 
-- No sprite is ever scaled by a non-whole number, rotated more than a few degrees, or shown at a "zoomed" size next to normal sprites.
-- No full-screen illustrations at another pixel scale. The title screen, chest opening and world map are composed from in-game sprites. B1 stays as marketing art.
+**The view** (design 0.6, ARRIVALS 3.1; v2.0 replaces the 640×360 view at 3× of the earlier versions):
+
+- **PC:** 540 to 720 art pixels tall, so four or more floors show. That is 960×540 at 1080p (2×) and at 4K (4×), and 1280×720 at 1440p (2×). The scale is the largest whole number, never below 2, that keeps the view at least 540 tall. A smaller window keeps 2× and shows a shorter view, never less than 360 tall. The side columns hold the widgets. The engine owns the formula (`docs/tech/03`).
+- **Phone, held upright:** one art pixel per point, as the slice already draws it, about 390 art pixels wide.
+- **What it means for art:** nothing is redrawn. On a 1080p screen sprites now draw at 2×: a worker is about 140 screen pixels tall, a Body capital 14. Parallax strips already tile sideways and the game draws the sky, so a 1280-wide view needs no new background art. Layouts are built for the smallest view (640×360 on PC, 360 wide on a phone) and anchor to the edges, so a bigger view shows more tower and more background, never stretched art.
+
+**Staged scenes push in** (design 0.6, ARRIVALS 9.2). The chest stage, and on a PC view a field spot, may push the whole world view in to 2×. The whole world layer zooms by a whole number, so every pixel on it stays the same size as every other. The move takes at most 0.2 seconds, sampled nearest-neighbour, and no frame rests at a scale between 1× and 2×. With Reduce motion it is a cut. The UI layer keeps its own whole-number scale (`docs/tech/03`), so a button over the stage may have smaller pixels than the chest: the rule is one pixel size per layer.
+
+- No sprite is ever scaled on its own, by any number, rotated more than a few degrees, or shown at a "zoomed" size next to the normal sprites of its layer.
+- No full-screen illustrations at another pixel scale. The title screen, chest stage and world map are composed from in-game sprites. B1 stays as marketing art.
 
 ### Size table (art pixels)
 
@@ -83,7 +91,8 @@ These are the sizes the cleaned sprites really have (measured 2026-11-29, after 
 
 | Asset class | Size | Notes |
 |---|---|---|
-| Screen | 640×360 | Three floors fill the height |
+| PC view | 960×540 (1080p, 4K) or 1280×720 (1440p), never under 640×360 | 540 to 720 tall at a whole-number scale: four to six floors (design 0.6) |
+| Phone view | about 390 wide, held upright | One art pixel per point |
 | Floor module | 360×120 | Includes the shell. Shell, locked shutter, construction scene, contents and back wall all overlay 1:1 |
 | Floor shell | beams 8 tall (top and bottom), posts about 12 wide | Interior about 336×104 |
 | Floor content zone | x 20 to 340, floor line at y 112 | Feet and planter bases sit on y 112. Every `floor.json` uses `baseline_y` 112 |
@@ -112,7 +121,8 @@ These are the sizes the cleaned sprites really have (measured 2026-11-29, after 
 | Pip | 48×48 | |
 | Artifact icon | 48×48 | |
 | UI panel 9-slice | corner 8 | |
-| Buttons | 16, 20 or 24 tall | Smallest click target 16×16 |
+| Buttons | 16, 20 or 24 tall with a mouse; 32 or 40 tall on touch | Smallest click target 16×16 with a mouse, 44×44 points on touch (section 16) |
+| Bottom bar | 48 tall | Up to five tabs with 32×32 icons (design 0.6) |
 | Background strip | 360×90 repeating, edge pieces 116×90 | One pixel per art pixel |
 | Parallax strip | 320 to 360 tall, 640 or wider | Tiles left to right |
 | Particles | 3×3 to 9×9 | On the grid |
@@ -123,6 +133,12 @@ These are the sizes the cleaned sprites really have (measured 2026-11-29, after 
 | Field tool | rod 96×64, spade and pickaxe 48×48 | Eleven tiers each. The rod reaches in from the lower left |
 | Fish, finds, ores, Geodes | 48×48 | Content inside 44×44, like every icon |
 | Field crate | 64×48, closed and open | Tackle Box and Buried Chest, eleven tiers each |
+| Chest stage | Pieces: back drape 64×300, stage floor 64×60, valance 64×20 and garland 64×24 (all tiling sideways), side curtains 96×300 each, rug 128×24 | Design 0.6. Built around the view, so any width fits (section 15) |
+| Bar and widget icons | 32 and 24 | Design 0.6: the Map signpost, the chest pile, the Morning Basket empty and full, the buy dial, the Gem Shop, the Seasons wheel, the Seedling |
+| Arrival sprout | seed 12×12 in four turning frames; shoot 32×32 in five frames; leaf burst 32×32 in four frames | Design 0.6, the Sprout beat of an arrival (section 19) |
+| Compost heap | prop 64×48 and icon 32×32, five stages each | Design 0.6: the Replant Seedling and the ceremony. Fireflies are hand-made 5×5 particles |
+| Season title ornament | 176×56, with a plain text band about 128×16 in its middle | Design 0.6, the Replant ceremony |
+| Entrance prop | 16×20 to 48×48 | Design 0.6, on the street by the tower door (section 13) |
 
 ### What the engine needs from art
 
@@ -420,6 +436,14 @@ Fishing, digging and mining happen at spots (EXPANSION section 6). A spot is sho
 - **Tools** have eleven tiers, each in its tier's look (section 8). The rod is drawn reaching in from the lower left, as if the player holds it; the spade and the pickaxe are 48×48. **Helpers** are 48×48 animals or gnomes in clothes, feet on y 44, never people with wings or anything held to a mouth.
 - **What a spot gives** (fish, finds, ores, Geodes) are 48×48 icons, one per tier, in the tier's look. **Field crates** (Tackle Box, Buried Chest) are 64×48 chests, closed and open, whose trim follows the tier like the card frames.
 - **Words** follow EXPANSION section 14: fishing is catch and release (no fish on a plate, no hook in a mouth), rocks break, split or pop open and are mined with picks, hammers and carts, never blasted, and nothing cracks. No mushrooms anywhere.
+- **On a PC view** the field screen may push in to 2× (section 3). The art is the same either way.
+
+### The entrance (design 0.6)
+
+Each of the five doors puts a small prop at the tower's entrance when it arrives (ARRIVALS 9.7), so the ground floor tells the story of what the player has unlocked: a parcel shelf (the chest pile), a noticeboard (Goals), a seed cabinet (Cards), a trophy shelf (trophies), a study lamp (Learn) and a signpost (the Map), with the compost heap beside the tower (Replant).
+
+- They stand on the street line either side of the B20 entrance, never in front of the door, in the entrance's own wood, brick and terracotta. The study lamp is the one exception: it sits inside the roof's arched attic window.
+- Each is 16×20 to 48×48. A tap on one opens its door, so on touch its target pads out to 44×44 points (section 16). They are an echo of the bar, never the only way in.
 
 ---
 
@@ -437,6 +461,17 @@ From B26, cleaned to the grid. Layers, back to front, with suggested scroll spee
 
 **World 1 sky bands**, horizon upward: `gold-4`, `clay-5`, `rose-3`, `lavender-4`, `lavender-3`, `lavender-2`, `sky-1`, `lavender-1`, `ink-2`, then stars. Bands get taller as they go up (about 10, 14, 18, 24, 32, 48, 64 pixels, then as needed). Flat bands, no dithering. This lets the tower climb from the street to the stars without a seam.
 
+**Dusk, night and dawn** (design 0.6, the Replant ceremony, ARRIVALS 9.3) are drawn by the game, not by new strips. The sky switches band table, the far, town and street layers take a multiply tint (`docs/tech/03`, the light layer), and the lit windows and lamps stay bright: the clean-up cuts each town layer's lit windows into a separate light layer that is drawn above the tint.
+
+| Moment | Sky bands, horizon upward | Tint over the layers |
+|---|---|---|
+| Golden hour (normal) | the World 1 table above | none |
+| Dusk | `clay-4`, `rose-2`, `rose-1`, `lavender-3`, `lavender-2`, `lavender-1`, `ink-2` | multiply `lavender-4` |
+| Night | `lavender-1`, `sky-1`, `ink-2`, `ink-1`, then stars | multiply `stone-3` |
+| Dawn | `gold-5`, `gold-4`, `rose-4`, `sky-5`, `sky-4`, `sky-3` | multiply `rose-4` |
+
+Band heights follow the World 1 table. If the tint does not read in the first build of the ceremony, dusk and dawn get their own strips in a later batch.
+
 **Worlds 2 to 4** use the same five layers and the same band method. B17 (Loomington) and B18 (Papaya Cay) are single paintings, so both are drawn again as separate layers, with those images as the guide for what is in them. Mount Mitten's layers are new (section 7).
 
 ---
@@ -445,8 +480,10 @@ From B26, cleaned to the grid. Layers, back to front, with suggested scroll spee
 
 - **Large card (180×240):** layout from B25 at one sixth size. Name banner on top, art window (about 108×100), level badge, progress bar, two stat rows. Frame shape and ornament from B8, one per rarity.
 - **Small card (64×88):** 48×48 picture, rarity frame colour, rarity pips (1 to 11, shown as in section 8), level number drawn by the game.
-- **Card art:** the plant or person sits on a simple two-band backdrop in the rarity colour. No scenery.
+- **Card art:** the plant or person is drawn on a transparent background, and the game sits it on a simple two-band backdrop in the rarity colour. No scenery.
 - **Chests (B10):** the six chest tiers of the design (GDD 8.3), closed and open. Material tells the tier: Wooden Crate (planks and iron, **B1** common chest), Copper Chest (warm copper bands with a green verdigris trim), Silver Chest (silver plates with a blue sapphire lock), Golden Chest (gold with laurel, **B1** legendary chest), Crystal Chest (amethyst crystal panels in a silver frame), Starlight Chest (night-blue with gold stars and a prismatic crystal lock). A chest's tier is not the rarity of what is inside: the light that leaks out of it tells that (section 19).
+- **Chest stage** (design 0.6, ARRIVALS 9.2): a tap on the chest pile pushes the view in to 2× on a small theatre. It is built from pieces around the view, so it fits a phone, a 1080p and a 1440p view alike: a back drape and a stage floor that tile sideways, a valance and a lantern garland along the top, a curtain swag at each side anchored to the view's edges, and a round woven rug at the centre of the floor where the chest sits. The area above the valance is the back drape's darkest colour, filled by the game. The spotlight is the game's light pool. Plum velvet, warm wood and gold, so every chest tier reads against it.
+- **Feature cards** (design 0.6, ARRIVALS 4.1): a big arrival shows the reveal player's card with no rarity climb. Its picture is 108×100, one clear object or small still life on a transparent background like the plant card pictures; the game puts it on a two-band backdrop in the feature's own ramp: Managers `wood`, Plants `leaf`, Goals `sky`, Trophies `gold`, Skills `lavender`, Replant `clay`, Research `teal`, Heirlooms `rose`, the Map `sage`. It sits in the Common frame without its badge, so it never reads as a rarity.
 - **Heirlooms (B11, called artifacts in the file names):** 48×48 icons, one clear object each, with the B11 compass emblem fixed and the mortar redrawn as the Moonstone Birdbath.
 - **Currencies (B12, B29):** coin with the sprout mark is the main one. Which currencies exist is the Game Designer's list. Launch needs eleven icons: Coins, Notes, Shells, Snowmarks, Gems, Compost, Ribbons, Insight, Pollen, Skill Points and Fair Tickets. Moonpennies and Stardust come with their worlds. The research currency is called Insight and its icon is a lightbulb with a sprout inside. The purple plus token and the blue flask get redesigned.
 
@@ -466,16 +503,28 @@ The UI is **built by hand on the grid** from the palette, not generated. B13 and
 | Premium or prestige button | Gold |
 | Danger (hard reset) | `red-2`, used nowhere else |
 | Progress bar | Track `ink-2`, fill `leaf-4` with a `leaf-5` top line |
-| Notification pip | `red-3` dot, 6 pixels, `white` number |
+| Green dot (ready to collect, free) | Round `leaf-4` dot, 6 pixels, 1 pixel `ink-1` outline (design 0.6, ARRIVALS 4.5) |
+| Gold number (this many can be bought) | Rounded `gold-4` tag, 9 tall, `ink-1` digits. A different shape from the dot, so colour is never the only signal |
+| "New" ribbon | `lavender-4` ribbon with notched ends and a `white` label, on a tab, page, card or row |
+| Sprout arrow | The two-leaf sprout over a short stem that points, about 16×20, `leaf-4` with an `ink-1` outline, two bob frames. The only "tap here" sign |
+| Spotlight ring | Drawn by the game: a 2 pixel `gold-5` ring with a darker world outside it |
+| Seedling | A seed in a small mound of soil (bar icon, 32 and 24) inside a ring the game fills |
 | Tooltip | Small parchment panel, 1 pixel `ink-1` outline |
 | Ticket plate (above a world's top floor) | Brass plate on a wood board, the next world's icon on the left, three small waypoint marks along the price bar that turn from `ash` to `gold-4` when passed |
 | "Coming soon" card | The same plate in the `ash` ramp, with the next world drawn as a flat `ink-2` silhouette. It has no button, so nothing looks buyable |
 
 **Button states:** normal, hover (one step lighter and 1 pixel up), pressed (one step darker and 1 pixel down, bevel flipped), disabled (`ash` ramp, no bevel), keyboard focus (2 pixel `gold-4` ring).
 
-**Sizes:** smallest click target 16×16 art pixels (48 real pixels at 1080p). Button heights 16, 20 or 24. Panels are 9-slice with 8 pixel corners.
+**Sizes with a mouse:** smallest click target 16×16 art pixels (32 real pixels at 1080p, where the PC view is 2×). Button heights 16, 20 or 24. Panels are 9-slice with 8 pixel corners.
 
-**Colour meaning:** green means "go, you can afford it". Gold means special. Red means warning only. Grey means not yet.
+**Touch sizes** (design 0.6, ARRIVALS 3.1). On a touch screen one art pixel is one point.
+
+- Text that must be read is Body (capital height 7) or Display. The Small font (capital 5) is not used on touch; what it labels moves up to Body.
+- Every target is at least 44 by 44 points. Buttons are drawn 32 or 40 tall (they are 9-slice, so any width), and the hit area pads out to 44 into empty space, never onto a neighbour. Drawn targets keep at least 4 pixels apart. The close X is a 24 icon on a 44 target.
+- The bottom bar is 48 tall, with five 32×32 tab icons.
+- The mouse sizes above stay for a PC played with a mouse.
+
+**Colour meaning:** green means "go, you can afford it" or "ready to collect". Gold means special, or how many can be bought. Red means warning only, never a badge. Grey means not yet.
 
 ---
 
@@ -500,7 +549,8 @@ All text is a bitmap pixel font drawn by the game. Fonts must be under the SIL O
 | **Small** | Labels, units, pips | Capital height 5 pixels, capitals and digits only |
 
 - **Display is custom.** Numbers are the star of an idle game, so we draw our own digits and capitals to match the wooden sign lettering in B16. It is a small job (about 50 glyphs to start).
-- **Body and Small come from open pixel fonts.** Candidates to test at 3×: Pixelify Sans, Silkscreen, Jersey 10, Tiny5, Micro 5. Each licence file is checked when the font is added to the repo.
+- **Body and Small come from open pixel fonts.** Candidates to test at 2× on PC and at one art pixel per point on a phone: Pixelify Sans, Silkscreen, Jersey 10, Tiny5, Micro 5. Each licence file is checked when the font is added to the repo.
+- On touch, Small is never used for text that must be read (section 16).
 - Text on the world gets a 1 pixel `ink-1` outline and a 1 pixel drop shadow. Text on parchment is plain `ink-1`.
 - Art may contain **squiggles that look like writing** on packets and signs, never real words.
 
@@ -544,6 +594,10 @@ Getting something rare is the best moment in the game, so it is staged. One rule
 **Respect the player's time.** A tap skips to the Show after the first second. After the player's 20th chest a "quick open" setting keeps only the climb and the Show. The first Legendary and the first Exotic a player ever gets always play in full, and so does every reveal of Godly or higher. Reduce motion swaps shake, flash and the colour flood for a steady glow and the rarity emblem; flashes are never faster than three a second.
 
 **Who makes what.** The engine plays it with its planned shaders (pixel dissolve, rarity colour flood, shockwave ring, glow; tech plan, rendering section). Art supplies the chests, the rarity emblems, the card frames, the burst particles (dust, leaves, gem glints, crystal shards, coins, laurel leaves, prism shards) and the ray and beam shapes. Audio supplies one rising chime per step and one closing sting per rarity.
+
+### The arrival sprout (design 0.6)
+
+A new feature grows out of a seed that Pip tosses (ARRIVALS 4.1). Pip holds a seed packet; the seed flies in an arc as four drawn turning frames, never a rotated sprite; where it lands a shoot comes up in five frames and opens into the new button with a leaf burst of four frames. The leaves are drawn in `leaf` and recoloured to the feature's ramp by palette swap (the ramps of the feature cards, section 15). With Reduce motion the seed does not fly: the button fades in with a steady glow.
 
 ---
 
@@ -719,3 +773,4 @@ After both packs, this is still to be made. Batch 1 covers the items marked **B1
 - **v1.7:** the eleven-tier ladder Lawson set on 2026-11-28 (sections 8 and 19): Mythic moves below Exotic, and Ungodly (eclipse), Holy (pearl) and Grailed (liquid gold, a golden watering can as its grail) join above Godly. No religious signs. Their art is Batch 4, revision 2. The look, grid, palette and prompt suffix are unchanged.
 - **v1.8:** after the fresh-eyes audit of the art pull request (2026-11-29). The size table in section 3 now gives the sizes the sprites really have, and the folder and file-name rule follows the layout the game loads. Wings: the Exotic prism keeps its small feathered wings, and no person ever has wings (section 8). The sprout is the only brand emblem, not the only plant shape (section 17). Stale words in sections 13, 15, 23 and 24 follow design 0.5. The look, palette and prompt suffix are unchanged.
 - **v1.9:** design 0.5's Floor Improvements and field spots (section 13) and their sizes (section 3), for Batch 5. The look, palette and prompt suffix are unchanged.
+- **v2.0:** design 0.6 (ARRIVALS.md). The PC view is 540 to 720 art pixels tall at a whole-number scale (2× at 1080p) instead of 640×360 at 3×, and staged scenes push the whole world view in to 2× (section 3). Touch sizes, the six arrival indicators and badges that are never red (section 16). Dusk, night and dawn by band tables and tints (section 14), the chest stage and feature cards (section 15), the entrance props (section 13), and the sizes of the arrivals kit, Batch 5B (section 3). The look, palette and prompt suffix are unchanged.
