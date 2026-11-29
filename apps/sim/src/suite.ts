@@ -46,12 +46,22 @@ export function suite(proposal: string | null): RunSpec[] {
     // 90 days, for Mastery stars that land up to 65 days after a world opens, and the late research.
     { name: 'long-active', profile: 'active', days: 90, maxWorld: 6, group: 'baseline' },
     { name: 'long-mixed', profile: 'mixed', days: 90, maxWorld: 6, group: 'baseline' },
-    // Design 0.5 rules checked on top of the 0.4 tables before they are built (CHANGES C.4).
-    { name: 'crown-long-active', profile: 'active', days: 90, maxWorld: 6, proposals: ['c4-head-crowning'], group: 'next' },
-    { name: 'crown-long-mixed', profile: 'mixed', days: 90, maxWorld: 6, proposals: ['c4-head-crowning'], group: 'next' },
+    { name: 'long-idle', profile: 'idle', days: 90, maxWorld: 6, group: 'baseline' },
     // The launch build stops at world 4.
     { name: 'launch-active', profile: 'active', days: 60, maxWorld: 4, group: 'launch' },
     { name: 'launch-idle', profile: 'idle', days: 60, maxWorld: 4, group: 'launch' },
+    // The launch build over 90 days, for the late Festival gaps (CHANGES C.11).
+    { name: 'launch-long-active', profile: 'active', days: 90, maxWorld: 4, group: 'launch' },
+    { name: 'launch-long-mixed', profile: 'mixed', days: 90, maxWorld: 4, group: 'launch' },
+    { name: 'launch-long-idle', profile: 'idle', days: 90, maxWorld: 4, group: 'launch' },
+    // Design 0.5 rules checked on top of the 0.4 tables before they are built (CHANGES C.4 and C.11):
+    // every 90-day run above again with the Head crowning.
+    { name: 'crown-long-active', profile: 'active', days: 90, maxWorld: 6, proposals: ['c4-head-crowning'], group: 'next' },
+    { name: 'crown-long-mixed', profile: 'mixed', days: 90, maxWorld: 6, proposals: ['c4-head-crowning'], group: 'next' },
+    { name: 'crown-long-idle', profile: 'idle', days: 90, maxWorld: 6, proposals: ['c4-head-crowning'], group: 'next' },
+    { name: 'crown-launch-long-active', profile: 'active', days: 90, maxWorld: 4, proposals: ['c4-head-crowning'], group: 'next' },
+    { name: 'crown-launch-long-mixed', profile: 'mixed', days: 90, maxWorld: 4, proposals: ['c4-head-crowning'], group: 'next' },
+    { name: 'crown-launch-long-idle', profile: 'idle', days: 90, maxWorld: 4, proposals: ['c4-head-crowning'], group: 'next' },
     // Checks of the simulator itself.
     { name: 'check-bare-perfect', profile: 'active', days: 3, skill: 'perfect', maxWorld: 6, off: BARE, group: 'check' },
     { name: 'check-perfect', profile: 'active', days: 3, skill: 'perfect', maxWorld: 6, group: 'check' },
