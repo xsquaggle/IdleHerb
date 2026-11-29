@@ -1,6 +1,6 @@
 # Sprout Tower Style Bible v1
 
-Status: v1.8, Phase 0. Owner: Art Director. Applies to every sprite, background, UI piece, icon, effect and marketing image in the game.
+Status: v1.9, Phase 0. Owner: Art Director. Applies to every sprite, background, UI piece, icon, effect and marketing image in the game.
 
 This is the single source of truth for how Sprout Tower looks. If an asset and this document disagree, the asset is wrong, or this document gets a new version. Nobody "interprets around" it.
 
@@ -116,6 +116,13 @@ These are the sizes the cleaned sprites really have (measured 2026-11-29, after 
 | Background strip | 360×90 repeating, edge pieces 116×90 | One pixel per art pixel |
 | Parallax strip | 320 to 360 tall, 640 or wider | Tiles left to right |
 | Particles | 3×3 to 9×9 | On the grid |
+| Floor Improvement prop | I up to 24×24, II up to 40×48, III up to 64×64 | Design 0.5. Feet on the floor line; an I piece may hang on the back wall instead (section 13) |
+| Field spot scene | 360×200 | Design 0.5. Transparent above the far bank, so the world's sky shows (section 13) |
+| Field front strip | 360×40 | The near bank, drawn over everything in the spot |
+| Field helper | 48×48, feet on y 44 | Otis, Digby and each gnome of the Gnome Crew |
+| Field tool | rod 96×64, spade and pickaxe 48×48 | Eleven tiers each. The rod reaches in from the lower left |
+| Fish, finds, ores, Geodes | 48×48 | Content inside 44×44, like every icon |
+| Field crate | 64×48, closed and open | Tackle Box and Buried Chest, eleven tiers each |
 
 ### What the engine needs from art
 
@@ -394,6 +401,25 @@ Names are from the game design document (version 0.5, on main).
 | 8 | Ropewalk and Twine Shop | Batch 1, prompt 15 | Batch 1, prompt 3 |
 | 9 | Soap and Scent Workshop | v2 floor 09 with the still and flasks replaced | Batch 2 |
 | 10 | Sprout Tower HQ | v2 floor 10 | Batch 2 |
+
+### Floor Improvements (design 0.5)
+
+Each floor gets three Improvement props, bought in a run and cleared by a Replant (EXPANSION section 5). They show that the room has grown:
+
+- **I** is a small tool or sign, up to 24×24. It stands on the floor line or hangs on the back wall.
+- **II** is a second rack or a helper prop, up to 40×48, on the floor line.
+- **III** is a showpiece, up to 64×64, on the floor line. It is the most decorated thing the room owns after its tap target, but never bigger or brighter than the tap target.
+- They are drawn in the room's own materials and colours, from the room picture, so the room looks finished rather than crowded. None of them covers the tap target (about x 130 to 230) or stands in front of the manager spot (about x 292 to 336). Their places go in the room's `floor.json`, under `improvements`.
+
+### Field spots (design 0.5)
+
+Fishing, digging and mining happen at spots (EXPANSION section 6). A spot is shown like a floor: in the tower's 360-wide column, with the world's background layers around it.
+
+- **The scene** is 360×200, drawn in layers: the back scene (transparent above the far bank, so the world's sky shows), animated pieces (a mill wheel, a lantern), what the game draws (bobber, fish, ripples, dig marks, sparkles, rock chips), the helper, and a 360×40 front strip of near bank drawn over everything.
+- **The middle stays plain.** The water, the soil patch or the rock face keeps its middle (about x 60 to 300, y 90 to 170) simple and calm, because that is where the game plays.
+- **Tools** have eleven tiers, each in its tier's look (section 8). The rod is drawn reaching in from the lower left, as if the player holds it; the spade and the pickaxe are 48×48. **Helpers** are 48×48 animals or gnomes in clothes, feet on y 44, never people with wings or anything held to a mouth.
+- **What a spot gives** (fish, finds, ores, Geodes) are 48×48 icons, one per tier, in the tier's look. **Field crates** (Tackle Box, Buried Chest) are 64×48 chests, closed and open, whose trim follows the tier like the card frames.
+- **Words** follow EXPANSION section 14: fishing is catch and release (no fish on a plate, no hook in a mouth), rocks break, split or pop open and are mined with picks, hammers and carts, never blasted, and nothing cracks. No mushrooms anywhere.
 
 ---
 
@@ -692,3 +718,4 @@ After both packs, this is still to be made. Batch 1 covers the items marked **B1
 - **v1.6:** Mythic and Godly join the rarity ladder (sections 8 and 19), after the Game Designer's call p6: aurora on midnight with a full-bloom flower, and white gold with a sprout crown and sunburst. Their art is Batch 4, rounds 5 and 6. The look, grid, palette and prompt suffix are unchanged.
 - **v1.7:** the eleven-tier ladder Lawson set on 2026-11-28 (sections 8 and 19): Mythic moves below Exotic, and Ungodly (eclipse), Holy (pearl) and Grailed (liquid gold, a golden watering can as its grail) join above Godly. No religious signs. Their art is Batch 4, revision 2. The look, grid, palette and prompt suffix are unchanged.
 - **v1.8:** after the fresh-eyes audit of the art pull request (2026-11-29). The size table in section 3 now gives the sizes the sprites really have, and the folder and file-name rule follows the layout the game loads. Wings: the Exotic prism keeps its small feathered wings, and no person ever has wings (section 8). The sprout is the only brand emblem, not the only plant shape (section 17). Stale words in sections 13, 15, 23 and 24 follow design 0.5. The look, palette and prompt suffix are unchanged.
+- **v1.9:** design 0.5's Floor Improvements and field spots (section 13) and their sizes (section 3), for Batch 5. The look, palette and prompt suffix are unchanged.

@@ -21,7 +21,7 @@ This page says which batch makes which art, so that nothing the launch needs is 
 | 2 | Finish World 1, the rarity reveal kit and the World 1 managers | 27 | Written 2026-11-26, with Lawson. Prompts 1 to 23 back and cleaned the same day (round 7, the rarity reveal kit, was added after Lawson asked for bigger rare reveals). Round 8 (prompts 24 to 27, the ten World 1 managers) added that evening, once design 0.3 merged, and back and cleaned the same night (sheets 26 and 27 redone at the right size). **Done** |
 | 3 | Loomington rooms and collection | 17 | Written 2026-11-26 as [ASSET_BATCH_03.md](ASSET_BATCH_03.md) and sent to Lawson as one master file. All 17 back on 2026-11-27, no redo, cleaned the same morning. **Done** |
 | 4 | Loomington cast, managers, weekend events, and the five new top rarities | 19 | Written 2026-11-27 as [ASSET_BATCH_04.md](ASSET_BATCH_04.md) and sent to Lawson in two parts. Revision 2 (2026-11-28) rewrote images 16 to 19 for Lawson's eleven-tier ladder; revision 3 (2026-11-29) fixed three Part 1 lines after the art audit (images 1 to 9 and 12). Every image states its size in art pixels. Part 1 back 2026-11-29 (image 12 redone), Part 2 back the same afternoon, no other redo; all cleaned the same day. **Done** |
-| 5 | Floor Improvements for Thymeford, the four top Sprouts, and fishing | 13 | Planned. Next to write |
+| 5 | Floor Improvements for Thymeford, the four top Sprouts, and fishing | 13 | Written 2026-11-29 as [ASSET_BATCH_05.md](ASSET_BATCH_05.md), after style bible v1.9 set the sizes, and sent to Lawson in two parts. Waiting for the images |
 | 6 | The daily rhythm, digging and the Workbench | 11 | Planned |
 | 7 | Mining, Full Bloom and the five top chests | 13 | Planned |
 | 8 | Style and achievement badges | 14 | Planned |
@@ -119,6 +119,8 @@ For Phase 2b steps 1 to 3 (ROADMAP section 3; EXPANSION 4.4, 5 and 6.1 to 6.3). 
 | 7 | 2 | The Tackle Box in eleven tiers, closed and open: a small chest whose trim follows the tier |
 
 Fishing is catch and release: every fish is shown swimming, measured or waved off, never on a plate or a hook.
+
+As written (2026-11-29): the prompts run in this order: Improvements (images 1 to 5), Sprouts (6), the Millpond scene and its pieces (7, 8), rods with the bobber, splash and ripple frames (9), fish (10), Otis in six poses (11: sitting, blink, cast, reel, cheer, letting a fish go) and the Tackle Boxes (12, 13). The "Bite!" pop and the hold ring are drawn by hand as UI, because the word is game text. Sizes are in style bible v1.9, sections 3 and 13.
 
 ## Batch 6: The daily rhythm, digging and the Workbench
 
