@@ -182,7 +182,7 @@ Pass: the same `docs/art/tools/clean_batch04.py`; each step runs only when its p
 - **Grailed is gold first.** Its gold watering can snapped to yellow-green `leaf`; the yellow rule sends it to `gold`, and the frame keeps `gold` and `cream` whole and one shade of each braided colour.
 - **Card windows** are now the biggest enclosed hole, not every enclosed pixel, so the pockets between pearls, rays and braid strands are left out. The top ornaments of Mythic, Godly, Ungodly and Holy hang 14 to 23 rows into the 108×100 picture (windows 76 to 82 tall, against 89 to 95 for the first six). With every card picture drawn in, the plants stay readable and only the tallest canes tuck under the ornament, so it is accepted; a Gate B hand edit can lift the Ungodly top band if a playtest says otherwise.
 - **Bursts** for the five new tiers are 64×64 with the origin at the centre; dark specks of one to four pixels are dropped as in Batch 2.
-- **Gate B notes:** the Grailed braid's green ribbon reads yellow-green and two of its gems merge; the honey jar and cup on the prize table lose some shine; the Godly crown goes on each crowned Head's hand-drawn head.
+- **Gate B notes:** in the Baron's pose 09 the wilted plastic plant is about six broad leaves hanging from one point, seen from the front; redraw it so the leaves hang from separate stems at different heights, so it can never read as a fan leaf (audit of PR #20). The Grailed braid's green ribbon reads yellow-green and two of its gems merge; the honey jar and cup on the prize table lose some shine; the Godly crown goes on each crowned Head's hand-drawn head.
 
 ## What this means for each asset class
 

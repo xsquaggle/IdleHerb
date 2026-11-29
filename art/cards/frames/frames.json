@@ -62,15 +62,6 @@
     90
    ]
   },
-  "exotic": {
-   "file": "card_frame_exotic_180x240.png",
-   "window": [
-    28,
-    39,
-    122,
-    89
-   ]
-  },
   "mythic": {
    "file": "card_frame_mythic_180x240.png",
    "window": [
@@ -78,6 +69,15 @@
     50,
     124,
     79
+   ]
+  },
+  "exotic": {
+   "file": "card_frame_exotic_180x240.png",
+   "window": [
+    28,
+    39,
+    122,
+    89
    ]
   },
   "godly": {

@@ -69,10 +69,13 @@ def refs(p):
 
 
 items = [P[n - 1] for n in WANT]
+# A picture this batch makes itself (Batch 5: image 8 builds on the pond of image 7) is not in the zip: ChatGPT made
+# it earlier in the same chat, so the master names it as that image instead.
+made = {p['fname']: p['n'] for p in P}
 all_refs = []
 for p in items:
     for f in refs(p):
-        if f not in all_refs:
+        if f not in all_refs and f not in made:
             all_refs.append(f)
 
 
@@ -91,7 +94,8 @@ label = {f: ('img%s_%s' % (runs(uses[f]), f)) if ZIP else f for f in all_refs}
 
 
 def names(p):
-    return ', '.join('`%s`' % label[f] for f in refs(p))
+    return ', '.join('Image %d, which you made earlier in this chat' % made[f] if f in made else '`%s`' % label[f]
+                     for f in refs(p))
 
 L = []
 w = L.append
@@ -175,7 +179,8 @@ if ZIP:
               'Each picture is named for the images it belongs to (img05 = Image 5, img01-13 = Images 1 to 13).', '']
     for p in items:
         i = p['n']
-        readme.append('Image %d (%s): %s' % (i, p['title'], ', '.join(label[f] for f in refs(p))))
+        readme.append('Image %d (%s): %s' % (i, p['title'], ', '.join(
+            'Image %d from the same chat' % made[f] if f in made else label[f] for f in refs(p))))
     with zipfile.ZipFile(ZIP, 'w', zipfile.ZIP_DEFLATED) as z:
         z.writestr('00_README_which_picture_for_which_image.txt', '\n'.join(readme) + '\n')
         for f in all_refs:
