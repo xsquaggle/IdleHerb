@@ -2,6 +2,8 @@
 
 Design version 0.5, draft. This file answers Lawson's ask of 2026-11-28 for higher retention: better core upgrades and items, longer skill trees, more currencies and resets, cosmetics that boost, chests from fishing, digging and mining that can also be automated, and eleven rarities, each one noticeably better than the one before, with effects and reveals that scale with rarity. Lawson's words: "Add on - be creative, give it your all!"
 
+Design 0.6 (draft, 2026-11-29) adds [ARRIVALS.md](ARRIVALS.md), which owns how and when every system here is shown to the player. It re-times five first-pass unlocks of this file (Floor Improvements, the Garden Diary, the Season Almanac, the Baron's Challenges and the Boutique) so that they do not land on the same hour as other systems. The changes are marked "From design 0.6" where they stand, and listed in CHANGES.md part D.
+
 Owner: Game Designer. Companion files: [GDD.md](GDD.md) (rules and formulas, version 0.4 plus the two changes in section 0 below), [CONTENT.md](CONTENT.md) (rows), [ROADMAP.md](ROADMAP.md) (which release carries each system), [CHANGES.md](CHANGES.md) (what changed and what each thread does next) and [AUDIT.md](AUDIT.md) section 12 (why).
 
 ## 0. How to read this file
@@ -59,7 +61,7 @@ Owner: Game Designer. Companion files: [GDD.md](GDD.md) (rules and formulas, ver
 5. **Nothing bought with any currency or material multiplies profit by a fixed factor per level unless it has a level cap.** Endless items add a fixed step, so they grow slowly. **A bonus to the gain of a reset currency (Ribbons or Laurels) always has a cap** as well (section 7.3).
 6. **Chest luck still comes only from skills and research, and Compost gain only from skills and the Compost Shop** (GDD 13.4). The Constellation map counts as a skill tree here, and none of its stars give either. Style, collections, heirlooms, tools, Treats and the Laurel Shop never give either. Chest luck means the stat in GDD 8.3 rule 6: an activity's own crate (a Tackle Box, a Buried Chest, a Geode) can be made better by that activity's gear and sets, because that is not chest luck.
 7. **Activity taps are not counted taps** (GDD 6.1). They give no Combo, no Spurt meter, no Hearth Heat and no tap achievements. The tower and the field each have their own fun.
-8. **One new thing at a time.** Every system here unlocks alone, with a story beat and one line from Pip (section 13).
+8. **One new thing at a time.** Every system here unlocks alone, with a story beat and one line from Pip (section 13). From design 0.6 this rule has a mechanism: a system is earned by its condition and then arrives through the one arrival queue of [ARRIVALS.md](ARRIVALS.md), with its home on screen named there. A system is not done until its arrival is done, and a new system never adds a sixth tab to the bar (ARRIVALS 3.6).
 9. **Hemp guardrails and words** (GDD 2.2 and 2.3) apply to every new name. Section 14 adds words for the new systems. Fish are always caught and released.
 10. **Offline efficiency may go above 100%, in named ways only.** Its cap stays `OFFLINE_EFF_CAP = 1.0` (GDD 13.4), and every point and "offline earnings" bonus still counts under it, Evergreen ranks, the Millpond's display and outfit sets included. The Lavender bright star (section 8.4) raises that cap to `LAVENDER_OFFLINE_CAP = 1.25`, and nothing else moves it. After the cap, only three named bonuses apply: Compound Interest and the Night Market, as in 0.4, and the Patient Hearts motto (section 7.1). They apply only to real time away, so Time Warp and the Time Capsule pay at the capped efficiency, and the fair stall keeps its own fixed rule (GDD 15.3). The formula and the reasons are in CHANGES C.7.
 
@@ -209,6 +211,11 @@ The engine has one effect call, `moment(tier, place, form)`, that scales particl
 | Golden Sprout caught, fish, find, rock, Geode | its own tier | short, full for the first of a tier |
 | Tier-up | the tier reached | full |
 | Achievement | its tier | short |
+| A feature arrives, short form (design 0.6, ARRIVALS 4.6) | Uncommon | short |
+| A new page or widget arrives | Rare | full |
+| A new tab arrives | Epic | full |
+| Replant arrives, a field activity arrives | Legendary | full |
+| The Harvest Festival arrives | Mythic | full |
 
 ### 4.3 Chests of eleven tiers
 
@@ -260,7 +267,7 @@ Each weekend event (GDD 15.3) has a tier, rolled from the week number so it is t
 3. **Effect:** each one doubles that floor's profit (`IMPROVE_MULT = 2`), so all three are ×8. They are a new bucket in GDD 13.1: `x 2 ^ improvementsOwned(floor)`.
 4. **They are run purchases.** A Replant or a Festival clears them, like floor levels. The Auto-Gardener buys them on the same 10% rule as levels.
 5. **They show on the floor.** Each Improvement adds a prop to the room: I a small tool or sign, II a second rack or a helper prop, III a showpiece. Every run, the tower visibly fills up again.
-6. **Unlock:** after the first Replant, so the first run stays one button simple.
+6. **Unlock:** after the second Replant. From design 0.6: it was the first Replant, which also opens the Compost Shop and starts Research, and each of the first three Replants now brings exactly one new thing (ARRIVALS call 12). The first run stays one button simple, and so does the second. The simulator fits Improvements with this condition (section 15.2).
 7. **Names** are the Writer's. Examples for Thymeford: Windowsill Planter (Bigger Planter, Sunny Spot, Self-Watering Saucer), Balcony Boxes (Trellis, Herb Ladder, Flower Box Garden), Backyard Hemp Patch (Drip Hose, Sturdy Stakes, Bale Wagon), Tea House (Copper Kettle, Window Seat, Garden Terrace).
 
 Why: the core loop had one kind of purchase in a run (levels) besides opening floors and hiring. Improvements add a decision ("the next level, or the Improvement?") and a pop of ×2 that can be seen on the floor. They make every run's middle stretch faster, so the simulator raises `D` and the tickets to match (section 15.2).
@@ -306,7 +313,7 @@ All three are built once, as one system with three games on top (section 15.1).
 
 **Otis the Otter** fishes the overflow. He tiers up with Scales at half the rod's prices.
 
-**Unlock:** player level 14, about two hours in. Story quest "Gone Fishing": Pip hands over the Bamboo Rod.
+**Unlock:** player level 14, about two hours in. Story quest "Gone Fishing": Pip hands over the Bamboo Rod. From design 0.6 Fishing arrives together with the Map tab, whose first two places are Thymeford and the Millpond (ARRIVALS section 8).
 
 ### 6.4 Digging
 
@@ -616,7 +623,7 @@ Power comes from owning, so the Wardrobe is free choice. The one exception is sm
 
 Achievement tiers 6 to 11, World Mastery stars 3, 6 and 9, finished displays, every weekend event tier, the Season Almanac, Baron's Challenges, Geodes and Tackle Boxes (rarely), the Laurel Shop and the Constellations. The **Boutique** sells six cosmetics a week, Common to Legendary, for Gems (50, 80, 120, 200 and 300), and past seasons' cosmetics come back there a year later. Mythic and better cosmetics are only ever earned.
 
-**Unlock:** the Wardrobe opens with the first cosmetic, on Diary page 3 (day 3). The Boutique opens at the first Festival.
+**Unlock:** the Wardrobe opens with the first cosmetic, on Diary page 3 (day 3). The Boutique opens at the second Festival. From design 0.6: it was the first, which already brings the Ribbon Shop, the Heirloom Pick and the Auto-Gardener.
 
 ## 11. A daily rhythm that never punishes
 
@@ -625,7 +632,7 @@ Achievement tiers 6 to 11, World Mastery stars 3, 6 and 9, finished displays, ev
 - A diary of `DIARY_PAGES = 28` pages. Every day the game is opened (by the guarded day counter, GDD 15.2), the next page fills. A missed day costs nothing: the diary simply waits.
 - Volume I: Gems and Wooden Crates on most pages, the first cosmetic on page 3 (a hat for Pip), a Silver Chest on page 7, a Golden Chest on page 14, a Crystal Chest on page 21, and on page 28 a Starlight Chest and the volume's cover for the Wardrobe.
 - There are eleven volumes, one per tier. Each volume's rewards are a little better than the last, and every second volume moves its chests up one tier. Volume XI has a Grailed cover. After it, Volume XI's rewards repeat for as long as the save is played.
-- Unlock: the first return after an hour away.
+- Unlock: the first session on a new day (by the guarded day counter), so day 2 for every play style. From design 0.6: it was the first return after an hour away, which landed on the same return as the Welcome Back card, Morning Dew and the Morning Basket.
 
 ### 11.2 The Season Almanac
 
@@ -633,14 +640,14 @@ Achievement tiers 6 to 11, World Mastery stars 3, 6 and 9, finished displays, ev
 - 40 pages. Almanac points come from daily quests (100 each), weekly quests (400 each), activities (1 per charge), Challenges (150) and Festivals (500).
 - Rewards: chests, Pollen, ores, Treats and cosmetics. Page 40 is the season's Legendary outfit set. After page 40, bonus pages give a Copper Chest every 1,000 points.
 - A season that ends half done keeps what was earned. Its cosmetics come back in the Boutique a year later.
-- Unlock: player level 16 (day 1).
+- Unlock: Garden Diary page 7, so the seventh day played. From design 0.6: it was player level 16, which an active player passes on day 1, within an hour of weekend events and Fishing.
 
 ### 11.3 Baron Fauxliage's Challenges
 
 - Every day, the Baron posts three challenges, one each at Common, Rare and Legendary difficulty, and once a week a Mythic "Grudge Match". He is sure his plastic plants will win. They never do.
 - Examples: tap 600 times in 60 s, catch 3 Golden Sprouts in 5 minutes, land 5 Perfect Hooks, reach floor 6 within 6 minutes of a Replant, break 10 rocks in 2 minutes, keep the Combo full for 90 s.
 - A win pays the **Baron's Forfeit**, a chest of the challenge's tier, plus Almanac points and one of the Baron's excuses. A loss costs nothing, and a challenge can be tried again all day.
-- Unlock: player level 26 (day 2 to 3).
+- Unlock: the day after the first Harvest Festival, at the start of that day's first session. From design 0.6: it was player level 26. The Baron now turns up the day after he loses his first Festival, which is also the better story.
 
 ### 11.4 Postcards (in the second update)
 
@@ -666,23 +673,23 @@ Kite Flying in Loomington (catch the wind on the rooftops, a fourth activity), a
 
 ## 13. Unlock order additions
 
-These rows follow GDD 16 (rows 1 to 31). One new thing per session at most in the first week, each with a story quest and one line from Pip. Times are targets for an active player.
+These rows follow GDD 16 (rows 1 to 31). One new thing per session at most in the first week, each with a story quest and one line from Pip. Times are targets for an active player. Like GDD 16, this table says when a system is earned. How it arrives and where it lives is in [ARRIVALS.md](ARRIVALS.md) section 8. Rows 33, 34, 37, 42 and 44 were re-timed in design 0.6.
 
 | # | Feature | Unlock condition | Target time |
 |---|---|---|---|
 | 32 | Golden Sprout tiers | with visitors (row 10). The first two are Common, the third is Rare, so the player sees the difference | 5:30 |
-| 33 | Floor Improvements | first Replant | about 40 min |
-| 34 | Garden Diary | the first return after an hour away | hour 1 to 2 |
+| 33 | Floor Improvements | second Replant | about 1 h |
+| 34 | Garden Diary | the first session on a new day | day 2 |
 | 35 | Fishing, Otis, Shiny Scales, Tackle Boxes | player level 14 | about 2 h |
 | 36 | Weekend event tiers | with weekend events (row 22) | day 1 |
-| 37 | Season Almanac | player level 16 | day 1 |
+| 37 | Season Almanac | Garden Diary page 7 | day 7 |
 | 38 | Digging, Digby, the Museum, Buried Chests | Loomington floor 5 opened | day 1 to 2 |
 | 39 | Workbench and Garden Treats | first 50 Trinkets | day 2 |
 | 40 | Explorer branch | a second activity unlocked | day 2 |
 | 41 | Wardrobe and Style level | first cosmetic (Diary page 3) | day 3 |
-| 42 | Baron's Challenges | player level 26 | day 2 to 3 |
+| 42 | Baron's Challenges | the day after the first Harvest Festival | day 5 to 6 |
 | 43 | Heirloom sets Angler's Luck and Treasure Hunter | the first Epic-or-better catch or find | day 2 to 4 |
-| 44 | Boutique, County Fair set | first Harvest Festival | day 4 to 5 |
+| 44 | County Fair set at the first Harvest Festival. The Boutique at the second | Harvest Festivals | day 4 to 5, and about day 7 to 9 |
 | 45 | Mining, the Gnome Crew, ores, Geodes, Tier Up, Deep Delver set | Mount Mitten floor 3 opened | about day 8 |
 | 46 | Skill tiers 4 and 5 | 37 points in one branch | week 2 to 3 |
 | 47 | New Generation, Laurels, Laurel Shop, Hall of Fame, Sunstone, Godly tier-ups | Mount Mitten reached and 3 Laurels pending | about day 30 |

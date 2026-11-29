@@ -1,6 +1,69 @@
 # Sprout Tower design: what changed, version by version
 
-For the Economy and Balance thread, the Engine thread, the Art Director and anyone who read an earlier version. The newest version is first. Rules are in [GDD.md](GDD.md) and rows are in [CONTENT.md](CONTENT.md).
+For the Economy and Balance thread, the Engine thread, the Art Director and anyone who read an earlier version. The newest version is first. Rules are in [GDD.md](GDD.md) and rows are in [CONTENT.md](CONTENT.md). Parts are lettered in the order they were written: A is version 0.3, B is 0.4, C is 0.5 and D is 0.6.
+
+## Version 0.6 (draft): arrivals
+
+Lawson asked on 2026-11-29, after the game audit of the slice, for gradual unlocks: "a "tutorial" with slow progression unlocks, so not everything is thrown at the player at once", no small button "that holds so many confusion options", and then: "They do not need ot and should not all unlock after the tutorial - I just mean gradual unlocks,that are gradiently introducied via tutorial indicators and explanations." Design 0.6 answers with one new file, [ARRIVALS.md](ARRIVALS.md): how and when every feature is shown to the player. The audit of the first audit, and the build's ordered work list, are in `docs/audit/SECOND_PASS_2026-11-29.md`.
+
+**No number of version 0.4 changes, and no unlock condition of GDD 16 changes.** A feature is earned exactly when it was, and its rules run from then. What is new is the moment the player meets it (its arrival), where it lives on screen, and how it is taught. Five first-pass unlock conditions of design 0.5 move (D.2). The simulator had not fitted them.
+
+### D.1 Rules that changed now
+
+| # | Rule before | Rule in 0.6 | Where |
+|---|---|---|---|
+| 1 | A feature's buttons appear when it unlocks | A feature is **earned** by its condition and **arrives** through one queue, one at a time, in a calm moment, with a gap after each. Its buttons and screens do not exist before it arrives | ARRIVALS 1, 4, 5; GDD 16 |
+| 2 | "A story beat and one line from Pip" | Every arrival has four beats (Herald, Sprout, One line, Try it), a full and a short form, and one of six indicators. It never takes control, never repeats and never costs the Combo | ARRIVALS 4 |
+| 3 | The bottom bar "gains buttons as features unlock" | At most five tabs (Cards, Goals, Learn, Replant then Seasons, Map), at most four pages each. A new system becomes a page, a place on the Map or a button on the thing it acts on | ARRIVALS 3; GDD 16 |
+| 4 | Locked things show a silhouette and a hint | Only Seedlings: one on the bar for the next tab, one per tab for its next page, each with a ring that fills | ARRIVALS 6.3; GDD 16 |
+| 5 | The story step is pinned as one line | The Goal card: the step, its reward, what it unlocks, and a tap that points at the place | ARRIVALS 6.1; GDD 11.1 |
+| 6 | Shops, the skill tree and Research open as full lists | Every list has a "Pip's pick" and at most three bright items on a first visit. Nothing is locked by this | ARRIVALS 6.2 |
+| 7 | The Codex, a Milestones panel, a Chests panel, a Quests panel and an Events screen | Folded into the Cards pages and the Map, the floor sheet, the chest pile and stage, the Goal card and Goals tab, and the fairground with the Calendar page. Entries, Gems and bonuses are unchanged | ARRIVALS 3.7; GDD 11.5, 16 |
+| 8 | Buy modes appear after the first milestone | The buy dial arrives when a second floor has reached level 25. Holding the level button repeats from the start | GDD 5.6; ARRIVALS 3.3 |
+| 9 | The Welcome Chest, Hiring Crates and the first seed packet open as they are given. Hire buttons appear on floors 1 to 3 together | The player taps every chest open. Floor 1's Hire button comes first, and the others after the first card level-up | GDD 7.1 rule 9, 8.3; CONTENT 2.3 |
+| 10 | Daily goals, weekly goals and achievements pay when completed | They wait for the player's tap. A story step still pays at once. **The simulator collects at once and opens special chests at once, so its runs do not move** | ARRIVALS 5 rule 10 |
+| 11 | The Morning Basket appears at 15 minutes of play, and Research with the first Replant | The basket's timer starts at 15 minutes as before, and the widget arrives with the first full basket. Insight grows from the first Replant as before, and the Research page arrives when it covers the first project | ARRIVALS 8 |
+| 12 | Onboarding is a Phase 4 pass | Arrivals are the eighth Phase 1 foundation. Every Phase 2 step ships with its arrival. A feature with no home in a build is fenced | ROADMAP 3; ARRIVALS 10 |
+| 13 | The view is 640 by 360 on every screen, and UI sizes are the style bible's | A PC view 540 to 720 art pixels tall at a whole-number scale, touch sizes for phones, and a whole-screen 2× push-in for staged scenes. Proposed to the Art Director, who owns style bible sections 3 and 16 | ARRIVALS 3.1, 9.2 |
+
+### D.2 First-pass unlocks of 0.5 that moved
+
+| Row (EXPANSION 13) | Was | Now | Why |
+|---|---|---|---|
+| 33, Floor Improvements | first Replant | second Replant | The first Replant also opens the Compost Shop and starts Research. Each of the first three Replants now brings exactly one new thing |
+| 34, Garden Diary | first return after an hour away | first session on a new day | That return already shows Welcome Back, Morning Dew and the Morning Basket |
+| 37, Season Almanac | player level 16 (day 1) | Diary page 7 (day 7) | Level 16 falls within an hour of weekend events and Fishing |
+| 42, Baron's Challenges | player level 26 (day 2 to 3) | the day after the first Harvest Festival | Days 2 and 3 already bring Digging, Bees, the Bench, the Workbench, Papaya Cay and the Wardrobe |
+| 44, Boutique | first Festival | second Festival | The first Festival already brings the Ribbon Shop, the Heirloom Pick and the Auto-Gardener |
+
+New presentation constants are in ARRIVALS Appendix C (`BAR_TABS_MAX`, `TAB_PAGES_MAX`, the `ARRIVAL_` timers, `GOALS_ARRIVAL_MIN` and `GOALS_ARRIVAL_LATEST`, `CHEST_STAGE_TAPS`, `BUY_SCALE_WINDOW` and `BUY_SCALE_NOTES`). The economy reads none of them.
+
+### D.3 Flagged, not changed
+
+From ARRIVALS 11.2. Each waits for the simulator or a playtest.
+
+1. Story step 24 ("start a research project") parks the Goal card for about an hour after the first Replant. Proposed order: 25, 26, then 24.
+2. The first Golden Sprout could come within ten seconds of floor 6 opening, so the lesson is at the unlock.
+3. Floor Improvements at the second Replant, and the three re-timed daily systems, are fitted by the simulator with these conditions (EXPANSION 15.2).
+4. The first cast always bites: one Common fish, once per save.
+5. The queue delays the use of a feature by at most 90 seconds before the first Replant and 30 minutes of play after it. The simulator has no queue.
+6. Player level in a real first hour: the audit's player was level 2 at 9:36 (design: level 3 at 7:00), with the story parked on "fill the Combo meter". Measure by hand once hold-to-tap works.
+
+### D.4 What each thread should do
+
+**Phase 1 build thread (engine).** After the game audit's top five items, the second pass's work list from step 6 (`docs/audit/SECOND_PASS_2026-11-29.md`, section 5): tutorial state into the save, floor signs and the goal lane, collectable rewards in the core, the arrivals table and director with the fence and its test, the bar and its tabs, the Goal card, the staged first session, the Replant ceremony, then polish, sound hooks and checks.
+
+**Balance simulator.** Nothing to rerun now. Confirm that collecting at once and opening special chests at once leave the accepted run identical. The flags of D.3 when their systems are built.
+
+**Art.** Update style bible sections 3 and 16 (D.1 rule 13). The arrivals kit of ARRIVALS 12.3, before Batch 6. The batch plan of 2026-11-29 (Batches 5 to 14) already matches the order in which features arrive.
+
+**Writer.** Pip's line for every arrival (ARRIVALS Appendix D is the first pass), the "?" note for every page, each manager's first-hire line, and plain words for every shop item.
+
+**Audio.** The sound plan, still owed from Phase 0, with the arrival sounds of ARRIVALS 12.5.
+
+**QA.** The six checks of ARRIVALS 12.6, which join ROADMAP 7.
+
+**Fresh-eyes reviewer.** Audit design 0.6 before it merges, as for every design version.
 
 ## Version 0.5 (draft): the long game
 
@@ -406,7 +469,7 @@ Designer's arithmetic (`boost_avg03.py` in the shared files, under `design/pacin
 
 Manager numbers in this part (M01 to M30) are the 0.2 numbers. The table in A.3 maps them to 0.3.
 
-For the Economy and Balance thread, the Engine thread and anyone who read version 0.1. Version 0.2 answers the independent design audit of PR #3 (review of commit `9954bf0`). Each item names the audit finding it answers (M1, S1 to S9, or N for a nice-to-have). Rules are in [GDD.md](GDD.md) and rows are in [CONTENT.md](CONTENT.md).
+For the Economy and Balance thread, the Engine thread and anyone who read version 0.1. Version 0.2 answers the independent design audit of PR #3 (review of commit `9954bf0`). Each item names the audit finding it answers (M1, S1 to S9, or N for a nice-to-have). Rules are in [GDD.md](GDD.md) and rows are in [CONTENT.md](CONTENT.md). Parts are lettered in the order they were written: A is version 0.3, B is 0.4, C is 0.5 and D is 0.6.
 
 ### 1. Rules that changed
 
