@@ -291,7 +291,7 @@ A manager arrives with their floor, so the first session never depends on luck. 
 | Welcome Chest (the first time the player holds 1,000 Coins with floor 3 open) | 2 copies each of M01 Nana Sprig, M02 Basil Brumble and M03 Rowan Rake. That is enough to take each of them to level 2 |
 | Hiring Crate, as each of World 1 floors 4 to 9 opens for the first time | 2 copies of that floor's manager, plus 2 Wooden Crate slots |
 
-The Welcome Chest arrives at the moment the player can pay the first hire fee (1,000 Coins). It teaches both halves of a manager in one beat: hire Nana Sprig, then level her up. Hire buttons appear once the Welcome Chest has been opened. Floor 10 has no Hiring Crate, because its manager is the Head and Head copies never come from a crate.
+The Welcome Chest arrives at the moment the player can pay the first hire fee (1,000 Coins). It teaches both halves of a manager in one beat: hire Nana Sprig, then level her up. From design 0.6 the player taps the Welcome Chest open, as with every Hiring Crate and the first seed packet. The Hire button of floor 1 appears then, and those of floors 2 and 3 follow the first card level-up (ARRIVALS section 7). Floor 10 has no Hiring Crate, because its manager is the Head and Head copies never come from a crate.
 
 ### 2.4 Art status
 
@@ -603,6 +603,8 @@ Everything except Blue Ribbon Polish costs 3,600 Ribbons. The first Festival's 8
 ## 9. Story quests
 
 Rules are in GDD 11.1. One step is active at a time. A step whose goal is already met completes at once. "Unlocks" is the feature the step introduces.
+
+From design 0.6 the active step is shown on the Goal card, and the feature in "Unlocks" is introduced by its arrival (ARRIVALS sections 6.1 and 7). The rows below are unchanged. One order is flagged and not changed: step 24, "Start a research project", follows the first Replant, when the cheapest project is still about an hour of Insight away, so steps 25 and 26 wait behind it. The proposed order is 25, 26, then 24, once the simulator has run it (ARRIVALS 11.2, flag 1).
 
 | # | `id` | `name` | Goal | Reward | Unlocks | XP |
 |---|---|---|---|---|---|---|

@@ -249,3 +249,24 @@ On 2026-11-28 Lawson asked for higher retention: better core upgrades and items,
 | **Renamed:** "Ascension" became Tier Up, and a few first-pass names were changed | "Ascension" is a religious word, and the tier names already go as far as the game should. Words like "halo", and "crack" next to "rock", were dropped for the same reason as GDD 2.3 (EXPANSION 14) |
 
 **What is not proven.** Every number in EXPANSION is first-pass. The biggest risk is power: Tier Up and Floor Improvements add a lot, so the simulator refits the new systems before Phase 3 (EXPANSION 15.2), and every new power item has a cap or a gentle root, so GDD 13.6 still holds on paper. The fresh-eyes audit of 0.5 capped the two gain bonuses that were open-ended, Ribbon gain from Laurels and Laurel gain from Starseeds (EXPANSION 7.3), and the simulator has not played the new reset layers yet (EXPANSION 15.2, items 5 and 6). The second risk is scope: the launch part of the long game is about as big again as Phase 2, so ROADMAP 8 says what moves to v1.1 if time runs short. The tier names Godly, Ungodly, Holy and Grailed are Lawson's and are rarity labels only; no religious sign is drawn or written anywhere.
+
+## 13. What changed in design 0.6: arrivals
+
+On 2026-11-29 the first game audit of the slice found that features arrive silently or in a pile, and Lawson asked for gradual unlocks, each introduced with indicators and a short explanation, and for no small button that holds a crowd of options. The design is in [ARRIVALS.md](ARRIVALS.md), the audit of the audit in `docs/audit/SECOND_PASS_2026-11-29.md`, and the list of changes in [CHANGES.md](CHANGES.md) part D.
+
+| Call | Why |
+|---|---|
+| **Added:** earned and arrived are two moments | The simulator's numbers stay exactly as accepted, and the player still meets one thing at a time. Changing the unlock conditions instead would have reopened the balance |
+| **Added:** one arrival queue, with a gap after each | The slice put five new things on screen in ten seconds at 1:31, and that was the design's doing: GDD 16 rows 5 and 6 fire together. Pillar 4 said "one new thing at a time" and nothing enforced it |
+| **Added:** one ritual for every arrival, the seed toss | A player learns it once. It makes an unlock a small reward, and it costs one animation |
+| **Added:** arrive with a gift | A new screen with nothing in it teaches nothing. The Goals tab arrives with a finished goal to collect, and the Morning Basket with its first crate |
+| **Added:** five doors, four pages | Twenty-five screens are planned for launch. Without a hard limit the bar ends in a catch-all menu, the "Book" Lawson described |
+| **Changed:** the Codex, the Milestones panel, the Chests panel and the Quests panel are not screens | Each lives better on something the player already uses. Fewer places to learn |
+| **Added:** Start here on every list | The same crowd of options inside a screen: 8 items in the Compost Shop, 14 in the Ribbon Shop, 30 skill nodes, 48 projects |
+| **Added:** the Goal card and the Seedling | One guide and one teaser. The player always knows what to do next and what comes next |
+| **Changed:** the player opens every chest, and collects every goal and trophy | The first four chests opened themselves, and rewards were paid with no moment. The simulator collects at once, so nothing measured moves |
+| **Changed:** five first-pass unlocks of 0.5 are re-timed | By the old conditions an active player met about twenty new systems on days 1 and 2. The daily systems now arrive by the calendar, the same for every play style |
+| **Changed:** onboarding is a Phase 1 foundation, with a fence | A late pass would have to untangle buttons that every system bolted on by itself. The fence keeps a build from earning what it cannot show |
+| **Added:** the chest stage, buying as planting, the Replant as a turning season | The audit found the three biggest moments of the first session flat. Lawson asked on 2026-11-28 for spending to feel rewarding |
+
+**What is not proven.** The queue's timers are first guesses and are named constants for a playtest. Three asks need the Art Director's agreement, because they touch locked rules of the style bible: the taller PC view, touch sizes, and the whole-screen push-in. Six questions are flagged for the simulator or a hand-played hour (CHANGES D.3). Nothing here was playtested with a new player, and a watched first session is the real test.

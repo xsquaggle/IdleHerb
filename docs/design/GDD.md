@@ -1,6 +1,6 @@
 # Sprout Tower: Game Design Document
 
-Version 0.4, Phase 0. Version 0.2 passed the independent design audit, and version 0.3 (one fixed manager per floor, on Lawson's decision of 2026-11-25) passed its fresh-eyes audit. Version 0.4 writes in the balance simulator's accepted numbers, which are frozen until a playtest. Design 0.5 (draft, 2026-11-28) adds the long game in [EXPANSION.md](EXPANSION.md) and puts each system in a release in [ROADMAP.md](ROADMAP.md). In this file it changes only the rarity ladder (section 8.1, eleven tiers), the Head crowning that goes with it (section 14.5) and the plan for more reset layers (section 12.3). Owner: Game Designer thread. Companion files: [AUDIT.md](AUDIT.md) (why the premise changed), [CONTENT.md](CONTENT.md) (every content row: floors, managers, plants, heirlooms, skills, research, shops, quests, achievements) and [CHANGES.md](CHANGES.md) (every rule and number that changed from version to version, for the balance simulator and the engine).
+Version 0.4, Phase 0. Version 0.2 passed the independent design audit, and version 0.3 (one fixed manager per floor, on Lawson's decision of 2026-11-25) passed its fresh-eyes audit. Version 0.4 writes in the balance simulator's accepted numbers, which are frozen until a playtest. Design 0.5 (draft, 2026-11-28) adds the long game in [EXPANSION.md](EXPANSION.md) and puts each system in a release in [ROADMAP.md](ROADMAP.md). In this file it changes only the rarity ladder (section 8.1, eleven tiers), the Head crowning that goes with it (section 14.5) and the plan for more reset layers (section 12.3). Design 0.6 (draft, 2026-11-29) adds [ARRIVALS.md](ARRIVALS.md): how and when every feature is shown to the player. It changes no number and no unlock condition here. It changes where things live on screen and how they are introduced (sections 5.6, 7.1, 8.3, 11.1, 11.5 and 16; CHANGES.md part D). Owner: Game Designer thread. Companion files: [AUDIT.md](AUDIT.md) (why the premise changed), [CONTENT.md](CONTENT.md) (every content row: floors, managers, plants, heirlooms, skills, research, shops, quests, achievements) and [CHANGES.md](CHANGES.md) (every rule and number that changed from version to version, for the balance simulator and the engine).
 
 ## 0. How to read this document
 
@@ -25,7 +25,7 @@ Version 0.4, Phase 0. Version 0.2 passed the independent design audit, and versi
 | 1 | **Every tap is a treat** | Tapping pays for the whole game and has its own toys: Combo, Bumper taps, Growth Spurts, Golden Sprouts | A player with every floor automated still wants to tap |
 | 2 | **Collect, plant, combine** | Managers, plants and heirlooms are a collection you build a tower out of. Every floor has its own manager to hire and level up. Where the plants and heirlooms go is the player's choice, and it matters | Two players at the same stage have different-looking towers |
 | 3 | **Always something sprouting** | Leave for an hour or a night and something good is waiting: earnings, research, a basket, a bench job | Coming back always has a reward within five seconds |
-| 4 | **One new thing at a time** | The game starts with one button. Every system arrives alone, with a reason | A new player understands the loop in 60 seconds |
+| 4 | **One new thing at a time** | The game starts with one button. Every system arrives alone, with a reason. How is designed in [ARRIVALS.md](ARRIVALS.md) | A new player understands the loop in 60 seconds |
 | 5 | **Cozy and a bit absurd** | Warm, funny, kind. Nothing is taken from the player. Hemp is a farm crop and nothing else | A grandparent and a ten-year-old can both play it |
 
 ## 2. Tone and guardrails
@@ -229,7 +229,7 @@ Tables for worlds 2 to 6 are in CONTENT.md section 1.
 
 ### 5.6 Buying
 
-- The buy-mode toggle has four settings: `x1`, `x10`, `Next` (to the next milestone) and `Max`. It appears after the first milestone. Before that every purchase is `x1`.
+- The buy dial has four settings: `x1`, `x10`, `Next` (to the next milestone) and `Max`. From design 0.6 it arrives when a second floor has reached level 25 (ARRIVALS 3.3). Before that every purchase is `x1`, and holding the level button repeats the purchase from the first second of play. The dial changes how many levels one press buys, not what can be bought, so no number moves.
 - A locked floor shows its price plate. The plate turns green when it is affordable. Only the next locked floor can be bought.
 - The plate above the top floor is the ticket to the next world (section 14.3).
 
@@ -377,7 +377,7 @@ Idle builds get the mirror image: up to 100% offline efficiency, up to 33 hours 
    That is 13 Common, 13 Uncommon and 6 each of Rare, Epic, Legendary and Exotic. At launch: 9, 9, 4, 4, 4, 4.
 7. **Abilities.** Rare and better managers have an ability: a button with a cooldown. So every world has four. An ability works in its manager's own world.
 8. **The Head.** The manager of a world's top floor is its Head, and the Head is Exotic. A Head is hired like anyone else. Copies of a Head never come from a chest roll. They come from World Mastery (section 14.5) and the Starlight Chest (section 8.3).
-9. **The first session never depends on luck.** A manager arrives with their floor. The Welcome Chest gives two copies each of the managers of floors 1 to 3, and Hire buttons appear from that moment. The first time each of floors 4 to 9 opens in world 1, a Hiring Crate gives two copies of that floor's manager plus two random cards (CONTENT.md section 2.3).
+9. **The first session never depends on luck.** A manager arrives with their floor. The Welcome Chest gives two copies each of the managers of floors 1 to 3. From design 0.6 the player taps it open, the Hire button of floor 1 appears first, and those of floors 2 and 3 follow the first card level-up, seconds later (ARRIVALS section 7). The first time each of floors 4 to 9 opens in world 1, a Hiring Crate gives two copies of that floor's manager plus two random cards (CONTENT.md section 2.3).
 
 **What the player decides.** Which floor to hire first, when to press each ability, and which plants and heirlooms go where (sections 8.5 and 8.7). Build choices live in planters, heirloom slots and the skill tree (section 9.2). Managers are the cast: a player learns who runs the Tea House and watches them grow.
 
@@ -492,6 +492,8 @@ Rules, in order:
 | Morning Basket | 1 Wooden Crate. One becomes ready every `BASKET_HOURS = 4` hours. Up to `BASKET_STORE = 2` wait for the player |
 | First seed packet | Plants Garden Mint and Fibre Hemp. Fixed |
 | Heirloom Pick | The player chooses one Legendary heirloom out of all six. Given once, at the first Harvest Festival |
+
+From design 0.6 no chest opens by itself. The Welcome Chest, every Hiring Crate and the first seed packet wait for the player's tap like any other chest (ARRIVALS 9.2). Their contents and the moment they are given are unchanged. "The chest screen" in rules 5 and 8 is the chest stage and the Gem Shop: there is no separate Chests panel (ARRIVALS 3.7).
 
 ### 8.4 Where chests come from
 
@@ -666,7 +668,7 @@ insightPerHour   = INSIGHT_PER_MILESTONE x recordMilestones x insightGainMult
 
 ### 11.1 Story quests
 
-A single chain that teaches the game and unlocks features. One story quest is active at a time. It is pinned to the HUD with a progress bar. Rows are in CONTENT.md section 9. The chain has 44 fixed steps (42 at launch), then a repeating "chapter" goal for each world (all floors to level 100, 200, 300 and so on) that gives a Silver Chest.
+A single chain that teaches the game and unlocks features. One story quest is active at a time. It is pinned to the HUD as the Goal card: the step in plain words, a progress bar, the reward, and what the step unlocks (ARRIVALS 6.1). Rows are in CONTENT.md section 9. The chain has 44 fixed steps (42 at launch), then a repeating "chapter" goal for each world (all floors to level 100, 200, 300 and so on) that gives a Silver Chest.
 
 ### 11.2 Daily quests
 
@@ -699,6 +701,8 @@ Twenty families with five tiers each: 100 achievements. Rows are in CONTENT.md s
 ### 11.5 Codex
 
 A collection log: every floor, manager, plant, heirloom, visitor and world. 168 entries, 132 of them at launch (CONTENT.md section 12).
+
+From design 0.6 the Codex is not a screen of its own. The Cards pages show every card, with the ones not yet met as silhouettes with one line of hint, and a header gives the count and the bonus. Floors, worlds and visitors are logged as stamps on the Map (ARRIVALS 3.7). The entries, the Gems and the bonus below are unchanged.
 
 - An entry is filled the first time the thing is owned, opened or caught.
 - Each entry gives 5 Gems once and **+0.25% profit** permanently (`CODEX_PCT = 0.0025`), so the full codex is +42%, and +33% with the four launch worlds.
@@ -1075,22 +1079,24 @@ With no Compost and no cards, the stall grows almost in a straight line, so the 
 
 One new thing at a time. Conditions are exact. Times are targets for a new player in their first session.
 
+**This table says when a feature is earned:** from that moment its rules run. When and how the player meets it, and where it lives on screen, is in [ARRIVALS.md](ARRIVALS.md) (design 0.6). A feature is introduced by one arrival at a time, at the first calm moment after it is earned, so two rows that are earned together are still met one after the other.
+
 | # | Feature | Unlock condition | Target time |
 |---|---|---|---|
 | 1 | Tap to harvest | start | 0:05 |
 | 2 | Floor levels | first harvest | 0:10 |
-| 3 | Milestones panel and buy modes | any floor reaches level 25 | 0:35 |
+| 3 | Milestones (the ring on the level badge, and the floor sheet). The buy dial follows when a second floor reaches level 25 | any floor reaches level 25 | 0:35 |
 | 4 | More floors | coins | 0:40 onward |
-| 5 | Managers and chests | holding 1,000 Coins with floor 3 open (Welcome Chest). Hire buttons appear from this moment | 1:30 |
+| 5 | Managers and chests | holding 1,000 Coins with floor 3 open (Welcome Chest). Hire buttons follow as a chain (ARRIVALS section 7) | 1:30 |
 | 6 | Tap bonus and Combo | first manager hired | 1:40 |
-| 7 | Quests panel (story and daily) | world 1 floor 4 opened | 2:15 |
+| 7 | Quests, story and daily (the Goal card, then the Goals tab) | world 1 floor 4 opened | 2:15 |
 | 8 | Plants and planters | world 1 floor 5 opened (first seed packet) | 3:30 |
 | 9 | Bumper taps | player level 2 | about 4:00 |
 | 10 | Garden Visitors | world 1 floor 6 opened | 5:30 |
 | 11 | Manager abilities | the manager of world 1 floor 7 is hired (Old Moss, Tea Break) | about 9:00 |
 | 12 | Growth Spurt | world 1 floor 8 opened | 11:00 |
 | 13 | Morning Basket | 15 minutes of play | 15:00 |
-| 14 | Achievements and Codex | world 1 floor 9 opened | about 14:00 |
+| 14 | Achievements and Codex (the Trophies page, and the collection header on Cards) | world 1 floor 9 opened | about 14:00 |
 | 15 | Skill tree | player level 6 | about 16:00 |
 | 16 | Offline earnings screen | first return after 5 minutes away with a manager hired | first return |
 | 17 | Replant | world 1 floor 10 opened (about 20:00). The button is live at 440 Compost pending | about 40:00 |
@@ -1109,11 +1115,11 @@ One new thing at a time. Conditions are exact. Times are targets for a new playe
 | 30 | World 5, Floating Harvests (after launch) | deed (60 Ribbons) and ticket | week 2 (about day 12) |
 | 31 | World 6, Orbital Sunrise (after launch) | deed (250 Ribbons) and ticket | week 3 (about day 20) |
 
-Nothing that is locked shows more than a silhouette and a one-line hint. The bottom bar starts with no buttons and gains them as features unlock.
+Nothing that is locked shows more than a silhouette and a one-line hint. From design 0.6 the only locked things shown are Seedlings: one on the bar for the next tab, and one per tab for its next page, each with a ring that fills toward its condition (ARRIVALS 6.3). The bottom bar starts with no buttons, gains them one arrival at a time, and never holds more than five tabs (ARRIVALS 3.6).
 
 Design 0.5 adds rows 32 to 52 for the long game (EXPANSION 13). Each row joins this table when its system is built.
 
-Rows 1 to 10 arrive in the first six minutes and rows 11 to 15 in the next ten. Rows 13 and 14 can come in either order. The top floor follows at about 20 minutes and the first Replant at about 40, so the stretch before the first Replant is for pushing floors toward it. Achievements count from the first second of play, so several pop at once when the panel opens at floor 9.
+Rows 1 to 10 arrive in the first six minutes and rows 11 to 15 in the next ten. Rows 13 and 14 can come in either order. The top floor follows at about 20 minutes and the first Replant at about 40, so the stretch before the first Replant is for pushing floors toward it. Achievements count from the first second of play, so several are waiting to be collected when the Trophies page arrives at floor 9.
 
 From version 0.4, the times in rows 11 to 31 follow the balance simulator's new active player on version 0.4's numbers. Rows 1 to 10 were already close to it. The top floor at 20 minutes is faster than the 32 minutes first planned. That was accepted for version 0.4, and a playtest decides.
 
@@ -1127,10 +1133,10 @@ All times in 17.1 to 17.5 are targets for a real new player. From version 0.4 th
 |---|---|---|
 | 0:05 | First harvest: +1 | Tap |
 | 0:10 | First level bought | Levels |
-| 0:35 | Windowsill level 25 | Milestones, buy modes |
+| 0:35 | Windowsill level 25 | Milestones |
 | 0:40 | Floor 2, Balcony Boxes | |
 | 1:05 | Floor 3, Backyard Hemp Patch | Hemp |
-| 1:30 | Welcome Chest: the first chest opening. Two copies each of the first three managers | Chests, managers |
+| 1:30 | Welcome Chest: the player taps open the first chest. Two copies each of the first three managers | Chests, managers |
 | 1:40 | Nana Sprig is hired and levelled up. Taps now pay a bonus and build Combo | Combo |
 | 2:15 | Floor 4. Hiring Crate. First story quest pinned | Quests |
 | 3:30 | Floor 5. First seed packet. Mint goes in the windowsill, hemp in the patch | Plants |
@@ -1140,7 +1146,7 @@ All times in 17.1 to 17.5 are targets for a real new player. From version 0.4 th
 | 8:30 | Floor 7, the Tea House. Another Hiring Crate. Old Moss's card shows the first ability, Tea Break | |
 | 10:00 | Seven floors, five of them managed, seven managers met, three plants, several card level-ups, level 3 | |
 
-A new thing roughly every 60 to 90 seconds for the first six minutes, each one taught by doing it once. Then the pace eases on purpose: minutes 6 to 11 are for playing with what is already there, and the only new thing in them is the first ability. The skill tree, achievements and the Codex wait for the quieter stretch before the first Replant (section 17.2).
+A new thing roughly every 60 to 90 seconds for the first six minutes, each one taught by doing it once. Then the pace eases on purpose: minutes 6 to 11 are for playing with what is already there, and the only new thing in them is the first ability. The skill tree, achievements and the Codex wait for the quieter stretch before the first Replant (section 17.2). The beat-by-beat staging of the first session, with what the player taps at each step, is ARRIVALS section 7.
 
 ### 17.2 First hour
 
@@ -1148,12 +1154,12 @@ A new thing roughly every 60 to 90 seconds for the first six minutes, each one t
 |---|---|
 | 9 min | Old Moss is hired. The first ability button: Tea Break fills the Combo meter |
 | 11 min | Floor 8, the Ropewalk. First Growth Spurt |
-| 14 min | Floor 9. Achievements and the Codex open, and the first handful of achievements pop at once |
-| 15 min | The Morning Basket appears |
+| 14 min | Floor 9. The Trophies page arrives with the first handful of achievements waiting to be collected |
+| 15 min | The Morning Basket starts to fill. It arrives on screen with its first crate, four hours on (ARRIVALS section 8) |
 | 16 min | Level 6. The skill tree opens with five points to spend |
 | 20 min | Floor 10, Sprout Tower HQ, run by Granny Evergreen, the Head of Thymeford. The ticket plate to Loomington appears far out of reach, with its first waypoint mark. Pip mentions the compost heap, and the Replant button shows a bar toward 440 Compost |
 | 20 to 40 min | Push floors to 50 and 100, hit the first tower milestones. Pending Compost climbs to 440 |
-| about 40 min | **First Replant.** ×9.8 profit, four levels of Rich Soil, the Compost Shop and Research open |
+| about 40 min | **First Replant.** ×9.8 profit, four levels of Rich Soil, and the Compost Shop opens. Research is earned here and arrives when Insight covers its first project |
 | 60 min | Level 10 to 11. All ten Thymeford managers met, 5 plants. The second run climbs much faster than the first |
 
 ### 17.3 Day 1 (about 3 hours of play)

@@ -209,7 +209,7 @@ Arrivals use the `moment(tier, place, form)` call of EXPANSION 4.2. New rows for
 7. **A return opens gently.** The Welcome Back card comes first. Then at most one full arrival plays in the first 60 s of a session.
 8. **The player can pull.** While something waits, Pip peeks out holding a seed packet. A tap on Pip plays the next arrival at the next calm moment and skips the gap.
 9. **What runs while a feature waits.** Everything passive: the tap bonus, Bumper chance, XP, timers, Insight, goal progress, a Mastery star's profit. Only its buttons and screens wait.
-10. **Rewards wait to be collected.** Daily goals, weekly goals and trophies keep their rewards until the player collects them with a tap. Nothing expires. A story step pays at once, on the Goal card. The simulator collects at once, so its runs do not move.
+10. **Rewards wait to be collected.** Daily goals, weekly goals and trophies keep their rewards until the player collects them with a tap. A trophy's profit bonus starts with the tap as well. Nothing expires, and a page with three or more rewards waiting has a "Collect all" button. A story step pays at once, on the Goal card. The simulator collects at once, so its runs do not move.
 11. **Fenced features do not join the queue** (section 10).
 
 ## 6. Guidance
@@ -321,7 +321,7 @@ What the player sees per stretch: three new things in the first minute and a hal
 | Auto-Gardener | row 27 | When it is bought, short | A switch on each floor sheet | |
 | **Baron's Challenges** | the day after the first Festival. Was: player level 26 | At the start of that day's first session | Goals, the Today page | A first Forfeit |
 | **Boutique** | the **second** Festival. Was: the first | After that Festival's ceremony | The Gem Shop and the Style page | |
-| **Season Almanac** | Diary page 5. Was: player level 16 | With that page | Goals, the Calendar page | Page 1 |
+| **Season Almanac** | Diary page 7. Was: player level 16 | With that page, beside the Diary's Silver Chest | Goals, the Calendar page | Page 1 |
 | Mount Mitten | row 28 | The world's ceremony. Hearth Heat arrives with the first tap there, short | The Map | |
 | Mining | EXPANSION row 45 | From the queue | A place on the Map | A first rock |
 | **Tier Up** | EXPANSION row 45, with the Mine | When the player first holds the ore and Pollen for one tier-up | A button on the card itself | The first tier-up, with its reveal |
@@ -334,7 +334,7 @@ New heirloom sets and deeper ores need no arrival. Their first drop is a reveal,
 
 **How day 1 reads for an active player** (about three hours of play): the first hour as section 7, then Welcome Back and the basket on the first return, Floor Improvements at the second Replant, Research when the Insight is there, Heirlooms at the third Replant, Fishing and the Map at level 14, and Loomington late in the day. That is six full arrivals in about two hours of play, one about every twenty minutes, and never two together. Day 2 opens with the Garden Diary.
 
-Why the three daily-rhythm systems move: design 0.5 put the Diary, the Almanac and the Challenges on a first return and on player levels 16 and 26, which an active player passes on days 1 to 3, beside Research, Heirlooms, Fishing, Loomington, Digging, Bees, the Bench and the Workbench. Counted against the calendar they spread out, and they arrive on the same day for every play style: the Diary on day 2, the Almanac on the fifth day played, and the Baron the day after he loses his first Festival.
+Why the three daily-rhythm systems move: design 0.5 put the Diary, the Almanac and the Challenges on a first return and on player levels 16 and 26, which an active player passes on days 1 to 3, beside Research, Heirlooms, Fishing, Loomington, Digging, Bees, the Bench and the Workbench. Counted against the calendar they spread out, and they arrive on the same day for every play style: the Diary on day 2, the Baron the day after he loses his first Festival (day 5 to 6), and the Almanac on the seventh day played.
 
 ## 9. Big moments
 
@@ -408,7 +408,7 @@ A feature is fenced when its home is not built in the running client. Each arriv
 3. A story step whose goal needs a fenced feature is skipped in that build.
 4. A test fails if a feature can be earned in a build where it is neither given a home nor fenced.
 
-**The Phase 1 slice** builds rows 1 to 20 and 22 to 24 of section 7. Row 21 (Learn and the skill tree) and everything in section 8 are fenced. The slice ends with the first Replant and the Compost Shop, as ROADMAP's Phase 1 scope says.
+**The Phase 1 slice** builds rows 1 to 20 and 22 to 24 of section 7, and the first three rows of section 8 (Welcome Back, the Boost badge and the Morning Basket), whose rules the slice already runs. Row 21 (Learn and the skill tree) and the rest of section 8 are fenced. The slice ends with the first Replant and the Compost Shop, as ROADMAP's Phase 1 scope says.
 
 ## 11. What this changes, and what is flagged
 
@@ -417,19 +417,19 @@ A feature is fenced when its home is not built in the running client. Each arriv
 | Where | Was | Now |
 |---|---|---|
 | GDD 16, the last paragraph | "Nothing that is locked shows more than a silhouette and a one-line hint" | One Seedling on the bar and one per tab (section 6.3) |
-| GDD 16 row 3 | "Milestones panel and buy modes" at the first milestone | The milestone ring and the floor sheet at the first milestone. The buy dial arrives when a second floor reaches level 25 |
+| GDD 16 row 3, GDD 5.6 | "Milestones panel and buy modes" at the first milestone | The milestone ring and the floor sheet at the first milestone. The buy dial arrives when a second floor reaches level 25 |
 | GDD 16 row 5, CONTENT 2.3 | Hire buttons appear on floors 1 to 3 when the Welcome Chest is opened | Floor 1's appears first. The others appear after the first card level-up |
 | GDD 8.3, CONTENT 2.3 | The Welcome Chest, Hiring Crates and the first seed packet open as they are given | The player taps each one open |
 | GDD 11.1 | The story step is pinned as one line | The Goal card |
 | GDD 11.5 | The Codex is a screen | It is the Cards pages and the Map (section 3.7) |
 | EXPANSION 5 rule 6 | Floor Improvements unlock after the first Replant | After the second |
 | EXPANSION 11.1 | The Diary unlocks at the first return after an hour away | The first session on a new day |
-| EXPANSION 11.2 | The Almanac unlocks at player level 16 | At Diary page 5 |
+| EXPANSION 11.2 | The Almanac unlocks at player level 16 | At Diary page 7 |
 | EXPANSION 11.3 | The Challenges unlock at player level 26 | The day after the first Harvest Festival |
 | EXPANSION 10.4 | The Boutique opens at the first Festival | At the second |
 | ROADMAP Phase 1 and Phase 4 | Onboarding is a Phase 4 pass | The arrivals framework is Phase 1. Phase 4 keeps a tuning pass |
 
-The four EXPANSION rows are first-pass numbers that the simulator has not fitted yet, so nothing measured moves.
+The five EXPANSION rows are first-pass numbers that the simulator has not fitted yet, so nothing measured moves.
 
 ### 11.2 Flagged, not changed
 

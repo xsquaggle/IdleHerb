@@ -2,15 +2,18 @@
 
 Design version 0.5, draft, 2026-11-28. Owner: Game Designer. This file says which release carries each system and what each phase delivers. The systems themselves are designed in [GDD.md](GDD.md) (version 0.4, the launch game) and [EXPANSION.md](EXPANSION.md) (the long game Lawson asked for on 2026-11-28). Phases follow Lawson's brief of 2026-11-25: finish each one and report before the next.
 
-## 1. Where things stand (2026-11-28)
+Design 0.6 (draft, 2026-11-29) changed this file after the game audit of the slice and Lawson's ask for gradual unlocks: onboarding moved from a Phase 4 pass to a Phase 1 foundation ([ARRIVALS.md](ARRIVALS.md)), Phase 1's scope and test grew to match, and section 5 follows the Art Director's new batch numbers. The build's ordered work list is in `docs/audit/SECOND_PASS_2026-11-29.md`, section 5.
+
+## 1. Where things stand (2026-11-29)
 
 | Part | State |
 |---|---|
-| Phase 0: design | GDD 0.4 merged (PR #7). Design 0.5, the long game, is this draft |
-| Phase 0: balance simulator | Delivered on design 0.4 and merged (PR #6). Numbers frozen until a playtest. The content tables are rebuilt from 0.4 next (CHANGES B.6) |
+| Phase 0: design | GDD 0.4 and design 0.5, the long game, are merged. Design 0.6, arrivals, is a draft waiting for its fresh-eyes audit |
+| Phase 0: balance simulator | Delivered on design 0.4 and merged. Numbers frozen until a playtest. The content tables are rebuilt from 0.4, and the 90-day runs are in (CHANGES C.11) |
 | Phase 0: tech plan | Merged (PR #1 and PR #4). TypeScript, PixiJS and Electron, with a phone browser build |
-| Phase 0: art direction | Style bible v1.7 (PR #2, open) already draws all eleven tiers. Batches 1 to 3 are made and cleaned. Batch 4 is written and waiting for images. Batches 5 to 8 (about 58 images) are left for launch |
-| Phase 1: vertical slice | Started 2026-11-28 |
+| Phase 0: art direction | Style bible v1.9. Batches 1 to 4 are made and cleaned. Batch 5 is written and waiting for images. Batches 6 to 14 (about 118 images) are left for launch, and the arrivals kit is new (section 5) |
+| Phase 0: sound plan | Still owed. It now includes the arrival sounds (ARRIVALS 12.5) |
+| Phase 1: vertical slice | Started 2026-11-28. Playable (PR #9). The game audit of 2026-11-29 found it is not yet done by its own test. Its top five items are being fixed, and the rest follows the second pass's work list |
 
 ## 2. Releases at a glance
 
@@ -30,6 +33,8 @@ The game never waits on an update to be fun. Before v1.1, an active player past 
 
 Lawson's scope: World 1 with its first four or five floors, tap feel, managers, a first chest opening, a first card upgrade and a first Replant, all at final quality. Lawson added on 2026-11-28: "It should be playable on phone and PC." The slice runs on both, by tap and hold alone.
 
+**What the slice holds, from design 0.6.** The slice is the first session, from the first tap to the first Replant and the first buy in the Compost Shop: rows 1 to 20 and 22 to 24 of ARRIVALS section 7, with Welcome Back, the Boost badge and the Morning Basket. Everything else that the rules can earn in that time is fenced (ARRIVALS section 10): the skill tree, Research and all that follows the first Replant do not show, and what they would give waits.
+
 The long game adds no features to the slice. It adds seven foundations, because they are cheap now and costly later (EXPANSION 15.1):
 
 1. Tiers are data: one table of eleven tiers, and no code compares rarity names.
@@ -40,11 +45,17 @@ The long game adds no features to the slice. It adds seven foundations, because 
 6. Reset layers as a list, so New Generation and Big Bloom are new rows later, not new code.
 7. Counted taps are a flag on the input source, so field taps never count.
 
-**Done when:** the slice plays the first chest's reveal at its real tier with final art, the reveal theatre plays tiers 1 to 11 (placeholder art until Batch 4 arrives), a test fails if code compares rarity names, and the slice plays the same on a phone and a PC.
+Design 0.6 adds an eighth foundation, for the same reason:
+
+8. **Arrivals.** Every feature is introduced by a row of one arrivals table, played by one arrival director: one at a time from a queue, with the same four beats, onto a bar of at most five tabs, with one Goal card and one Seedling (ARRIVALS sections 3 to 6). Tutorial state lives in the save. A feature with no home in the build is fenced.
+
+**Done when:** the slice plays the first chest's reveal at its real tier with final art, the reveal theatre plays tiers 1 to 11 from the debug tools, a test fails if code compares rarity names, and the slice plays the same on a phone and a PC by tap and hold alone. From design 0.6, also: a new save shows nothing but the tower, Pip and the settings gear; a scripted first session follows ARRIVALS section 7 with never two arrivals at once; every chest is opened by the player and shows its odds; the first Replant plays its ceremony and says what it gave; and a test fails if a feature can be earned that has neither a home nor a fence. The checks are listed in ARRIVALS 12.6 and in the second pass's step 17.
 
 ### Phase 2: all systems
 
 **Step 2a: GDD 0.4.** Every system of the launch design, in the tech plan's order, wired and balanced against the simulator.
+
+**From design 0.6, every step of Phase 2 ships with its arrival:** its row in the arrivals table, its home on the bar, a page, the Map or the thing it acts on, its Start-here pick if it has a list, and Pip's line. A system is not done until its arrival is done. No step may add a sixth tab.
 
 **Step 2b: the launch part of the long game**, in this order. Each step is written into the GDD and CONTENT.md when it is built, and the simulator checks it before the next.
 
@@ -79,7 +90,7 @@ After step 9 the simulator runs EXPANSION 15.2, items 1 to 4 and 7, and Phase 3 
 - Reveal lengths and "held" times tuned in a playtest, starting from EXPANSION 4.1 rule 4.
 - The audio mix, with the eleven climbing chime notes and the eleven stings.
 - Accessibility: Reduce motion keeps the climb as a steady glow, a tier is always shown by its emblem and pips as well as its colour, and no flash is faster than three a second.
-- An onboarding pass so every unlock arrives alone, with a story beat and one line from Pip.
+- A tuning pass on arrivals: the queue's gaps, the wording of Pip's lines and the Start-here picks, from a watched playtest with a new player. The arrivals themselves are built with their systems from Phase 1 on (ARRIVALS call 10).
 - Performance: the Grailed reveal's particle budget on a phone and at 4K.
 - A consistency audit against style bible v1.7 by a fresh-eyes reviewer.
 
@@ -120,14 +131,15 @@ The Art Director numbers the batches and may reorder them. This is the order the
 
 | Art | Needed for | State |
 |---|---|---|
-| Batch 4: Loomington workers and managers, Baron Fauxliage, weekend events, and the frames, badges and bursts of the five tiers above Legendary | Phase 1 reveal theatre, Phase 3 | Written 2026-11-27, waiting for images |
-| Batches 5 to 8: the rest of the four launch worlds (about 58 images) | Phase 3 | In the batch plan |
-| Fishing: the Millpond, the rod in eleven tiers, Otis, eleven fish, the Tackle Box | Phase 2b, step 3 | New, EXPANSION 15.3 |
-| Digging: the Old Allotments, the spade, Digby, eleven finds, the Buried Chest | Phase 2b, step 5 | New |
-| Mining: the Mitten Mine, rocks in eleven tiers, the pickaxe, the Gnome Crew, eleven ores, Geodes. The Prism, Sunburst, Eclipse, Pearl and Grail Chests | Phase 2b, step 6 | New |
-| Floor Improvement props, as one small kit per world | Phase 2b step 2 (World 1), Phase 3 (the rest) | New |
-| Style: tower skins, Pip outfits, the hat kit, tap trails, chest skins, card backs | Phase 2b, step 7 | New |
-| Diary and Almanac covers, Garden Treat icons, achievement badges in eleven tiers | Phase 3 | New |
+| Batch 4: Loomington workers and managers, Baron Fauxliage, weekend events, and the frames, badges and bursts of the five tiers above Legendary | Phase 1 reveal theatre, Phase 3 | Made and cleaned |
+| **The arrivals kit** (design 0.6, ARRIVALS 12.3): tab and widget icons, Pip with a seed packet, the seed, the shoot and the leaf burst, the compost heap in five stages, the Replant ceremony's dusk and dawn, feature card pictures, and the entrance props. About six to eight images | Phase 1, the second pass's steps 9 to 14. The build uses placeholders drawn in code until it arrives | New. Not in a batch yet |
+| Batch 5: Floor Improvement props for Thymeford, the four top Sprouts, and fishing (the Millpond, the rod in eleven tiers, Otis, eleven fish, the Tackle Box) | Phase 2b, steps 1 to 3 | Written 2026-11-29, waiting for images |
+| Batch 6: Diary and Almanac covers, digging (the Old Allotments, the spade, Digby, eleven finds, the Buried Chest), the Workbench and Garden Treats | Phase 2b, steps 4 and 5 | Planned |
+| Batch 7: mining (the Mitten Mine, rocks in eleven tiers, the pickaxe, the Gnome Crew, eleven ores, Geodes), Full Bloom, and the Prism, Sunburst, Eclipse, Pearl and Grail Chests | Phase 2b, steps 6 and 9 | Planned |
+| Batch 8: Style (tower skins, Pip outfits, the hat kit, tap trails, chest skins, card backs) and achievement badges in eleven tiers | Phase 2b, steps 7 and 9 | Planned |
+| Batches 9 to 12: Papaya Cay and Mount Mitten, rooms and cast (about 58 images). They were Batches 5 to 8 until 2026-11-29 | Phase 3 | Planned |
+| Batch 13: the other launch fishing and digging spots, and the four new heirloom sets | Phase 3 | Planned |
+| Batch 14: Floor Improvement props for Loomington, Papaya Cay and Mount Mitten | Phase 3 | Planned |
 | The Hall of Fame wall, the portrait kit and rooftop ornaments | v1.1 | New |
 | The Moon's three spots | v1.2 | New |
 | The Constellation sky and Nebula Nursery's two spots | v1.3 | New |
@@ -138,13 +150,13 @@ A thing that tiers up keeps its own art: only its frame, emblem, glow and pips c
 
 | Who | Next |
 |---|---|
-| Fresh-eyes reviewer | Audit design 0.5, as Lawson's review rule asks for every design version |
-| Game Designer | Fold in the audit's notes. Then write each system into the GDD and CONTENT.md when the build reaches it |
-| Phase 1 build thread | The seven foundations in section 3, Phase 1 (EXPANSION 15.1) |
+| Fresh-eyes reviewer | Audit design 0.6 (ARRIVALS.md and the edits that go with it), as Lawson's review rule asks for every design version |
+| Game Designer | Fold in the audit's notes. Then write each system into the GDD and CONTENT.md when the build reaches it, with its arrival row |
+| Phase 1 build thread | The game audit's top five items, then the second pass's work list from step 6 (`docs/audit/SECOND_PASS_2026-11-29.md`, section 5), which builds the eighth foundation and stages the first session |
 | Balance simulator | Design 0.4's list first (CHANGES B.6), then EXPANSION 15.2 |
-| Art Director | Fit EXPANSION 15.3 into the batch plan, in the order of section 5 |
-| Writer | Names and lines in EXPANSION 15.4 |
-| Audio Director | Sounds in EXPANSION 15.5 |
+| Art Director | Batches 5 to 14 as planned. Fit the arrivals kit in before Batch 6, and update style bible sections 3 and 16 (ARRIVALS 12.3) |
+| Writer | Names and lines in EXPANSION 15.4, and Pip's arrival lines, the "?" notes and the plain words for shop items (ARRIVALS 12.4) |
+| Audio Director | The sound plan, still owed from Phase 0: the sounds in EXPANSION 15.5 and the arrival sounds in ARRIVALS 12.5 |
 | Content Builder | The Phase 3 rows, from EXPANSION's patterns |
 | QA | The checks in section 7 |
 
@@ -163,12 +175,22 @@ The long game adds these checks:
 7. **Every activity plays by tap and hold alone** on a phone.
 8. **A save from every earlier version loads** into each update, with nothing lost.
 
+Design 0.6 adds these, from Phase 1 on (ARRIVALS 12.6). Check 1 above, the odds on screen, also applies from the first chest of the slice.
+
+9. **Never two arrivals at once,** and never two full arrivals inside the gap, in a scripted first session and in a scripted first week.
+10. **Every arrival shows its line and its arrow,** and its try-it action works on a phone and on a PC, with Reduce motion on and off.
+11. **The bar never holds more than five tabs,** and a tab never more than four pages.
+12. **Every feature that can be earned has a home or is fenced.**
+13. **Arrivals survive** a reload, an export and import, and every reset layer. A new save plays them all again.
+14. **A hand-played first hour** logs the player level by time, so level-gated arrivals can be tuned (ARRIVALS 11.2, flag 6).
+
 ## 8. What could go wrong, and the plan
 
 | Risk | Plan |
 |---|---|
 | **Scope.** The launch part of the long game is about as big again as Phase 2a | Section 3 orders it so each step stands alone. If time runs short, steps 7 to 9 of Phase 2b move to v1.1, and v1.0 is still a complete game |
 | **Balance.** Tier Up and Floor Improvements add a lot of power | The simulator refits before Phase 3 (EXPANSION 15.2), and every power item has a cap or a gentle root (GDD 13.6). The two new reset layers are played over several generations before v1.1 and v1.3 ship, to confirm the gaps between resets do not shrink (EXPANSION 15.2, items 5 and 6) |
-| **Too much at once** | One new thing at a time (EXPANSION 13). The first hour gains only Golden Sprout tiers and Floor Improvements |
+| **Too much at once** | One new thing at a time, enforced by the arrival queue (ARRIVALS section 5) and the five-tab rule, not by a late pass. Of the long game, the first hour gains only Golden Sprout tiers: Floor Improvements moved to the second Replant. The daily systems arrive by the calendar, on days 2, 5 to 6 and 7 |
+| **Arrivals slow a fast player down** | An arrival never takes control away, it can be skipped after one second, the player can pull the next one by tapping Pip, and nothing waits longer than 90 seconds in the first run. The gaps are constants for a playtest to tune |
 | **Art volume** | Kits per world for props, recolours and overlays where they work, and art ordered by what the build needs next |
 | **Reveal fatigue** | The short form for things that happen often, skipping after two seconds once a tier has been seen, and a setting for reveal length |
