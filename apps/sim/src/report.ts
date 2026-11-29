@@ -165,13 +165,29 @@ function maxFestivalGap(r: RunResult, fromDay: number, toDay: number): { days: n
   return gaps.reduce((a, b) => (b.days > a.days ? b : a));
 }
 
-/** The 90-day runs. The 60-day runs end before a late Festival gap can close, so late gaps are read here. */
+/** The 90-day runs, six worlds and the launch build. The 60-day runs end before a late Festival gap can close, so late gaps are read here. */
 function longRuns(R: Runs): [string, RunResult][] {
-  const runs: [string, RunResult | null][] = [
-    ['Active', R.get(R.fix ? 'fix-long-active' : 'long-active')],
-    ['Mixed', R.get(R.fix ? 'fix-long-mixed' : 'long-mixed')],
-  ];
+  const runs: [string, RunResult | null][] = R.fix
+    ? [
+        ['Active', R.get('fix-long-active')],
+        ['Mixed', R.get('fix-long-mixed')],
+      ]
+    : [
+        ['Active', R.get('long-active')],
+        ['Mixed', R.get('long-mixed')],
+        ['Idle', R.get('long-idle')],
+        ['Active, four worlds', R.get('launch-long-active')],
+        ['Mixed, four worlds', R.get('launch-long-mixed')],
+        ['Idle, four worlds', R.get('launch-long-idle')],
+      ];
   return runs.filter((x): x is [string, RunResult] => x[1] !== null);
+}
+
+/** "Mixed, four worlds, 90 days" -> "mixed player (four worlds)"; "Active, 90 days" -> "active player (six worlds)". */
+function playerOf(label: string): string {
+  const [style, ...rest] = label.split(',').map((x) => x.trim());
+  const build = rest.find((x) => x.endsWith('worlds')) ?? 'six worlds';
+  return `${style!.toLowerCase()} player (${build})`;
 }
 
 /** Festival gaps above the limit after day 14 in the 90-day runs, as text. Empty when there are none. */
@@ -179,7 +195,7 @@ function longRunGaps(R: Runs): string[] {
   const out: string[] = [];
   for (const [name, r] of longRuns(R)) {
     const gaps = festivalGaps(r).filter((g) => g.from >= 14 && g.days > VERDICT.festivalGapDays);
-    if (gaps.length) out.push(`the ${name.toLowerCase()} player ${gaps.map((g) => `${g.days.toFixed(1)} days from day ${g.from.toFixed(1)}${g.open ? ' (still open when the run ended)' : ''}`).join(' and ')}`);
+    if (gaps.length) out.push(`the ${playerOf(name)} ${gaps.map((g) => `${g.days.toFixed(1)} days from day ${g.from.toFixed(1)}${g.open ? ' (still open when the run ended)' : ''}`).join(' and ')}`);
   }
   return out;
 }
@@ -551,8 +567,9 @@ function longevitySection(R: Runs): string {
   const out: string[] = ['## Longevity', ''];
   const names: [string, string][] = [
     ['gdd-active', 'Active, six worlds'], ['gdd-mixed', 'Mixed, six worlds'], ['gdd-idle', 'Idle, six worlds'],
-    ['long-active', 'Active, six worlds, 90 days'], ['long-mixed', 'Mixed, six worlds, 90 days'],
+    ['long-active', 'Active, six worlds, 90 days'], ['long-mixed', 'Mixed, six worlds, 90 days'], ['long-idle', 'Idle, six worlds, 90 days'],
     ['launch-active', 'Active, launch build (4 worlds)'], ['launch-idle', 'Idle, launch build (4 worlds)'],
+    ['launch-long-active', 'Active, launch build, 90 days'], ['launch-long-mixed', 'Mixed, launch build, 90 days'], ['launch-long-idle', 'Idle, launch build, 90 days'],
     ['fix-active', 'Active, proposed, six worlds'], ['fix-mixed', 'Mixed, proposed, six worlds'], ['fix-idle', 'Idle, proposed, six worlds'], ['fix-launch-active', 'Active, proposed, launch build'],
   ];
   const rows: string[][] = [];
@@ -822,6 +839,10 @@ function nextChecksSection(R: Runs): string {
   const pairs: [string, RunResult | null, RunResult | null][] = [
     ['Active, 90 days', R.get('long-active'), R.get('crown-long-active')],
     ['Mixed, 90 days', R.get('long-mixed'), R.get('crown-long-mixed')],
+    ['Idle, 90 days', R.get('long-idle'), R.get('crown-long-idle')],
+    ['Active, four worlds, 90 days', R.get('launch-long-active'), R.get('crown-launch-long-active')],
+    ['Mixed, four worlds, 90 days', R.get('launch-long-mixed'), R.get('crown-launch-long-mixed')],
+    ['Idle, four worlds, 90 days', R.get('launch-long-idle'), R.get('crown-launch-long-idle')],
   ];
   if (pairs.every(([, , c]) => !c)) return '';
   const out: string[] = ['## Design 0.5 checks', '', '### Head crowning (CHANGES C.4)', ''];
@@ -856,26 +877,32 @@ function nextChecksSection(R: Runs): string {
     if (first !== null) {
       const before2 = fest(crown).filter((t) => t < first - 0.01);
       const last = before2[before2.length - 1];
-      if (last !== undefined) pre.push({ who: label.split(',')[0]!.toLowerCase(), from: last, days: first - last });
+      if (last !== undefined) pre.push({ who: playerOf(label), from: last, days: first - last });
     }
     const gb = first === null ? [] : gapsFrom(base, first);
     const gc = first === null ? [] : gapsFrom(crown, first);
-    rows.push([label, when2, same ? 'yes' : 'no', text(gb, base.meta.days), text(gc, crown.meta.days)]);
+    const over = (r: RunResult): string => festivalGaps(r).filter((g) => g.from >= 14 && g.days > VERDICT.festivalGapDays).map((g) => `${g.days.toFixed(1)} from day ${g.from.toFixed(1)}${g.open ? ' (open)' : ''}`).join('; ') || 'none';
+    rows.push([label, when2, same ? 'yes' : 'no', text(gb, base.meta.days), text(gc, crown.meta.days), over(base), over(crown)]);
     const closed = (gs: { from: number; days: number }[], days: number) => gs.filter((g) => g.from + g.days < days - 0.01);
     const cb = closed(gb, base.meta.days);
     const cc = closed(gc, crown.meta.days);
     facts.push({ first, same, baseMax: Math.max(0, ...cb.map((g) => g.days)), crownMin: Math.min(Infinity, ...cc.map((g) => g.days)), crownMax: Math.max(0, ...cc.map((g) => g.days)) });
     if (first !== null && cb.length && cc.length) {
-      notes.push(`${label.split(',')[0]} player: the first crowning is on day ${first.toFixed(1)}. After it, the closed gaps between Festivals are ${cb.map((g) => g.days.toFixed(1)).join(' and ')} days without the crowning and ${cc.map((g) => g.days.toFixed(1)).join(' and ')} with it`);
+      notes.push(`The ${playerOf(label)}: the first crowning is on day ${first.toFixed(1)}. After it, the closed gaps between Festivals are ${cb.map((g) => g.days.toFixed(1)).join(' and ')} days without the crowning and ${cc.map((g) => g.days.toFixed(1)).join(' and ')} with it`);
     }
   }
-  out.push(table(['Run', 'Heads crowned', 'Festivals the same up to the first crowning', 'Gaps from the first crowning (days), design 0.4', 'The same with the crowning'], rows));
+  out.push(table(['Run', 'Heads crowned', 'Festivals the same up to the first crowning', 'Gaps from the first crowning (days), design 0.4', 'The same with the crowning', `Gaps above ${VERDICT.festivalGapDays} days after day 14, design 0.4`, 'The same with the crowning'], rows));
   out.push('');
   if (notes.length) {
     const firstDay = Math.min(...facts.map((f) => f.first ?? Infinity));
     const untouched = facts.every((f) => f.same) && firstDay > 56;
     const baseOver = facts.some((f) => f.baseMax > VERDICT.festivalGapDays);
     const crownIn = facts.every((f) => f.crownMax <= VERDICT.festivalGapDays && f.crownMin >= 4);
+    const openOver = pairs.flatMap(([label, , crown]) => {
+      if (!crown) return [];
+      const g = festivalGaps(crown).filter((x) => x.open && x.days > VERDICT.festivalGapDays);
+      return g.map((x) => `${x.days.toFixed(1)} days from day ${x.from.toFixed(1)} for the ${playerOf(label)}`);
+    });
     const crownFaster = facts.every((f) => f.crownMax <= f.baseMax);
     const parts = [`${notes.join('. ')}.`];
     if (untouched) parts.push(`Weeks 2 to 8 of GDD 17.5 are untouched: the first crowning comes on day ${firstDay.toFixed(1)}, and every Festival before it is the same.`);
@@ -883,11 +910,14 @@ function nextChecksSection(R: Runs): string {
     if (crownFaster) parts.push('After it, the crowning makes Festivals come faster.');
     if (baseOver) parts.push(`Without it, design 0.4's 90-day players have a gap above the ${VERDICT.festivalGapDays}-day limit after the late research is done.`);
     if (crownIn) parts.push(`With it, every closed gap after the crowning is between 4 and ${VERDICT.festivalGapDays} days${baseOver ? ', so the crowning brings the late gaps back towards GDD 17.5\'s "every five to ten days"' : ''}.`);
+    if (openOver.length) parts.push(`One gap after the crowning is still open above the limit when the run ends: ${openOver.join(', ')}. The crowning is one lift per world, so it is spent by then.`);
     if (pre.length && facts.every((f) => f.same)) {
       const over = pre.filter((g) => g.days > VERDICT.festivalGapDays);
-      parts.push(`The gap that ends at the first crowning is the same with and without it, because a Head is crowned at the Festival that closes that gap: ${pre.map((g) => `${g.days.toFixed(1)} days from day ${g.from.toFixed(1)} for the ${g.who} player`).join(', ')}.${over.length ? ` For the ${over.map((g) => g.who).join(' and ')} player that gap is above the ${VERDICT.festivalGapDays}-day limit, and the crowning cannot shorten it.` : ''}`);
+      parts.push(`The gap that ends at the first crowning is the same with and without it, because a Head is crowned at the Festival that closes that gap: ${pre.map((g) => `${g.days.toFixed(1)} days from day ${g.from.toFixed(1)} for the ${g.who}`).join(', ')}.${over.length ? ` For the ${over.map((g) => g.who).join(' and the ')} that gap is above the ${VERDICT.festivalGapDays}-day limit, and the crowning cannot shorten it.` : ''}`);
     }
     out.push(parts.join(' '));
+    out.push('');
+    out.push(`The Game Designer accepted the gaps that are left, every one of which starts on day 48 or later, because a launch player has had New Generation (v1.1) for about three weeks by then (CHANGES C.11, point 5). The written check for when New Generation is in the tables (EXPANSION 15.2, item 5): no Festival gap above ${VERDICT.festivalGapDays} days after day 48, for any play style, with four worlds and with six.`);
   }
   out.push('');
   return out.join('\n');
@@ -1069,7 +1099,12 @@ export async function writeReport(): Promise<void> {
 
   mkdirSync(DATA, { recursive: true });
   writeCharts(R);
-  const csvRuns = ['gdd-active', 'gdd-mixed', 'gdd-idle', 'long-active', 'long-mixed', 'launch-active', 'launch-idle', 'fix-active', 'fix-mixed', 'fix-idle', 'fix-launch-active'];
+  const csvRuns = [
+    'gdd-active', 'gdd-mixed', 'gdd-idle', 'long-active', 'long-mixed', 'long-idle',
+    'launch-active', 'launch-idle', 'launch-long-active', 'launch-long-mixed', 'launch-long-idle',
+    'crown-long-active', 'crown-long-mixed', 'crown-long-idle', 'crown-launch-long-active', 'crown-launch-long-mixed', 'crown-launch-long-idle',
+    'fix-active', 'fix-mixed', 'fix-idle', 'fix-launch-active',
+  ];
   const summary: Record<string, unknown> = {};
   // A timeline from a run that is not in apps/sim/out any more (an old proposed set) goes.
   for (const f of readdirSync(DATA)) {
