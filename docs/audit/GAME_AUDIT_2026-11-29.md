@@ -158,14 +158,14 @@ One note for the art thread, not a blocker: several Loomington workers are slimm
 ## Handoff
 
 **Done**
-- The full audit above. PR #17 checked and merged.
+- The full audit above. PR #17 checked and merged. Later the same day this thread also checked and merged balance PR #18, art PR #20 (the rest of Batch 4) and design PR #22 (design 0.6); the notes on each are in its merge commit.
 
 **In progress**
 - Nothing.
 
 **Next**
-1. A second-pass thread checks this audit against the roadmap and designs the progression and new ideas (Lawson's ask of 2026-11-29).
-2. The Phase 1 build thread takes the ranked list. G1 is a small, proven fix and should go first.
+1. Done the same day: the second pass checked this audit against the roadmap and designed the progression as design 0.6 (`docs/design/ARRIVALS.md`, PR #22, merged). Its file `SECOND_PASS_2026-11-29.md`, next to this one, corrects a few of the fixes proposed here and holds the one ordered work list for the build (its section 5).
+2. The Phase 1 build thread works from that list. G1 is a small, proven fix and goes first.
 3. Listen to the sound once a build runs on a real device, and try a real phone in the hand.
 
 **Open questions**
