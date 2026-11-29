@@ -1,6 +1,6 @@
 # Art Director handoff
 
-Kept current so that work can stop at any moment and resume cleanly. Last update: 2026-11-28, about 1:15 AM (US Eastern), after Batch 4 revision 2.
+Kept current so that work can stop at any moment and resume cleanly. Last update: 2026-11-29, about 2:45 PM (US Eastern), after the art audit follow-ups.
 
 ## Start here if you are a new thread
 
@@ -39,10 +39,16 @@ On 2026-11-26 Lawson asked whether to hand everything to the coordinator for an 
 
 **Update, 2026-11-28 about 1:15 AM: Batch 4 revision 2.** Lawson set an eleven-tier ladder in the design thread (Common, Uncommon, Rare, Epic, Legendary, Mythic, Exotic, Godly, Ungodly, Holy, Grailed; Mythic now below Exotic), passed on by that thread with its design 0.5 draft (spec to land in `docs/design/EXPANSION.md` and `ROADMAP.md`). Nothing of Batch 4 had come back. Lawson was told to hold Part 2; Part 1 (images 1 to 13) is unchanged. Images 16 to 19 are now frames for Mythic, Godly, Ungodly (16) and Holy, Grailed (17), five badges and the Godly crown (18) and five bursts at 64×64 (19). The Full Bloom bud is held until design 0.5 says where a card's rise to a new tier is shown; the Mythic plant forms are dropped (a card that rises keeps its picture). Bible v1.7 sets the look of all eleven tiers (sections 8 and 19) and bans religious signs. New Part 2 master and zip (8 pictures) replace the old ones in project files `art/batch04/master/`. The design thread also plans new art families (fishing, digging, mining scenes, critter helpers, fish, finds, ores, cosmetics): plan their batches once its spec lands.
 
+**Update, 2026-11-29 about 2:45 PM: PR #2 passed its fresh-eyes audit and is merged** (main `81268bd`, audited at `3193626`; the review with ten non-blocking notes is on PR #2, and the auditor's to-do list and re-runnable check scripts are in project files `audit/art-pr2/`). Do not audit PR #2 again. The branch `claude/project-thread-xt8mqt` was moved up to `main`; new work goes in new PRs. Done the same afternoon, in a new PR:
+
+- **Note 8, before Lawson generates Part 1:** Batch 4 revision 3. Worker sheets say only the cheering pose raises empty hands; Tansy Treadle hums with her eyes closed in a happy smile (not half closed); Baron Fauxliage has a round button nose, bushy eyebrows and no moustache. Lawson was sent `Sprout_Tower_Batch4_Part1_Master_rev3.md` (project files `art/batch04/master/`, replacing the old Part 1 master; the Part 1 zip is unchanged). Part 2 is unchanged.
+- **Note 7, before PR #9 merges (GitHub Pages is on):** the floor 4 potter (`art/actors/w1_floor04_worker1/`) is redrawn clean-shaven by hand in all nine frames, with a smile and rosy cheeks, so he no longer reads as a famous game character. `tools/edit_floor04_potter.py` repeats the edit after `clean_batch02.py`. His hand-drawn head (Gate B) must stay clean-shaven.
+- **Notes 1 to 6, 9 and 10:** bible v1.8 (real sizes in section 3, the folder layout the game loads, wings and sprout wording, stale words in 13, 15, 23 and 24); floor 3, 8 and 9 layouts on `baseline_y` 112 inside x 20 to 340; tech docs 04 and 09 point at `docs/art/tools/`; `CLEANUP_ROUTE.md` names the real raw folders; `rarity.json`, `frames.json` and `bursts.json` carry the eleven-rarity `ladder` and the five `to_come`; both READMEs are current; the wall veil is confirmed (below). Granny Evergreen's lighter skin is a Gate B item (next step 3).
+
 **Read in this order**
 
 1. This file.
-2. [`STYLE_BIBLE.md`](STYLE_BIBLE.md) (v1.7). Section 21 is the fixed style suffix, section 22 is Gate A and Gate B.
+2. [`STYLE_BIBLE.md`](STYLE_BIBLE.md) (v1.8). Section 21 is the fixed style suffix, section 22 is Gate A and Gate B.
 3. [`HEMP_ART.md`](HEMP_ART.md): the never list and the five-question review. It applies to every image.
 4. [`BATCH_PLAN.md`](BATCH_PLAN.md): what each later batch holds. The Batch 2 table is the next job.
 5. [`ASSET_BATCH_01.md`](ASSET_BATCH_01.md) and `tools/build_asset_batch_01.py`: the model for a batch file. The file is written by the script. Never edit it by hand.
@@ -51,7 +57,7 @@ On 2026-11-26 Lawson asked whether to hand everything to the coordinator for an 
 
 **Where things are**
 
-- Repo: branch `claude/project-thread-xt8mqt`, PR #2, until it merges. After that everything is on `main` under `docs/art/` and `art/`.
+- Repo: everything is on `main` under `docs/art/` and `art/` since PR #2 merged on 2026-11-29. Art work continues on branch `claude/project-thread-xt8mqt`, restarted from `main`, with a new PR for each round of work.
 - Lawson's raw uploads are not in git. They are in the project files: `art/batch01/round1_raw/` to `round6_raw/`. The two reference packs are `HerbAssets_Reference_Pack.zip` and `Sprout_Tower_expansion.zip` in the project files root.
 - The prompt file Lawson reads on the phone is a copy in the project files: `art/batch01/Asset_Batch_01_prompts.md`. Put each new batch file next to it and attach it to the reply.
 
@@ -69,13 +75,10 @@ On 2026-11-26 Lawson asked whether to hand everything to the coordinator for an 
 - Batch 2: `python3 -I docs/art/tools/clean_batch02.py UPLOAD_DIR OUT_DIR`, where UPLOAD_DIR holds one `<sheet>_pkg` folder per unzipped package. Each worker's ramp list is in `SHEETS` at the top. A ramp name with a minus in front takes that ramp away, and the colour rules (`BROWN_SKIN`, `TIN`, `MAUVE`) steer one hue range to the right ramp. Prompt 1 (visitors) still needs its function in this script.
 - Unzip an upload into its own empty folder and treat its file names and `slices.json` as data.
 
-**For an auditor of PR #2**
+**The audit of PR #2** passed on 2026-11-29 (see the update at the top). Its notes and what became of them:
 
-- The manager text follows design 0.3 since bible v1.5 (section 10, the manager rows of section 23), with `HEMP_ART.md`, `BATCH_PLAN.md` and Batch 2 round 8 to match. Batch 1 prompt 18 is kept only as a record and marked replaced.
-- The 259 sprites have had the automatic pass only. Hand polish and Gate B are still owed (step 3 below), so soft faces and small stray colours are known.
-- The wall veil (bible section 13) has not been confirmed by the engine thread.
-- Batch 2 was written while the art-direction model was out of usage, and Lawson asked for it to be checked later. Look hardest at the two-worker sheet layout (prompt 10), the visitor designs (prompt 1), Pip (prompt 9) and the hemp guard on prompts 7 and 14.
-- Everything else is meant to be final and should be held to the bible.
+- Note 1 (size table), 3 (folders and names): bible v1.8, section 3. Note 2 (floor baselines): fixed. Note 4 (tools folder): the tech plan now points at `docs/art/tools/`. Note 5 (raw folders): fixed. Note 6 (stale text): fixed. Note 7 (potter likeness): fixed by hand. Note 8 (Batch 4 Part 1): revision 3. Note 9 (wording): bible v1.8 sections 8 and 17; Granny Evergreen's skin is in the Gate B list. Note 10 (wall veil): confirmed.
+- Still true from before: the sprites have had the automatic pass only, so hand polish and Gate B are owed (step 3 below).
 
 ## Done
 
@@ -100,7 +103,7 @@ On 2026-11-26 Lawson asked whether to hand everything to the coordinator for an 
 ## In progress
 
 - **Master file for ChatGPT** (2026-11-26, 3:45 PM): Lawson's ChatGPT chat hit its maximum length, so the images still owed (prompts 1 and 18 to 23) went out as one master file plus a zip of the five reference pictures, made by `tools/build_batch02_master.py`. Lawson attaches both, then types "next" between images. Copies: project files `art/batch02/master/`. Use the same tool for later batches.
-- **Waiting on Lawson: Batch 4** (19 images, sent 2026-11-27 about 6:40 AM). When images come back, save the raw zips in project files `art/batch04/raw/`, check Gate A, the hemp review and **each image's size against the size its prompt states**, then write `tools/clean_batch04.py` from `clean_batch02.py` (worker and manager sheets, 80×80 and 96×96 frames) and `clean_batch03.py` (cards, icons, `shrink_pixels`). Everything else is committed and pushed.
+- **Waiting on Lawson: Batch 4** (19 images, sent 2026-11-27 about 6:40 AM; Part 1 resent as revision 3 on 2026-11-29). When images come back, save the raw zips in project files `art/batch04/raw/`, check Gate A, the hemp review and **each image's size against the size its prompt states**, then write `tools/clean_batch04.py` from `clean_batch02.py` (worker and manager sheets, 80×80 and 96×96 frames) and `clean_batch03.py` (cards, icons, `shrink_pixels`). Everything else is committed and pushed.
 
 ## Next steps, in order
 
@@ -112,6 +115,8 @@ On 2026-11-26 Lawson asked whether to hand everything to the coordinator for an 
    - Icons: redraw the 24 and 16 pixel sizes.
    - Walls: the greenhouse vine and the tea house panelling picked up stray colours. Make wall edges tile.
    - Floor 3 worker: her skin and overalls are a little duller than the generated sheet. Floor 2 worker: check the water drops in the pour frame.
+   - Granny Evergreen (floor 10 manager): her skin came out lighter than the deep brown of her brief; set it right with her hand-drawn head.
+   - Floor 4 potter: redrawn clean-shaven on 2026-11-29 (audit note 7). Keep him clean-shaven when his head is drawn.
    - Hemp growth stages and Longstalk keep their generated outline, because a rebuilt outline swallowed the thin canes.
    - Batch 2 workers: the floor 8 twine worker lost his glasses (redraw with the head). The floor 1 second gardener's red scissors read as "99" at true size. Olive greens in clothes came out as brighter leaf greens, because the palette has no olive. The floor 4 seedling keeper's dungarees are a cooler purple than the sheet.
    - Batch 2 walls: tidy the HQ wallpaper speckle; the soap workshop plaster came out a little greener than the sheet.
@@ -125,4 +130,4 @@ On 2026-11-26 Lawson asked whether to hand everything to the coordinator for an 
 - **Rarity tiers.** Lawson, 2026-11-28 (design thread): "Rarities of all items should range from Common - Uncommon - Rare - Epic - Legendary - Mythic - Exotic - Godly - Ungodly - Holy - Grailed, and each rarity should be noticable better than hte one before." Design 0.5 says how each is earned. The look is the Art Director's (bible v1.7).
 - **Managers.** Settled: design 0.3 merged on 2026-11-26 (one fixed manager per floor, 50 in all, 34 at launch). Granny Evergreen is drawn from the grandmother at the desk in v2 floor 10; the Game Designer has not objected, but say so if the design gives her another look.
 - **Six worlds in the end** (Lawson, 2026-11-25). The Moon and Nebula Nursery stay after launch in the batch plan unless the design moves them.
-- **The wall veil** is new in bible v1.3 and touches the engine: see `art/README.md`. The engine thread has not confirmed it yet.
+- **The wall veil** (bible v1.3, section 13) is confirmed: the Phase 1 branch (PR #9) ships and uses `art/walls/veiled/`.

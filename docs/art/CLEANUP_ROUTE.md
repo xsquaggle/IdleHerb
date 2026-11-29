@@ -28,6 +28,8 @@ A sprite with soft edges and a private pixel size shimmers when it moves and nev
 6. **Hand polish.** An artist pass on the true-size sprite: fix jaggies, tidy clusters, check the light, set the pivot. Minutes for a prop, longer for a character.
 7. **Review** against Gate B in the style bible.
 
+A hand edit that is done before the full polish, such as the clean-shaven floor 4 potter after the audit of 2026-11-29, is kept as a small script in `tools/` (`edit_floor04_potter.py`) that runs after the batch's clean-up script, so re-running the clean-up never brings the old pixels back.
+
 Steps 1 to 5 are automatic. The working prototype is [`tools/cleanup_prototype.py`](tools/cleanup_prototype.py) (Python with numpy and Pillow only). It is a proof, not the final tool. The production version belongs to the content pipeline.
 
 ```text
@@ -198,7 +200,7 @@ If the count is over budget, lower the number of colour families or narrow the r
 
 | Stage | Location |
 |---|---|
-| Raw generated images, exactly as downloaded | Project files, in a folder per batch (`art_raw/batch01/`). Not in git |
+| Raw generated images, exactly as downloaded | Project files under `art/batchNN/`, by round or prompt (`art/batch01/round1_raw/`, `art/batch02/raw_prompt01/`, `art/batch03/raw/`). Not in git |
 | Cleaned 1× sprites | Repo, under `art/<class>/` |
 | Pivots and part lists | JSON next to the sprites |
 | Atlases | Built by script at build time. Never committed |

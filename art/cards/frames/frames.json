@@ -75,9 +75,25 @@
   108,
   100
  ],
- "free_slots": [
+ "ladder": [
+  "common",
+  "uncommon",
+  "rare",
+  "epic",
+  "legendary",
   "mythic",
-  "godly"
+  "exotic",
+  "godly",
+  "ungodly",
+  "holy",
+  "grailed"
+ ],
+ "to_come": [
+  "mythic",
+  "godly",
+  "ungodly",
+  "holy",
+  "grailed"
  ],
  "note": "Large card frames. Draw order: the rarity backdrop filling the window, then the card picture at card_art_at, then the frame. The name ribbon and the two panel rows are blank; the game writes on them. Small card frames are drawn by hand from these."
 }

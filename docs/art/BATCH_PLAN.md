@@ -2,7 +2,7 @@
 
 Part of the [Style Bible](STYLE_BIBLE.md). Owner: Art Director.
 
-This page says which batch makes which art, so that nothing the launch needs is forgotten and nobody is asked for the same image twice. It follows the game design document, version 0.3, which plans **four worlds at launch**: Thymeford, Loomington, Papaya Cay and Mount Mitten. That version is still in re-check, so names are near-final. A renamed row changes a label in a prompt, not this plan.
+This page says which batch makes which art, so that nothing the launch needs is forgotten and nobody is asked for the same image twice. It follows the game design document, version 0.5 (on main), which plans **four worlds at launch**: Thymeford, Loomington, Papaya Cay and Mount Mitten, and six worlds in all. Its new art families (fishing, digging, mining, floor kits, cosmetics) get their own batches after Batch 4; see design 0.5's `EXPANSION.md` section 15.3 and `ROADMAP.md` section 5. A renamed row changes a label in a prompt, not this plan.
 
 ## How the plan works
 
@@ -19,7 +19,7 @@ This page says which batch makes which art, so that nothing the launch needs is 
 | 1 | World 1 vertical slice | 18 | 17 of 18 are back, passed with no redos and cleaned into sprites. Prompt 18 (managers) is replaced by Batch 2, round 8 |
 | 2 | Finish World 1, the rarity reveal kit and the World 1 managers | 27 | Written 2026-11-26, with Lawson. Prompts 1 to 23 back and cleaned the same day (round 7, the rarity reveal kit, was added after Lawson asked for bigger rare reveals). Round 8 (prompts 24 to 27, the ten World 1 managers) added that evening, once design 0.3 merged, and back and cleaned the same night (sheets 26 and 27 redone at the right size). **Done** |
 | 3 | Loomington rooms and collection | 17 | Written 2026-11-26 as [ASSET_BATCH_03.md](ASSET_BATCH_03.md) and sent to Lawson as one master file. All 17 back on 2026-11-27, no redo, cleaned the same morning. **Done** |
-| 4 | Loomington cast, managers, weekend events, and the five new top rarities | 19 | Written 2026-11-27 as [ASSET_BATCH_04.md](ASSET_BATCH_04.md) and sent to Lawson in two parts. Revision 2 (2026-11-28) rewrote images 16 to 19 for Lawson's eleven-tier ladder. Every image states its size in art pixels. Waiting for the images |
+| 4 | Loomington cast, managers, weekend events, and the five new top rarities | 19 | Written 2026-11-27 as [ASSET_BATCH_04.md](ASSET_BATCH_04.md) and sent to Lawson in two parts. Revision 2 (2026-11-28) rewrote images 16 to 19 for Lawson's eleven-tier ladder; revision 3 (2026-11-29) fixed three Part 1 lines after the art audit (images 1 to 9 and 12). Every image states its size in art pixels. Waiting for the images |
 | 5 | Papaya Cay rooms | 16 | Planned |
 | 6 | Papaya Cay cast and managers | 13 | Planned |
 | 7 | Mount Mitten rooms | 16 | Planned |

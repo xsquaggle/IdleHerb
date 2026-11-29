@@ -12,7 +12,7 @@
     81
    ],
    "origin_on_floor": [
-    5,
+    20,
     31
    ],
    "cls": "prop"
@@ -24,7 +24,7 @@
     49
    ],
    "origin_on_floor": [
-    72,
+    80,
     63
    ],
    "cls": "prop"
@@ -36,7 +36,7 @@
     101
    ],
    "origin_on_floor": [
-    156,
+    155,
     11
    ],
    "cls": "prop"
@@ -48,7 +48,7 @@
     88
    ],
    "origin_on_floor": [
-    228,
+    219,
     24
    ],
    "cls": "prop"
@@ -60,7 +60,7 @@
     55
    ],
    "origin_on_floor": [
-    288,
+    273,
     57
    ],
    "cls": "prop"

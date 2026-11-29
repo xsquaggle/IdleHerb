@@ -1,6 +1,6 @@
 # Sprout Tower Style Bible v1
 
-Status: v1.7, Phase 0. Owner: Art Director. Applies to every sprite, background, UI piece, icon, effect and marketing image in the game.
+Status: v1.8, Phase 0. Owner: Art Director. Applies to every sprite, background, UI piece, icon, effect and marketing image in the game.
 
 This is the single source of truth for how Sprout Tower looks. If an asset and this document disagree, the asset is wrong, or this document gets a new version. Nobody "interprets around" it.
 
@@ -8,7 +8,7 @@ Companion pages:
 
 - [HEMP_ART.md](HEMP_ART.md): the exact look of hemp, the planned hemp art, and the never list.
 - [CLEANUP_ROUTE.md](CLEANUP_ROUTE.md): how a generated image becomes a production sprite, with real before/after results.
-- [ASSET_BATCH_01.md](ASSET_BATCH_01.md): the first numbered prompt batch.
+- [ASSET_BATCH_01.md](ASSET_BATCH_01.md) to [ASSET_BATCH_04.md](ASSET_BATCH_04.md): the numbered prompt batches.
 - [BATCH_PLAN.md](BATCH_PLAN.md): what each later batch holds, up to a four-world launch.
 - [palette/](palette/): the locked master palette in four file formats.
 
@@ -79,29 +79,41 @@ One rule: **every art pixel in the game is the same size on screen.** The game r
 
 ### Size table (art pixels)
 
+These are the sizes the cleaned sprites really have (measured 2026-11-29, after Batches 1 to 3). Earlier versions gave smaller targets for people and plants; the sprites came back larger, the floor mock-ups read well at these sizes, so the table follows the sprites. New prompts ask for these sizes.
+
 | Asset class | Size | Notes |
 |---|---|---|
 | Screen | 640×360 | Three floors fill the height |
 | Floor module | 360×120 | Includes the shell. Shell, locked shutter, construction scene, contents and back wall all overlay 1:1 |
 | Floor shell | beams 8 tall (top and bottom), posts about 12 wide | Interior about 336×104 |
-| Floor content zone | x 20 to 340, floor line at y 112 | Feet and planter bases sit on y 112 |
+| Floor content zone | x 20 to 340, floor line at y 112 | Feet and planter bases sit on y 112. Every `floor.json` uses `baseline_y` 112 |
 | Room back wall | 336×104 | Opaque, quiet, sits behind everything |
-| Adult actor | 64 tall on an 80×80 canvas | Feet baseline y 76. Children 44 to 52 tall |
-| Manager | 72 to 80 tall on a 96×96 canvas | Feet baseline y 92. Placed so the feet sit on the floor line like a worker's |
+| Adult worker | about 70 tall (61 to 76 across poses; hats and hair count) on an 80×80 canvas | Feet baseline y 76. Batch 4 asks for about 64 for the Loomington sheets; check what comes back. Children 44 to 52 tall |
+| Room people cut from a room sheet | 57 to 71 tall, on a canvas cut to the person | One standing pose each, until their own sheet |
+| Manager | 71 to 82 tall on a 96×96 canvas | Feet baseline y 92. About as tall as a worker; a manager stands out by outfit, item and place, not height |
+| Mayor Thyme | 96×104 canvas, feet on y 100 (96×128, feet on y 124, for the crowning poses) | 76 to his head, 96 to the top of his hat |
 | Manager portrait | 48×48 bust | Cut from the actor's head and shoulders, redrawn |
-| Herb in a planter | up to 48×60 | Planter about 32 wide |
+| Herb in a planter | up to 64×74 on a 72×90 canvas | Shared planter about 32 wide. Five growth stages |
 | Fibre hemp | 32×96 per clump | Taller than a person on purpose |
-| Seed hemp | about 48×66 to 72 | |
-| Giant show-hemp | cane 6 thick, spans floors | Base, tileable middle, top |
+| Seed hemp | 83×95 (with its sparrow) | |
+| Longstalk hemp, staked | 47×103 | |
+| Giant show-hemp | cane 25 thick; base 81×112, repeat 25×40, top 68×115 | Spans floors by stacking the repeat |
+| Harvest props | 49 to 93 wide, 86 to 100 tall (stook 91×94) | The harvest set; the floor 3 room props are smaller (its stook is 24×30), because they were cut from a room picture |
+| Room props | 24 to 116 wide, 18 to 101 tall | Cut to the object |
 | Small prop | 16 to 32 | Tools, planters, jars, baskets |
-| Furniture | 48 to 96 wide | Benches, shelves, stalls |
 | Chest | 96×80 hero, 32×32 icon | Closed, ajar, open |
-| Large card | 180×240 | Art window about 108×100 |
+| Large card | 180×240 | Art window 108×100 at x 36, y 33 |
+| Card picture | 108×100 | |
 | Small grid card | 64×88 | 48×48 picture |
-| Icons | 16, 24, 32, 48 | Drawn separately at each size, never scaled |
+| Icons | 16, 24, 32, 48 | Drawn separately at each size, never scaled. Content inside 44×44 on a 48 canvas |
+| Rarity emblem | 48×48 | Content inside 44×44 |
+| Reveal burst | 48×48 (Batch 2), 64×64 (Batch 4, Mythic and up) | Four frames, origin at the centre |
+| Visitor | 32×32 | Two-frame loops |
+| Pip | 48×48 | |
 | Artifact icon | 48×48 | |
 | UI panel 9-slice | corner 8 | |
 | Buttons | 16, 20 or 24 tall | Smallest click target 16×16 |
+| Background strip | 360×90 repeating, edge pieces 116×90 | One pixel per art pixel |
 | Parallax strip | 320 to 360 tall, 640 or wider | Tiles left to right |
 | Particles | 3×3 to 9×9 | On the grid |
 
@@ -111,7 +123,8 @@ One rule: **every art pixel in the game is the same size on screen.** The game r
 - Actors arrive as parts: body pose frames, one head, face pieces, held tools (section 10).
 - Plants arrive as foliage and planter separately, with the pivot at the soil line, so the game can sway the foliage.
 - Every sprite has a pivot (feet for actors, base centre for props). Pivots live in JSON next to the sprite.
-- Cleaned sprites go in the repo under `art/` by class: `floors/`, `actors/`, `plants/`, `props/`, `cards/`, `icons/`, `ui/`, `vfx/`, `bg/`. File names are lowercase snake case: `class_subject_variant_state_frame.png`, for example `plant_mint_stage3.png`, `actor_gardener01_walk_2.png`.
+- Cleaned sprites go in the repo under `art/`, in the folders the game already loads: `actors/`, `plants/`, `props/`, `walls/` (with `walls/veiled/`), `backgrounds/`, `cards/`, `chests/`, `icons/`, `effects/`, `story/` and `visitors/`. `art/README.md` lists what each holds. Inside a class, a subject gets a folder (`actors/w1_floor04_worker1/`, `props/w2_floor03_weaving_mill/`), World 2 and later start `w2_`, `w3_` and so on, and file names are lowercase snake case: a frame number and name, then the size (`01_idle_80x80.png`, `basil_3_young_72x90.png`, `trellis_arch_48x67.png`). A JSON file in the folder names the frames, pivots and design ids.
+- One picture, one file. `hemp_seed_sack_48.png` is the one exception: it is both a seed item and a product, so it sits in `icons/seeds/` and `icons/products/`.
 - Raw generated images stay in project files, never in git. Atlases are built by script and never committed.
 
 ---
@@ -240,7 +253,7 @@ Rarity is always shown **twice**: by colour and by a second cue that works for c
 | Holy | pearl (`white`, `cream`, pale `sky` and `rose`) | Pearl on a cloud in a silver ring | 10 |
 | Grailed | liquid gold with all ten earlier colours braided in | Golden watering can, the grail | 11 |
 
-The eleven second cues are also the eleven **rarity emblems**: one small badge per rarity that appears on the card frame, the small card, the inventory slot, the chest light and the reveal. Lawson set the eleven tiers on 2026-11-28 ("each rarity should be noticeable better than the one before"), after the Game Designer's call p6 of 2026-11-27 had added Mythic and Godly; design 0.5 says how each tier is earned. Mythic now sits below Exotic. The look climbs in a clear order: gold, then the dark-rich aurora, the light pearly prism, blazing white gold, the dark eclipse, calm pearl, and finally liquid gold that braids every colour before it. Godly, Ungodly, Holy and Grailed are rarity labels only: no religious sign (cross, halo over a head, angel wings, any faith's star) is ever drawn. A Godly Head keeps its own sprite and wears the Godly crown, placed by hand on every pose. Small cards show pips 1 to 5 one by one and, from 6 up, a gold bar for the first five plus single pips. How rarity moves on screen is in section 19.
+The eleven second cues are also the eleven **rarity emblems**: one small badge per rarity that appears on the card frame, the small card, the inventory slot, the chest light and the reveal. Lawson set the eleven tiers on 2026-11-28 ("each rarity should be noticeable better than the one before"), after the Game Designer's call p6 of 2026-11-27 had added Mythic and Godly; design 0.5 says how each tier is earned. Mythic now sits below Exotic. The look climbs in a clear order: gold, then the dark-rich aurora, the light pearly prism, blazing white gold, the dark eclipse, calm pearl, and finally liquid gold that braids every colour before it. Godly, Ungodly, Holy and Grailed are rarity labels only: no religious sign (cross, halo over a head, wings on a person, any faith's star) is ever drawn. The Exotic prism's small feathered wings are the one pair of wings in the ladder: they sit on an object, never on a figure. A Godly Head keeps its own sprite and wears the Godly crown, placed by hand on every pose. Small cards show pips 1 to 5 one by one and, from 6 up, a gold bar for the first five plus single pips. How rarity moves on screen is in section 19.
 
 ---
 
@@ -361,13 +374,13 @@ Rules:
 - **The wall veil makes them quiet.** A back wall is drawn in plain master colours and shown a quarter of the way toward `stone-3` (25% of `#6B5F87` over the wall). The master palette has no dusty mid-tones, so a wall in plain master colours is as loud as a prop; the veil gives every master colour one quieter twin. It is applied to back walls only, never to props, people, plants or the UI.
 - **Outdoor floors are open to the sky.** Balcony, backyard and field floors have a low back layer (wall, fence, hedge) and the world's sky shows above it.
 - **Two workers per floor** as in the v2 floors, flanking the tap target.
-- **One manager spot per floor,** always at the right end (about x 292 to 336). It holds a low stool, crate or small desk, no taller than 24 pixels, themed to the floor, and nothing tall in front of it. The assigned manager stands or sits there. In the v2 floors the right-hand furniture is moved or trimmed to make this room.
+- **One manager spot per floor,** always at the right end (about x 292 to 336). It holds a low stool, crate or small desk, no taller than 24 pixels, themed to the floor, and nothing tall in front of it. The floor's own manager stands or sits there. In the v2 floors the right-hand furniture is moved or trimmed to make this room.
 - **States:** locked (B4 shutter with the sprout sign), under construction (B4 scaffold scene), built and waiting (dimmed), built and running.
 - **Tower extras** from B20: roof, entrance, side walls. Tower roof is warm terracotta so it stands out from the purple town roofs.
 
 ### World 1 floors and where their art comes from
 
-Names are from the game design document, still in review.
+Names are from the game design document (version 0.5, on main).
 
 | Floor | Name | Contents | Back wall |
 |---|---|---|---|
@@ -405,7 +418,7 @@ From B26, cleaned to the grid. Layers, back to front, with suggested scroll spee
 ## 15. Cards, chests, artifacts, currencies
 
 - **Large card (180×240):** layout from B25 at one sixth size. Name banner on top, art window (about 108×100), level badge, progress bar, two stat rows. Frame shape and ornament from B8, one per rarity.
-- **Small card (64×88):** 48×48 picture, rarity frame colour, pips 1 to 6, level number drawn by the game.
+- **Small card (64×88):** 48×48 picture, rarity frame colour, rarity pips (1 to 11, shown as in section 8), level number drawn by the game.
 - **Card art:** the plant or person sits on a simple two-band backdrop in the rarity colour. No scenery.
 - **Chests (B10):** the six chest tiers of the design (GDD 8.3), closed and open. Material tells the tier: Wooden Crate (planks and iron, **B1** common chest), Copper Chest (warm copper bands with a green verdigris trim), Silver Chest (silver plates with a blue sapphire lock), Golden Chest (gold with laurel, **B1** legendary chest), Crystal Chest (amethyst crystal panels in a silver frame), Starlight Chest (night-blue with gold stars and a prismatic crystal lock). A chest's tier is not the rarity of what is inside: the light that leaks out of it tells that (section 19).
 - **Heirlooms (B11, called artifacts in the file names):** 48×48 icons, one clear object each, with the B11 compass emblem fixed and the mortar redrawn as the Moonstone Birdbath.
@@ -442,7 +455,7 @@ The UI is **built by hand on the grid** from the palette, not generated. B13 and
 
 ## 17. Iconography
 
-- **The brand mark is the two-leaf sprout.** It is the only plant emblem in the game. It appears on coins, signs, the shutter, the app icon and the logo.
+- **The brand mark is the two-leaf sprout.** It is the game's only brand emblem and appears on coins, signs, the shutter, the app icon and the logo. Other leaves and flowers, such as the Clover Locket, the laurel on Legendary or the Mythic flower, are ordinary objects and ornaments, never a second logo.
 - Icons show **one object, from slightly above**, with a 1 pixel ink outline, 3 tones and one accent colour.
 - **No letters, numbers or currency signs in art.** The game draws all text.
 - Sizes 16 (inline in text), 24 (buttons), 32 (tabs, list rows), 48 (artifacts, features). Each size is drawn on its own.
@@ -620,7 +633,7 @@ A sprite is production-ready when all of these are true. A reviewer can check ea
 
 ## 23. What is missing
 
-After both packs, this is still to be made. Batch 1 covers the items marked **B1**. Counts follow the game design document, version 0.2, which plans **four worlds at launch** (34 rooms). That version is still in re-check, so names are near-final. Which batch makes what is in [BATCH_PLAN.md](BATCH_PLAN.md).
+After both packs, this is still to be made. Batch 1 covers the items marked **B1**. Counts follow the game design document, which plans **four worlds at launch** (34 rooms) since version 0.2; version 0.5 is on main and its names are final for art. Which batch makes what is in [BATCH_PLAN.md](BATCH_PLAN.md).
 
 | Missing | Notes |
 |---|---|
@@ -661,7 +674,7 @@ After both packs, this is still to be made. Batch 1 covers the items marked **B1
 
 ## 24. Interfaces and names that may change
 
-- **Game Designer** owns the names and lists of floors, plants, managers, currencies and worlds, in `docs/design/`. This bible describes looks by type ("the windowsill room", "the ropewalk") and quotes design names where they are known. Agreed so far: World 1 floor names (section 13), six worlds with four at launch (section 7), six hemp cards (HEMP_ART.md), managers as cards for any floor, the manager, plant, heirloom and currency rows in `CONTENT.md`. Design version 0.2 is still in re-check, so a name can still move. A renamed row changes a label here, not a look.
+- **Game Designer** owns the names and lists of floors, plants, managers, currencies and worlds, in `docs/design/`. This bible describes looks by type ("the windowsill room", "the ropewalk") and quotes design names where they are known. Agreed so far: World 1 floor names (section 13), six worlds with four at launch (section 7), six hemp cards (HEMP_ART.md), one fixed manager per floor (design 0.3 and later), the eleven rarities (design 0.5), the manager, plant, heirloom and currency rows in `CONTENT.md`. Design version 0.5 is on main; a name can still move in a later version. A renamed row changes a label here, not a look.
 - **Words.** Asset names, file names and anything a player can see follow the word list in the design document (section 2.3): planter, not the three-letter word; variety; sun lamp; kettle and soap mould. These pages follow it too, except where a rule has to name the thing it forbids.
 - **Engine** owns the tech. Agreed contract: 640×360 canvas, whole-number scaling, nearest-neighbour transparent PNGs, cutout actors from parts with pivots in JSON, bitmap fonts, soft light made by the engine only.
 - **A fresh-eyes art review** checks later assets against section 22.
@@ -678,3 +691,4 @@ After both packs, this is still to be made. Batch 1 covers the items marked **B1
 - **v1.5:** managers follow design version 0.3 (merged 2026-11-26): one fixed manager per floor, drawn at work in their own room with four poses, rarity by floor, the Head as the grandest person in each world, and hemp floors cast with the hemp cast (section 10). The floor-neutral pose is gone. Managers use a 96×96 frame with the feet on y 92 (the first manager sheets came back 72 to 80 pixels tall, too tall for the 80×80 worker frame).
 - **v1.6:** Mythic and Godly join the rarity ladder (sections 8 and 19), after the Game Designer's call p6: aurora on midnight with a full-bloom flower, and white gold with a sprout crown and sunburst. Their art is Batch 4, rounds 5 and 6. The look, grid, palette and prompt suffix are unchanged.
 - **v1.7:** the eleven-tier ladder Lawson set on 2026-11-28 (sections 8 and 19): Mythic moves below Exotic, and Ungodly (eclipse), Holy (pearl) and Grailed (liquid gold, a golden watering can as its grail) join above Godly. No religious signs. Their art is Batch 4, revision 2. The look, grid, palette and prompt suffix are unchanged.
+- **v1.8:** after the fresh-eyes audit of the art pull request (2026-11-29). The size table in section 3 now gives the sizes the sprites really have, and the folder and file-name rule follows the layout the game loads. Wings: the Exotic prism keeps its small feathered wings, and no person ever has wings (section 8). The sprout is the only brand emblem, not the only plant shape (section 17). Stale words in sections 13, 15, 23 and 24 follow design 0.5. The look, palette and prompt suffix are unchanged.
