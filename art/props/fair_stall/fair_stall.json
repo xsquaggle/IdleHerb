@@ -1,0 +1,74 @@
+{
+ "source": "b04_15_fair_stall_dressing.png",
+ "parts": {
+  "herb_fair_bunting": {
+   "file": "herb_fair_bunting_168x24.png",
+   "size": [
+    168,
+    24
+   ],
+   "kind": "garland",
+   "event": "herb_fair"
+  },
+  "night_market_lantern_garland": {
+   "file": "night_market_lantern_garland_168x24.png",
+   "size": [
+    168,
+    24
+   ],
+   "kind": "garland",
+   "event": "night_market"
+  },
+  "hemp_harvest_stalk_garland": {
+   "file": "hemp_harvest_stalk_garland_168x24.png",
+   "size": [
+    168,
+    24
+   ],
+   "kind": "garland",
+   "event": "hemp_harvest_home"
+  },
+  "blossom_parade_garland": {
+   "file": "blossom_parade_garland_168x24.png",
+   "size": [
+    168,
+    24
+   ],
+   "kind": "garland",
+   "event": "blossom_parade"
+  },
+  "striped_awning": {
+   "file": "striped_awning_64x20.png",
+   "size": [
+    64,
+    20
+   ],
+   "kind": "awning, repeats left to right"
+  },
+  "prize_table": {
+   "file": "prize_table_88x56.png",
+   "size": [
+    88,
+    56
+   ],
+   "kind": "prop"
+  },
+  "ticket_booth": {
+   "file": "ticket_booth_56x80.png",
+   "size": [
+    56,
+    80
+   ],
+   "kind": "prop"
+  },
+  "pennant_pole": {
+   "file": "pennant_pole_12x72.png",
+   "size": [
+    12,
+    72
+   ],
+   "kind": "prop"
+  }
+ },
+ "note": "Dressing for the fair stall, the five-floor mini tower that reuses World 1 rooms 1 to 5 on event weekends. One garland per event hangs across the top of each room; the awning repeats; the prize table, ticket booth and pennant pole stand on the floor line."
+}

@@ -9,7 +9,12 @@
   "rare",
   "epic",
   "legendary",
-  "exotic"
+  "mythic",
+  "exotic",
+  "godly",
+  "ungodly",
+  "holy",
+  "grailed"
  ],
  "emblems": {
   "common": "rarity_common_48.png",
@@ -17,7 +22,12 @@
   "rare": "rarity_rare_48.png",
   "epic": "rarity_epic_48.png",
   "legendary": "rarity_legendary_48.png",
-  "exotic": "rarity_exotic_48.png"
+  "exotic": "rarity_exotic_48.png",
+  "mythic": "rarity_mythic_48.png",
+  "godly": "rarity_godly_48.png",
+  "ungodly": "rarity_ungodly_48.png",
+  "holy": "rarity_holy_48.png",
+  "grailed": "rarity_grailed_48.png"
  },
  "ladder": [
   "common",
@@ -32,12 +42,6 @@
   "holy",
   "grailed"
  ],
- "to_come": [
-  "mythic",
-  "godly",
-  "ungodly",
-  "holy",
-  "grailed"
- ],
- "note": "One badge per rarity (style bible sections 8 and 19). ladder is the full order of the eleven rarities; the five in to_come arrive with Asset Batch 4. Smaller sizes are drawn by hand from these."
+ "to_come": [],
+ "note": "One badge per rarity (style bible sections 8 and 19). ladder is the full order of the eleven rarities. Smaller sizes are drawn by hand from these."
 }

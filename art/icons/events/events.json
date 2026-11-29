@@ -1,0 +1,20 @@
+{
+ "size": [
+  48,
+  48
+ ],
+ "order": [
+  "herb_fair",
+  "night_market",
+  "hemp_harvest_home",
+  "blossom_parade"
+ ],
+ "emblems": {
+  "herb_fair": "event_herb_fair_48.png",
+  "night_market": "event_night_market_48.png",
+  "hemp_harvest_home": "event_hemp_harvest_home_48.png",
+  "blossom_parade": "event_blossom_parade_48.png"
+ },
+ "source": "b04_14_event_emblems.png",
+ "note": "The four weekend events, one each weekend in turn. The emblem shows on the event banner, the fair stall and the calendar. Smaller sizes are drawn by hand from these."
+}

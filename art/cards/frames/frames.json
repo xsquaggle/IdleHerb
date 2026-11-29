@@ -9,7 +9,12 @@
   "rare",
   "epic",
   "legendary",
-  "exotic"
+  "mythic",
+  "exotic",
+  "godly",
+  "ungodly",
+  "holy",
+  "grailed"
  ],
  "frames": {
   "common": {
@@ -65,6 +70,51 @@
     122,
     89
    ]
+  },
+  "mythic": {
+   "file": "card_frame_mythic_180x240.png",
+   "window": [
+    28,
+    50,
+    124,
+    79
+   ]
+  },
+  "godly": {
+   "file": "card_frame_godly_180x240.png",
+   "window": [
+    28,
+    49,
+    125,
+    82
+   ]
+  },
+  "ungodly": {
+   "file": "card_frame_ungodly_180x240.png",
+   "window": [
+    30,
+    56,
+    120,
+    76
+   ]
+  },
+  "holy": {
+   "file": "card_frame_holy_180x240.png",
+   "window": [
+    26,
+    46,
+    128,
+    82
+   ]
+  },
+  "grailed": {
+   "file": "card_frame_grailed_180x240.png",
+   "window": [
+    27,
+    33,
+    127,
+    97
+   ]
   }
  },
  "card_art_at": [
@@ -88,12 +138,6 @@
   "holy",
   "grailed"
  ],
- "to_come": [
-  "mythic",
-  "godly",
-  "ungodly",
-  "holy",
-  "grailed"
- ],
+ "to_come": [],
  "note": "Large card frames. Draw order: the rarity backdrop filling the window, then the card picture at card_art_at, then the frame. The name ribbon and the two panel rows are blank; the game writes on them. Small card frames are drawn by hand from these."
 }

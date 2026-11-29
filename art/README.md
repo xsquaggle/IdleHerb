@@ -2,7 +2,7 @@
 
 True-size sprites on the 640×360 art-pixel grid, in the 76-colour master palette. Rules are in [docs/art/STYLE_BIBLE.md](../docs/art/STYLE_BIBLE.md).
 
-Everything here comes from Asset Batch 1 (17 of its 18 images; its manager image was replaced by Batch 2 round 8), Asset Batch 2 (prompts 1 to 23, plus the four manager sheets of round 8) Asset Batch 3 (Loomington, all 17 images) and Asset Batch 4 Part 1 (images 1 to 11 and 13: the Loomington workers and managers and Mayor Thyme's crowning; image 12, Baron Fauxliage, waits for a redo). All of it is at the **automatic pass** stage.
+Everything here comes from Asset Batch 1 (17 of its 18 images; its manager image was replaced by Batch 2 round 8), Asset Batch 2 (prompts 1 to 23, plus the four manager sheets of round 8) Asset Batch 3 (Loomington, all 17 images) and Asset Batch 4 (all 19 images: the Loomington workers and managers, Baron Fauxliage, Mayor Thyme's crowning, the weekend events and the five top rarities). All of it is at the **automatic pass** stage.
 
 | Folder | Contents |
 |---|---|
@@ -23,11 +23,15 @@ Everything here comes from Asset Batch 1 (17 of its 18 images; its manager image
 | `actors/w2_floor01_manager/` to `…floor08_manager/` | The eight fixed managers of Loomington (Bram Applewhite, Olive Ledger, Tansy Treadle, Kit Foldaway, Barley Biggs, Hazel Thimble, Bjorn Barrow, Madame Loom): four 96×96 frames each (stand, work, cheer, big moment), feet on y 92, laid out like World 1. `frames.json` adds each sheet pose. Olive's mint in her big moment was redrawn by hand (`docs/art/tools/edit_olive_mint.py`, run after `clean_batch04.py`); Bjorn lifts three blocks, not four, and Madame Loom's thread loop was drawn tighter, so both fit the frame |
 | `visitors/` | The six visitors in two-frame loops, 32×32: Golden Sprout, Sunbeam Sprout, Tap Storm Sprout, Dewdrop, Mystery Crate, Busy Bee. `visitors.json` gives the frames and pivots |
 | `story/pip/` | Pip, the sprout helper: nine 48×48 poses (smile, blink, talk, wave, jump, surprised, thinking, sad, peek). `layers/` and `pip.json` hold the parts |
+| `story/baron_fauxliage/` | Baron Fauxliage, the plastic-plant salesman and comic foil of the Harvest Festival: nine poses (presenting, happy blink, sales pitch, walking right, polishing a leaf, surprised, second place, polite clap, comic despair) in 96×96 frames with the feet on y 92, like a manager. `baron_fauxliage.json` lists them |
+| `story/godly_crown/` | The crown a Godly Head wears, 24×14: white gold, five sprout-leaf points and a pearl. It is placed by hand on the head of each crowned Head |
 | `story/mayor_thyme/` | Mayor Thyme, who hosts the Grand Harvest Festival: four poses (proud with the rosette, pinning it, cheering with his hat, cutting the ribbon) in 96×104 frames with the feet on y 100, a taller frame than a manager's for his top hat; and from Batch 4 four crowning poses (05 to 08: presenting the crown on its cushion, crowning a Head, raising the crown, clapping) in 96×128 frames with the feet on y 124. `mayor_thyme.json` lists the first four under `frames` and the crowning under `crowning` |
 | `chests/` | All six chest tiers, 96×80. Wooden Crate (`common`) and Golden Chest (`legendary`) from Batch 1: one base, four lids and a crack shadow each. Copper, Silver, Crystal and Starlight from Batch 2: a base and a lid for each of the four steps. `chests.json` gives the draw order and maps the design ids (`chest.copper` and so on) to these names. `frames/` holds the four composed frames of each chest |
-| `cards/frames/` | The six large card frames, 180×240, Common to Exotic. The picture window is transparent. `frames.json` gives each window, where the 108×100 card picture goes, the full eleven-rarity `ladder` and the five frames `to_come` with Asset Batch 4 (Mythic, Godly, Ungodly, Holy, Grailed) |
-| `icons/rarity/` | The six rarity emblems, 48×48. `rarity.json` gives the order, the full eleven-rarity `ladder` and the five emblems `to_come` with Asset Batch 4 |
-| `effects/reveal/` | One burst per rarity, four frames each (start, expand, peak, scatter), 48×48 with the origin at the centre. `bursts.json` lists them. Played at the Burst beat of the reveal ladder (style bible section 19) |
+| `cards/frames/` | All eleven large card frames, 180×240, Common to Grailed. The picture window is transparent. `frames.json` gives each window, where the 108×100 card picture goes and the eleven-rarity `order`. The top ornaments of Mythic, Godly, Ungodly and Holy hang 14 to 23 rows into the picture, over the tops of the tallest plants; that is accepted (mock-up in `docs/art/cleanup/batch04/`) |
+| `icons/rarity/` | All eleven rarity badges, 48×48. `rarity.json` gives the order |
+| `effects/reveal/` | One burst per rarity, four frames each (start, expand, peak, scatter). Common to Exotic are 48×48; Mythic to Grailed are 64×64 and give their own `frame` and `origin`. `bursts.json` lists them. Played at the Burst beat of the reveal ladder (style bible section 19) |
+| `icons/events/` | The four weekend event emblems, 48×48: Herb Fair (herb basket and pennant), Night Market (lantern and moon), Hemp Harvest Home (a tied bundle of stalks), Blossom Parade (a drum crowned with flowers). `events.json` gives the order |
+| `props/fair_stall/` | Dressing for the fair stall: one 168×24 garland per event, a 64×20 awning that repeats, the prize table (88×56), ticket booth (56×80) and pennant pole (12×72). `fair_stall.json` gives each part's size, kind and event |
 | `cards/plants/` | 26 card pictures, 108×100: the six hemp cards, 13 World 1 herbs, the four Loomington herbs (Rosemary Topiary, Royal Lavender, Silver Sage, Creeping Thyme) and the three hybrids (Honeymint, Pepperleaf Basil, Sunset Sage). `cards.json` gives each picture's plant id and rarity |
 | `icons/seeds/` | Four hemp seed packets, two seed jars, scoop and sack, 48×48 |
 | `icons/products/` | Twelve hemp product icons, 48×48 |
@@ -45,6 +49,6 @@ Everything here comes from Asset Batch 1 (17 of its 18 images; its manager image
 
 ## Where it came from
 
-The raw sheets are in project files under `art/batch01/round1_raw/` to `round6_raw/` and `art/batch02/raw_prompts07_17/`, `art/batch02/raw_round8/` and `art/batch03/raw/`. The passes are `docs/art/tools/clean_batch01_round4.py` (round 4), `docs/art/tools/clean_batch01_parts.py` (all other Batch 1 rounds), `docs/art/tools/clean_batch02.py` and `docs/art/tools/clean_batch03.py`, and the before/after sheets are in `docs/art/cleanup/`.
+The raw sheets are in project files under `art/batch01/round1_raw/` to `round6_raw/` and `art/batch02/raw_prompts07_17/`, `art/batch02/raw_round8/`, `art/batch03/raw/` and `art/batch04/raw/`. The passes are `docs/art/tools/clean_batch01_round4.py` (round 4), `docs/art/tools/clean_batch01_parts.py` (all other Batch 1 rounds), `docs/art/tools/clean_batch02.py`, `docs/art/tools/clean_batch03.py` and `docs/art/tools/clean_batch04.py`, and the before/after sheets are in `docs/art/cleanup/`.
 
 Still to make by hand: one fixed head per character from the Face Kit, the 24 and 16 pixel icons, and the polish items listed in `docs/art/HANDOFF.md`.

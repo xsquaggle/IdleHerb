@@ -1,6 +1,7 @@
-"""Automatic clean-up pass for Asset Batch 4, Part 1 (Loomington, World 2): images 1 to 8 (two workers per room),
-9 to 11 (the eight managers) and 13 (Mayor Thyme crowning a Head). Image 12 (Baron Fauxliage) is waiting for a redo.
-An image runs when its folder is in UPLOAD_DIR.
+"""Automatic clean-up pass for Asset Batch 4. Part 1 (Loomington, World 2): images 1 to 8 (two workers per room),
+9 to 11 (the eight managers), 12 (Baron Fauxliage) and 13 (Mayor Thyme crowning a Head). Part 2: 14 (weekend event
+emblems), 15 (fair stall dressing) and 16 to 19 (card frames, badges, the Godly crown and reveal bursts for the five
+new rarities, Mythic, Godly, Ungodly, Holy and Grailed). An image runs when its folder is in UPLOAD_DIR.
 
 Usage: python3 -I clean_batch04.py UPLOAD_DIR OUT_DIR [ART_DIR]
 
@@ -34,6 +35,16 @@ What came back and what this pass does about it:
   GREY_TEAL, PINK_DRESS, and the Mayor's COAT reaching to hue 295.
 - Olive Ledger's mint (manager pose 4) came back as one flat fan-shaped leaf. It is redrawn by hand after this pass
   as a bunch of mint (edit_olive_mint.py).
+
+Image 12 and Part 2 came back as a second kind of package: slices.json lists {"name", "file"} with an "anchor" in
+frame pixels (Baron: the feet centre on the bottom row) or a "spriteWidth" and "spriteHeight" (everything else).
+Every piece came at its asked size, one image pixel per art pixel:
+- Baron Fauxliage: nine 96x96 frames, feet on 92, anchor on the frame middle (art/story/baron_fauxliage/).
+- Event emblems and the five badges came 44x44, as asked ("fits inside 44"); each sits in a 48x48 icon at 2,2 like
+  the Batch 2 icons (art/icons/events/, art/icons/rarity/). The crown is 24x14 (art/story/godly_crown/).
+- Fair stall dressing at its asked sizes (art/props/fair_stall/), card frames 180x240 (art/cards/frames/) with their
+  picture windows measured, bursts 64x64 (art/effects/reveal/, a bigger cell than the 48 of Common to Exotic).
+- frames.json, rarity.json and bursts.json now list all eleven rarities in order; nothing is left to come.
 """
 import sys
 import os
@@ -41,7 +52,8 @@ import json
 import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from cleanlib import (load, snap_many, merge_plan, apply_plan, outline, save, used, sheet, P_NAMES)  # noqa: E402
+from cleanlib import (load, snap_many, merge_plan, apply_plan, outline, save, used, sheet, P_NAMES,  # noqa: E402
+                      P_LAB)
 from oklab import rgb_to_oklab  # noqa: E402
 
 SRC, OUT = sys.argv[1], sys.argv[2]
@@ -435,9 +447,360 @@ def mayor_crowning():
     sheet(list(zip(raws, idxs)), 4, 3, os.path.join(REVIEW, 'b04_13_mayor_crowning_before_after.png'))
 
 
+# ---------------------------------------------------------------- image 12 and Part 2: the second kind of package
+def items_of(key):
+    """{name: rgba} for a package whose slices give spriteWidth and spriteHeight."""
+    out = {}
+    for s in slices_of(key):
+        img = load(os.path.join(pkg(key), s['file']))
+        assert img.shape[:2] == (s['spriteHeight'], s['spriteWidth']), s['name']
+        out[s['name']] = unify(img)
+    return out
+
+
+def clean_set(cls, name, raws, ramps, budget, edge=True, thin=False, rules=None, keep=()):
+    """One shared colour map and budget for a set of images (the frames of one burst, or one icon)."""
+    idxs, st = snap_many(raws, set(ramps) | INKSET, rules=rules)
+    fixed = 0
+    if edge:
+        for i in range(len(idxs)):
+            idxs[i], n = outline(idxs[i], keep_thin=thin)
+            fixed += n
+    idxs = apply_plan(idxs, merge_plan(idxs, budget, keep))
+    note(cls, name, idxs, st, fixed, budget)
+    return idxs
+
+
+def in_icon(img, size=48, at=2):
+    """An RGBA picture or an index image placed on an empty icon canvas, at the bible's 2-pixel margin."""
+    out = np.full((size, size) + img.shape[2:], -1 if img.ndim == 2 else 0, img.dtype)
+    h, w = img.shape[:2]
+    out[at:at + h, at:at + w] = img
+    return out
+
+
+def drop_lone_ink(idx, max_px=4):
+    """As in clean_batch02.py: small specks drawn only in dark outline colour read as dirt, so they go."""
+    a = idx >= 0
+    h, w = a.shape
+    dark = a & (P_LAB[:, 0][np.where(a, idx, 0)] < 0.36)
+    lab = np.zeros((h, w), np.int32)
+    out, removed, n = idx.copy(), 0, 0
+    for y0, x0 in zip(*np.nonzero(a)):
+        if lab[y0, x0]:
+            continue
+        n += 1
+        stack, comp = [(y0, x0)], []
+        lab[y0, x0] = n
+        while stack:
+            y, x = stack.pop()
+            comp.append((y, x))
+            for dy in (-1, 0, 1):
+                for dx in (-1, 0, 1):
+                    yy, xx = y + dy, x + dx
+                    if 0 <= yy < h and 0 <= xx < w and a[yy, xx] and not lab[yy, xx]:
+                        lab[yy, xx] = n
+                        stack.append((yy, xx))
+        if len(comp) <= max_px and all(dark[p] for p in comp):
+            for p in comp:
+                out[p] = -1
+            removed += len(comp)
+    return out, removed
+
+
+def window_of(alpha):
+    """The biggest run of transparent pixels that a card frame encloses (clean_batch02.py took them all)."""
+    outside = np.zeros_like(alpha)
+    outside[0, :] = ~alpha[0, :]
+    outside[-1, :] = ~alpha[-1, :]
+    outside[:, 0] |= ~alpha[:, 0]
+    outside[:, -1] |= ~alpha[:, -1]
+    h, w = alpha.shape
+    while True:
+        p = np.pad(outside, 1)
+        grow = (p[0:h, 1:w + 1] | p[2:h + 2, 1:w + 1] | p[1:h + 1, 0:w] | p[1:h + 1, 2:w + 2]) & ~alpha
+        grow |= outside
+        if (grow == outside).all():
+            break
+        outside = grow
+    # the window is the biggest enclosed hole; small pockets between pearls, rays or braid strands are not
+    holes = ~alpha & ~outside
+    lab, best, best_n, n = np.zeros((h, w), np.int32), 0, 0, 0
+    for y0, x0 in zip(*np.nonzero(holes)):
+        if lab[y0, x0]:
+            continue
+        n += 1
+        stack, size = [(y0, x0)], 0
+        lab[y0, x0] = n
+        while stack:
+            y, x = stack.pop()
+            size += 1
+            for yy, xx in ((y - 1, x), (y + 1, x), (y, x - 1), (y, x + 1)):
+                if 0 <= yy < h and 0 <= xx < w and holes[yy, xx] and not lab[yy, xx]:
+                    lab[yy, xx] = n
+                    stack.append((yy, xx))
+        if size > best_n:
+            best, best_n = n, size
+    return lab == best
+
+
+# image 12: Baron Fauxliage, the plastic-plant salesman. Lime and bubblegum pink check suit, lime bowler with a pink
+# plastic flower, yellow bow tie, white spats, a too-green plastic plant in a pink planter.
+BARON_FRAME, BARON_FEET = 96, 92
+
+
+def baron():
+    key = 'b04_12_baron_fauxliage'
+    if not os.path.isdir(pkg(key)):
+        return
+    raws, names = [], []
+    for s in slices_of(key):
+        img = load(os.path.join(pkg(key), s['file']))
+        assert img.shape[0] == s['anchor']['y'] + 1, s['name']
+        fr, dx = place(img, (s['anchor']['x'], s['anchor']['y'] + 1), (BARON_FRAME, BARON_FRAME), BARON_FEET,
+                       BARON_FRAME // 2, s['name'])
+        assert dx == 0, s['name']
+        raws.append(unify(fr))
+        names.append(s['name'])
+    idxs, st = snap_many(raws, PEOPLE | {'leaf', 'rose', 'lavender'} | INKSET, rules=[YELLOW])
+    idxs = apply_plan(idxs, merge_plan(idxs, 32, {'blush', 'rose', 'leaf'}))
+    fixed = 0
+    for i in range(len(idxs)):
+        idxs[i], n = outline(idxs[i], keep_thin=True)
+        fixed += n
+    mf = manifest('story/baron_fauxliage/baron_fauxliage.json')
+    mf.clear()
+    mf.update(who='Baron Fauxliage', role='story character: the plastic-plant salesman, the comic foil at the Harvest '
+                                          'Festival', frame=[BARON_FRAME, BARON_FRAME], baseline_y=BARON_FEET,
+              source=key + '.png', frames=[],
+              note='Nine poses for his short scenes and the Festival, built like a manager. Clean-shaven, button nose, '
+                   'bushy eyebrows (Batch 4 revision 3). The face is replaced later by one hand-drawn head.')
+    for i, (name, idx) in enumerate(zip(names, idxs)):
+        fname = '%02d_%s_%dx%d.png' % (i + 1, name, BARON_FRAME, BARON_FRAME)
+        save(idx, os.path.join(OUT, 'story', 'baron_fauxliage', fname))
+        mf['frames'].append(dict(name=name, file=fname))
+    note('story', 'baron_fauxliage (9 frames)', idxs, st, fixed, 32)
+    sheet(list(zip(raws, idxs)), 9, 3, os.path.join(REVIEW, 'b04_12_baron_before_after.png'))
+
+
+# image 14: the four weekend event emblems, 44x44 inside a 48x48 icon
+EVENTS = {
+    'herb_fair': ({'wood', 'gold', 'leaf', 'red', 'cream', 'clay'}, {'leaf', 'red'}),
+    'night_market': ({'wood', 'gold', 'red', 'cream', 'clay', 'lavender'}, {'red', 'lavender'}),   # plum pole
+    'hemp_harvest_home': ({'wood', 'gold', 'cream', 'clay-5'}, set()),
+    'blossom_parade': ({'cream', 'red', 'gold', 'rose', 'lavender', 'leaf', 'wood'},
+                       {'rose-2', 'lavender-4', 'leaf-3', 'cream-4', 'red-2', 'gold-3'}),   # cream drum, red rim, gold cord
+}
+
+
+def event_emblems():
+    key = 'b04_14_event_emblems'
+    if not os.path.isdir(pkg(key)):
+        return
+    items = items_of(key)
+    mf = manifest('icons/events/events.json')
+    mf.clear()
+    mf.update(size=[48, 48], order=list(EVENTS), emblems={}, source=key + '.png',
+              note='The four weekend events, one each weekend in turn. The emblem shows on the event banner, the fair '
+                   'stall and the calendar. Smaller sizes are drawn by hand from these.')
+    pairs = []
+    for name, (ramps, keep) in EVENTS.items():
+        raw = in_icon(items[name])
+        idx = clean_set('icon', 'event_' + name, [raw], ramps, 16, keep=keep)[0]
+        fname = 'event_%s_48.png' % name
+        save(idx, os.path.join(OUT, 'icons', 'events', fname))
+        mf['emblems'][name] = fname
+        pairs.append((raw, idx))
+    sheet(pairs, 4, 4, os.path.join(REVIEW, 'b04_14_event_emblems_before_after.png'))
+
+
+# image 15: fair stall dressing, at the sizes asked
+DRESSING = {
+    'herb_fair_bunting': ({'red', 'cream', 'leaf', 'gold', 'lavender', 'wood'}, {'red', 'leaf', 'lavender', 'gold'},
+                          'herb_fair', 'garland'),
+    'night_market_lantern_garland': ({'gold', 'rose', 'lavender', 'wood', 'clay'}, {'rose', 'lavender'},
+                                     'night_market', 'garland'),
+    'hemp_harvest_stalk_garland': ({'cream', 'gold', 'wood'}, set(), 'hemp_harvest_home', 'garland'),
+    'blossom_parade_garland': ({'rose', 'lavender', 'leaf', 'gold', 'wood'}, {'rose', 'lavender', 'leaf'},
+                               'blossom_parade', 'garland'),
+    'striped_awning': ({'red', 'cream', 'wood', 'clay'}, {'red'}, None, 'awning, repeats left to right'),
+    'prize_table': ({'wood', 'red', 'cream', 'leaf', 'sky', 'gold', 'clay'},
+                    {'leaf-3', 'sky-3', 'red-2', 'cream-4', 'gold-3'}, None, 'prop'),   # red and cream gingham, gold cup
+    'ticket_booth': ({'wood', 'red', 'cream', 'gold', 'leaf', 'clay'}, {'leaf', 'red'}, None, 'prop'),
+    'pennant_pole': ({'red', 'cream', 'gold', 'leaf', 'wood'}, {'leaf', 'red'}, None, 'prop'),
+}
+
+
+def fair_dressing():
+    key = 'b04_15_fair_stall_dressing'
+    if not os.path.isdir(pkg(key)):
+        return
+    items = items_of(key)
+    mf = manifest('props/fair_stall/fair_stall.json')
+    mf.clear()
+    mf.update(source=key + '.png', parts={},
+              note='Dressing for the fair stall, the five-floor mini tower that reuses World 1 rooms 1 to 5 on event '
+                   'weekends. One garland per event hangs across the top of each room; the awning repeats; the prize '
+                   'table, ticket booth and pennant pole stand on the floor line.')
+    pairs = []
+    for name, (ramps, keep, event, kind) in DRESSING.items():
+        raw = items[name]
+        h, w = raw.shape[:2]
+        idx = clean_set('prop', name, [raw], ramps, 16, thin=True, keep=keep)[0]
+        fname = '%s_%dx%d.png' % (name, w, h)
+        save(idx, os.path.join(OUT, 'props', 'fair_stall', fname))
+        part = dict(file=fname, size=[w, h], kind=kind)
+        if event:
+            part['event'] = event
+        mf['parts'][name] = part
+        pairs.append((raw, idx))
+    sheet(pairs, 4, 3, os.path.join(REVIEW, 'b04_15_fair_dressing_before_after.png'))
+
+
+# images 16 to 19: the five new rarities
+NEW_TIERS = ['mythic', 'godly', 'ungodly', 'holy', 'grailed']
+LADDER = ['common', 'uncommon', 'rare', 'epic', 'legendary', 'mythic', 'exotic', 'godly', 'ungodly', 'holy', 'grailed']
+PANEL = {'cream', 'wood', 'clay-5'}       # the name ribbon and the two panel rows, as on the six Batch 2 frames
+TEN = {'red', 'clay', 'gold', 'leaf', 'teal', 'sky', 'lavender', 'rose', 'white', 'wood'}
+FRAMES = {
+    'mythic': ({'lavender', 'teal', 'sage', 'leaf', 'gold', 'sky-1', 'sky-2'} | PANEL, {'lavender', 'teal', 'leaf'}),
+    'godly': ({'gold', 'white', 'ash', 'stone-4', 'stone-5', 'lavender-5', 'lavender-6'} | PANEL, {'white'}),
+    'ungodly': ({'stone', 'red', 'rose-1', 'gold', 'clay-1', 'lavender-1'} | PANEL, {'red', 'stone'}),
+    'holy': ({'white', 'ash', 'stone-4', 'stone-5', 'lavender-5', 'lavender-6', 'sky-4', 'sky-5', 'rose-4', 'gold'}
+             | PANEL, {'sky', 'lavender'}),
+    # liquid gold first: the ten braided colours may share shades, the gold and the panels may not
+    'grailed': (TEN | {'cream', 'clay-5', 'ash'},
+                {'gold', 'cream', 'red-2', 'leaf-3', 'teal-3', 'sky-3', 'lavender-4', 'rose-3'}, [YELLOW]),
+}
+BADGES = {
+    'mythic': ({'lavender', 'teal', 'sage', 'leaf', 'gold', 'sky-1', 'sky-2', 'cream'}, {'teal', 'lavender', 'sky'}),
+    'godly': ({'gold', 'cream', 'white', 'ash', 'stone-4', 'stone-5', 'lavender-5', 'lavender-6'}, {'gold'}),
+    'ungodly': ({'stone-1', 'stone-2', 'red', 'rose-1', 'gold', 'clay-1'}, {'red', 'gold'}),
+    'holy': ({'white', 'ash', 'stone-3', 'stone-4', 'stone-5', 'lavender-4', 'lavender-5', 'lavender-6', 'sky-5',
+              'cream'}, {'lavender'}),
+    'grailed': (TEN | {'cream'}, {'gold'}, [YELLOW]),   # the can is gold, never yellow-green
+}
+CROWN_RAMPS = {'white', 'cream', 'gold', 'ash', 'stone-4', 'stone-5', 'lavender-5', 'lavender-6'}
+BURSTS = {
+    'mythic': ({'teal', 'sage', 'lavender', 'gold', 'cream'}, 'aurora_petals'),
+    'godly': ({'gold', 'cream', 'white', 'ash', 'stone-5', 'leaf-4'}, 'sunburst_pearls'),
+    'ungodly': ({'stone', 'red', 'gold', 'rose-1', 'lavender-1'}, 'eclipse_shards'),
+    'holy': ({'white', 'ash', 'stone-4', 'stone-5', 'lavender-5', 'lavender-6', 'sky', 'cream'}, 'pearls_and_clouds'),
+    'grailed': (TEN | {'cream'}, 'golden_fountain'),
+}
+BURST_STEPS = ['start', 'expand', 'peak', 'scatter']
+
+
+def from_art(rel):
+    mf = manifest(rel)
+    if not mf:
+        mf.update(json.load(open(os.path.join(ART, rel))))
+    return mf
+
+
+def rarity_kit():
+    have = [k for k in ('b04_16_card_frames_mythic_godly_ungodly', 'b04_17_card_frames_holy_grailed',
+                        'b04_18_rarity_badges_mythic_grailed', 'b04_19_reveal_bursts_mythic_grailed')
+            if os.path.isdir(pkg(k))]
+    if not have:
+        return
+    # card frames
+    frames = {}
+    for k in ('b04_16_card_frames_mythic_godly_ungodly', 'b04_17_card_frames_holy_grailed'):
+        if os.path.isdir(pkg(k)):
+            frames.update(items_of(k))
+    if frames:
+        mf = from_art('cards/frames/frames.json')
+        pairs = []
+        for r in NEW_TIERS:
+            if r not in frames:
+                continue
+            ramps, keep, *rules = FRAMES[r]
+            idx = clean_set('card', 'card_frame_' + r, [frames[r]], ramps, 32, keep=keep,
+                            rules=rules[0] if rules else None)[0]
+            fname = 'card_frame_%s_180x240.png' % r
+            save(idx, os.path.join(OUT, 'cards', 'frames', fname))
+            win = window_of(idx >= 0)
+            ys, xs = np.nonzero(win)
+            mf['frames'][r] = dict(file=fname, window=[int(xs.min()), int(ys.min()), int(xs.max() - xs.min() + 1),
+                                                       int(ys.max() - ys.min() + 1)])
+            pairs.append((frames[r], idx))
+        sheet(pairs, 5, 2, os.path.join(REVIEW, 'b04_16_17_card_frames_before_after.png'))
+    # badges and the crown
+    k = 'b04_18_rarity_badges_mythic_grailed'
+    if os.path.isdir(pkg(k)):
+        items = items_of(k)
+        mf = from_art('icons/rarity/rarity.json')
+        pairs = []
+        for r in NEW_TIERS:
+            ramps, keep, *rules = BADGES[r]
+            raw = in_icon(items[r + '_badge'])
+            idx = clean_set('icon', 'badge_' + r, [raw], ramps, 16, keep=keep, rules=rules[0] if rules else None)[0]
+            fname = 'rarity_%s_48.png' % r
+            save(idx, os.path.join(OUT, 'icons', 'rarity', fname))
+            mf['emblems'][r] = fname
+            pairs.append((raw, idx))
+        crown = items['godly_head_crown']
+        idx = clean_set('icon', 'godly_head_crown', [crown], CROWN_RAMPS, 16, thin=True)[0]
+        h, w = crown.shape[:2]
+        save(idx, os.path.join(OUT, 'story', 'godly_crown', 'godly_head_crown_%dx%d.png' % (w, h)))
+        cm = manifest('story/godly_crown/godly_crown.json')
+        cm.clear()
+        cm.update(file='godly_head_crown_%dx%d.png' % (w, h), size=[w, h], source=k + '.png',
+                  note='The crown a Godly Head wears: white gold, five sprout-leaf points and a pearl, the same crown as '
+                       'on the Godly badge and frame. Placed by hand on top of the head in every pose of the four Heads '
+                       'who can be crowned; no new prompt is needed.')
+        pairs.append((in_icon(crown), in_icon(idx)))
+        sheet(pairs, 6, 4, os.path.join(REVIEW, 'b04_18_badges_crown_before_after.png'))
+    # bursts
+    k = 'b04_19_reveal_bursts_mythic_grailed'
+    if os.path.isdir(pkg(k)):
+        items = items_of(k)
+        mf = from_art('effects/reveal/bursts.json')
+        pairs = []
+        for r in NEW_TIERS:
+            ramps, what = BURSTS[r]
+            raws = [items['%s_%d' % (r, i)] for i in range(1, 5)]
+            idxs, st = snap_many(raws, ramps | INKSET)
+            dropped = 0
+            for i in range(4):
+                idxs[i], n = drop_lone_ink(idxs[i])
+                dropped += n
+            idxs = apply_plan(idxs, merge_plan(idxs, 16))
+            files = []
+            for i, (idx, step) in enumerate(zip(idxs, BURST_STEPS)):
+                fname = '%s_%s_%02d_%s_64.png' % (r, what, i + 1, step)
+                save(idx, os.path.join(OUT, 'effects', 'reveal', fname))
+                files.append(fname)
+            mf['bursts'][r] = dict(what=what, frames=files, frame=[64, 64], origin=[32, 32])
+            note('fx', 'burst_%s (4 frames)' % r, idxs, st, 0, 16, lone_dark_pixels_removed=dropped)
+            pairs += list(zip(raws, idxs))
+        sheet(pairs, 4, 4, os.path.join(REVIEW, 'b04_19_bursts_before_after.png'))
+    # every rarity file now lists the whole ladder
+    for rel in ('cards/frames/frames.json', 'icons/rarity/rarity.json', 'effects/reveal/bursts.json'):
+        mf = manifest(rel)
+        if not mf:
+            continue
+        done = mf.get('frames') or mf.get('emblems') or mf.get('bursts')
+        mf['order'] = [r for r in LADDER if r in done]
+        mf['to_come'] = [r for r in LADDER if r not in done]
+        if rel.startswith('effects') and not mf['to_come']:
+            mf['note'] = ('One burst per rarity, four frames: start, expand, peak, scatter. Played at the Burst beat of '
+                          'the reveal ladder (style bible section 19). The game adds the light, rays, beams and colour '
+                          'flood around them. Common to Exotic are 48x48 (frame and origin at the top); the five top '
+                          'rarities are bigger, 64x64, and give their own frame and origin.')
+        elif not mf['to_come']:
+            mf['note'] = mf['note'].replace('; the five in to_come arrive with Asset Batch 4', '')
+
+
+
 workers()
 managers()
+baron()
 mayor_crowning()
+event_emblems()
+fair_dressing()
+rarity_kit()
 for rel, data in MANIFESTS.items():
     os.makedirs(os.path.dirname(os.path.join(OUT, rel)), exist_ok=True)
     json.dump(data, open(os.path.join(OUT, rel), 'w'), indent=1)
