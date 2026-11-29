@@ -3,7 +3,7 @@
   360,
   120
  ],
- "baseline_y": 88,
+ "baseline_y": 112,
  "parts": {
   "scarecrow_fence": {
    "file": "scarecrow_fence_46x56.png",
@@ -12,8 +12,8 @@
     56
    ],
    "origin_on_floor": [
-    5,
-    32
+    20,
+    56
    ],
    "cls": "prop"
   },
@@ -24,8 +24,8 @@
     30
    ],
    "origin_on_floor": [
-    54,
-    58
+    64,
+    82
    ],
    "cls": "prop"
   },
@@ -36,8 +36,8 @@
     37
    ],
    "origin_on_floor": [
-    81,
-    51
+    89,
+    75
    ],
    "cls": "prop"
   },
@@ -48,8 +48,8 @@
     18
    ],
    "origin_on_floor": [
-    128,
-    70
+    131,
+    94
    ],
    "cls": "prop"
   },
@@ -60,8 +60,8 @@
     36
    ],
    "origin_on_floor": [
-    247,
-    52
+    239,
+    76
    ],
    "cls": "prop"
   },
@@ -72,8 +72,8 @@
     24
    ],
    "origin_on_floor": [
-    287,
-    64
+    275,
+    88
    ],
    "cls": "prop"
   },
@@ -84,8 +84,8 @@
     23
    ],
    "origin_on_floor": [
-    324,
-    65
+    309,
+    89
    ],
    "cls": "prop"
   }

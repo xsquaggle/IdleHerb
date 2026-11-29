@@ -1,0 +1,36 @@
+{
+ "who": "Olive Ledger",
+ "id": "card.manager.olive_ledger",
+ "rarity": "common",
+ "world": 2,
+ "floor": 2,
+ "frame": [
+  96,
+  96
+ ],
+ "baseline_y": 92,
+ "source": "b04_09_managers_w2_floors01_03.png",
+ "frames": [
+  {
+   "name": "stand",
+   "file": "01_stand_96x96.png",
+   "pose": "idle_with_ledger"
+  },
+  {
+   "name": "work",
+   "file": "02_work_96x96.png",
+   "pose": "write_in_ledger"
+  },
+  {
+   "name": "cheer",
+   "file": "03_cheer_96x96.png",
+   "pose": "cheer_raise_ledger"
+  },
+  {
+   "name": "big_moment",
+   "file": "04_big_moment_96x96.png",
+   "pose": "present_mint"
+  }
+ ],
+ "note": "Manager frames: stand, work, cheer, big moment. Stand at the manager spot at the right end of the floor. The face is replaced later by one hand-drawn head; the stand frame is also the card picture."
+}

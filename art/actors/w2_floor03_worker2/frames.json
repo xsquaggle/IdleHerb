@@ -1,0 +1,50 @@
+{
+ "who": "Canvas Weaving Mill, second: the bald weaver carrying a bolt of canvas",
+ "world": 2,
+ "floor": 3,
+ "frame": [
+  80,
+  80
+ ],
+ "baseline_y": 76,
+ "source": "b04_03_workers_w2_floor03_mill.png",
+ "frames": [
+  {
+   "name": "idle",
+   "file": "01_idle_80x80.png"
+  },
+  {
+   "name": "blink",
+   "file": "02_blink_80x80.png"
+  },
+  {
+   "name": "cheer",
+   "file": "03_cheer_80x80.png"
+  },
+  {
+   "name": "walk_right_leg_forward",
+   "file": "04_walk_right_leg_forward_80x80.png"
+  },
+  {
+   "name": "walk_passing",
+   "file": "05_walk_passing_80x80.png"
+  },
+  {
+   "name": "walk_left_leg_forward",
+   "file": "06_walk_left_leg_forward_80x80.png"
+  },
+  {
+   "name": "shoulder_canvas_bolt",
+   "file": "07_shoulder_canvas_bolt_80x80.png"
+  },
+  {
+   "name": "lower_canvas_bolt",
+   "file": "08_lower_canvas_bolt_80x80.png"
+  },
+  {
+   "name": "walk_with_canvas_bolt",
+   "file": "09_walk_with_canvas_bolt_80x80.png"
+  }
+ ],
+ "note": "Flip-book frames: idle, blink, cheer, three walk frames, three work frames. The face is replaced later by one hand-drawn head per person."
+}

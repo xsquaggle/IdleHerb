@@ -67,7 +67,7 @@ One owner per folder. Work in someone else's folder goes through its owner or a 
 | Save and Offline Programmer | `packages/save-io/`, `core/src/kernel/save/`, `core/src/systems/time/`, `core/src/systems/offline/`, platform adapters, `apps/desktop/` main process |
 | UI/UX | `game/src/engine/ui/`, the UI kit gallery, screen layouts inside feature folders by agreement with the system owner |
 | Animation and VFX | `game/src/engine/fx/`, `game/src/engine/rig/`, shaders, `art/rigs/`, `art/fx/` |
-| Art Director | `docs/art/`, the sprite class folders under `art/`, `tools/art/` |
+| Art Director | `docs/art/`, the sprite class folders under `art/`, `docs/art/tools/` |
 | Audio Director | `docs/audio/`, `audio/`, mix settings |
 | Game Designer | `docs/design/`, structure of `content/tables/` |
 | Economy and Balance | `apps/sim/`, numeric content, formulas in `core/src/kernel/formulas/` by agreement with the architect |

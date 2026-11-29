@@ -22,17 +22,18 @@
    ],
    "cls": "prop"
   },
-  "sewing_worker_machine": {
-   "file": "../../actors/w2_floor06_atelier/sewing_worker_machine_47x67.png",
+  "worker1": {
+   "file": "../../actors/w2_floor06_worker1/01_idle_80x80.png",
    "size": [
-    47,
-    67
+    80,
+    80
    ],
    "origin_on_floor": [
-    58,
-    45
+    41,
+    36
    ],
-   "cls": "actor"
+   "cls": "actor",
+   "frames": "../../actors/w2_floor06_worker1/frames.json"
   },
   "linen_cutting_table": {
    "file": "linen_cutting_table_87x59.png",
@@ -46,17 +47,18 @@
    ],
    "cls": "prop"
   },
-  "shirt_worker": {
-   "file": "../../actors/w2_floor06_atelier/shirt_worker_38x65.png",
+  "worker2": {
+   "file": "../../actors/w2_floor06_worker2/01_idle_80x80.png",
    "size": [
-    38,
-    65
+    80,
+    80
    ],
    "origin_on_floor": [
-    203,
-    47
+    182,
+    36
    ],
-   "cls": "actor"
+   "cls": "actor",
+   "frames": "../../actors/w2_floor06_worker2/frames.json"
   },
   "clothing_rail_sachets": {
    "file": "clothing_rail_sachets_48x60.png",
@@ -83,5 +85,5 @@
    "cls": "prop"
   }
  },
- "note": "Loomington. Drawn on a finer pixel than the game grid, so every item was brought to five sixths in the clean-up. The two workers are single standing frames until their Batch 4 sheets. Workers are drawn after the props."
+ "note": "Loomington. Drawn on a finer pixel than the game grid, so every item was brought to five sixths in the clean-up. The two workers are the Batch 4 flip-books (worker1 and worker2, 80x80, feet on the floor line); the layout shows their idle frame. Workers are drawn after the props."
 }

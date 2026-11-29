@@ -266,7 +266,7 @@ audio/
 
 - **The style bible sets where sprites go and what they are called** (STYLE_BIBLE section 3): one folder per class under `art/`, and lowercase snake case file names such as `plant_mint_stage3.png`. The scaffold follows it. An art key in a content table is the file name without `.png`, so the art keys in the examples on this page are stand-ins until the real files exist.
 - **Raw generated images do not go in git.** They are large and get replaced often. They stay in the project's shared files, in the batch folders the Art Director keeps under `/mnt/project-files/art/`. Only the cleaned sprites that the clean-up step produces are committed. This keeps the repository small and avoids any paid storage.
-- The clean-up route (palette quantising, pixel snapping, slicing, splitting parts for rigs) belongs to the Art Director; its scripts live in `tools/art/` and run headless.
+- The clean-up route (palette quantising, pixel snapping, slicing, splitting parts for rigs) belongs to the Art Director; its scripts live in `docs/art/tools/` and run headless.
 - `pnpm assets:build` packs sprites into atlases and writes an asset manifest. Atlases are build output and are not committed.
 - **Art lint** runs in CI on the sprite folders: only palette colours, hard alpha unless flagged as a soft layer, correct canvas size for the asset class, correct naming. It is the automated half of the art-consistency review.
 - Content refers to art by key, never by file path or atlas position.
