@@ -14,17 +14,17 @@ Lawson asked on 2026-11-29, after the game audit of the slice, for gradual unloc
 |---|---|---|---|
 | 1 | A feature's buttons appear when it unlocks | A feature is **earned** by its condition and **arrives** through one queue, one at a time, in a calm moment, with a gap after each. Its buttons and screens do not exist before it arrives | ARRIVALS 1, 4, 5; GDD 16 |
 | 2 | "A story beat and one line from Pip" | Every arrival has four beats (Herald, Sprout, One line, Try it), a full and a short form, and one of six indicators. It never takes control, never repeats and never costs the Combo | ARRIVALS 4 |
-| 3 | The bottom bar "gains buttons as features unlock" | At most five tabs (Cards, Goals, Learn, Replant then Seasons, Map), at most four pages each. A new system becomes a page, a place on the Map or a button on the thing it acts on | ARRIVALS 3; GDD 16 |
+| 3 | The bottom bar "gains buttons as features unlock" | At most five tabs (Cards, Goals, Learn, Replant then Seasons, Map), at most four pages each, and at most three systems on a page. A new system becomes a page, a place on the Map or a button on the thing it acts on | ARRIVALS 3; GDD 16 |
 | 4 | Locked things show a silhouette and a hint | Only Seedlings: one on the bar for the next tab, one per tab for its next page, each with a ring that fills | ARRIVALS 6.3; GDD 16 |
 | 5 | The story step is pinned as one line | The Goal card: the step, its reward, what it unlocks, and a tap that points at the place | ARRIVALS 6.1; GDD 11.1 |
 | 6 | Shops, the skill tree and Research open as full lists | Every list has a "Pip's pick" and at most three bright items on a first visit. Nothing is locked by this | ARRIVALS 6.2 |
 | 7 | The Codex, a Milestones panel, a Chests panel, a Quests panel and an Events screen | Folded into the Cards pages and the Map, the floor sheet, the chest pile and stage, the Goal card and Goals tab, and the fairground with the Calendar page. Entries, Gems and bonuses are unchanged | ARRIVALS 3.7; GDD 11.5, 16 |
 | 8 | Buy modes appear after the first milestone | The buy dial arrives when a second floor has reached level 25. Holding the level button repeats from the start | GDD 5.6; ARRIVALS 3.3 |
-| 9 | The Welcome Chest, Hiring Crates and the first seed packet open as they are given. Hire buttons appear on floors 1 to 3 together | The player taps every chest open. Floor 1's Hire button comes first, and the others after the first card level-up | GDD 7.1 rule 9, 8.3; CONTENT 2.3 |
+| 9 | The Welcome Chest, Hiring Crates and the first seed packet open as they are given. Hire buttons appear on floors 1 to 3 together | The player taps every chest open. Floor 1's Hire button comes first, and the others after the first card level-up, or when that step closes | GDD 7.1 rule 9, 8.3; CONTENT 2.3 |
 | 10 | Daily goals, weekly goals and achievements pay when completed | They wait for the player's tap. A story step still pays at once. **The simulator collects at once and opens special chests at once, so its runs do not move** | ARRIVALS 5 rule 10 |
 | 11 | The Morning Basket appears at 15 minutes of play, and Research with the first Replant | The basket's timer starts at 15 minutes as before, and the widget arrives with the first full basket. Insight grows from the first Replant as before, and the Research page arrives when it covers the first project | ARRIVALS 8 |
 | 12 | Onboarding is a Phase 4 pass | Arrivals are the eighth Phase 1 foundation. Every Phase 2 step ships with its arrival. A feature with no home in a build is fenced | ROADMAP 3; ARRIVALS 10 |
-| 13 | The view is 640 by 360 on every screen, and UI sizes are the style bible's | A PC view 540 to 720 art pixels tall at a whole-number scale, touch sizes for phones, and a whole-screen 2× push-in for staged scenes. Proposed to the Art Director, who owns style bible sections 3 and 16 | ARRIVALS 3.1, 9.2 |
+| 13 | The view is 640 by 360 on every screen, and UI sizes are the style bible's | On a screen 1080 tall or more, a view at least 540 art pixels tall at a whole-number scale (2× at 1080p and 1440p, 4× at 4K), with the bar docked in the right column. Smaller screens keep the tech plan's rule. Touch sizes for phones, and a whole-screen 2× push-in for staged scenes. Held as data until the Art Director (style bible sections 3 and 16) and the engine (docs/tech/03 and 08) settle it | ARRIVALS 3.1, 9.2 |
 
 ### D.2 First-pass unlocks of 0.5 that moved
 
@@ -48,6 +48,21 @@ From ARRIVALS 11.2. Each waits for the simulator or a playtest.
 4. The first cast always bites: one Common fish, once per save.
 5. The queue delays the use of a feature by at most 90 seconds before the first Replant and 30 minutes of play after it. The simulator has no queue.
 6. Player level in a real first hour: the audit's player was level 2 at 9:36 (design: level 3 at 7:00), with the story parked on "fill the Combo meter". Measure by hand once hold-to-tap works.
+7. Rows 6 to 10 of ARRIVALS section 7 are still five new things in about 45 seconds. Watch them in the first playtest. The fallback is to hold the Combo meter back until floor 4 is open.
+
+### D.5 Notes from the fresh-eyes audit of 0.6
+
+Design 0.6 passed its fresh-eyes audit on 2026-11-29 and merged (PR #22). Its seven notes, none blocking, are folded in:
+
+| # | Note | Now |
+|---|---|---|
+| 1 | "540 to 720 art pixels tall" has no whole-number scale for 1280×720 or 1366×768, and 540 less the bars is 3.8 floors, not four. The tech plan also carries 640×360 | ARRIVALS 3.1 gives the rule as a formula with a table of screens. The taller view starts at 1080. Smaller screens keep the tech plan's rule. The bar docks in the right column on a wide view, which with a slim top bar gives about 4.3 floors at 1080p. docs/tech/03 and 08 are on the engine's list (ARRIVALS 12.1) |
+| 2 | The Hire buttons of floors 2 and 3 waited on the first card level-up with no fallback | A chain never blocks: they also appear when that step closes (ARRIVALS 5 rule 4, section 7 row 8) |
+| 3 | Weekend events could arrive before the Map or the Calendar page | Home first (ARRIVALS 5 rule 12). The fairground on the Map is the home, and a weekend that falls before it still counts |
+| 4 | Rows 6 to 10 are five new things in 45 seconds | Named as the stretch to watch, with a fallback (D.3 flag 7) |
+| 5 | The four-page cap counts pages, not what a page holds | `PAGE_SECTIONS_MAX = 3` systems on a page (ARRIVALS 3.6 rule 6) |
+| 6 | GDD 11.2 to 11.4 did not say rewards wait to be collected, and CONTENT 9's "Unlocks" column named folded panels | Both say it now |
+| 7 | Fishing was "about 1.5 hours" in one place and "about two hours" in another. "Gardeners" was used for managers | About two hours everywhere. "Managers" everywhere |
 
 ### D.4 What each thread should do
 

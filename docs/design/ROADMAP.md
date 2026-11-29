@@ -8,7 +8,7 @@ Design 0.6 (draft, 2026-11-29) changed this file after the game audit of the sli
 
 | Part | State |
 |---|---|
-| Phase 0: design | GDD 0.4 and design 0.5, the long game, are merged. Design 0.6, arrivals, is a draft waiting for its fresh-eyes audit |
+| Phase 0: design | GDD 0.4, design 0.5 (the long game) and design 0.6 (arrivals) are merged. Design 0.6 passed its fresh-eyes audit on 2026-11-29, and its notes are folded in (CHANGES D.5) |
 | Phase 0: balance simulator | Delivered on design 0.4 and merged. Numbers frozen until a playtest. The content tables are rebuilt from 0.4, and the 90-day runs are in (CHANGES C.11) |
 | Phase 0: tech plan | Merged (PR #1 and PR #4). TypeScript, PixiJS and Electron, with a phone browser build |
 | Phase 0: art direction | Style bible v1.9. Batches 1 to 4 are made and cleaned. Batch 5 is written and waiting for images. Batches 6 to 14 (about 118 images) are left for launch, and the arrivals kit is new (section 5) |
@@ -150,11 +150,11 @@ A thing that tiers up keeps its own art: only its frame, emblem, glow and pips c
 
 | Who | Next |
 |---|---|
-| Fresh-eyes reviewer | Audit design 0.6 (ARRIVALS.md and the edits that go with it), as Lawson's review rule asks for every design version |
+| Fresh-eyes reviewer | Design 0.6 is audited and merged. Next: the slice, when the build thread reports the work list done |
 | Game Designer | Fold in the audit's notes. Then write each system into the GDD and CONTENT.md when the build reaches it, with its arrival row |
 | Phase 1 build thread | The game audit's top five items, then the second pass's work list from step 6 (`docs/audit/SECOND_PASS_2026-11-29.md`, section 5), which builds the eighth foundation and stages the first session |
 | Balance simulator | Design 0.4's list first (CHANGES B.6), then EXPANSION 15.2 |
-| Art Director | Batches 5 to 14 as planned. Fit the arrivals kit in before Batch 6, and update style bible sections 3 and 16 (ARRIVALS 12.3) |
+| Art Director | Batches 5 to 14 as planned. Fit the arrivals kit in before Batch 6. Accept or counter the PC view, the push-in and the touch sizes in style bible sections 3 and 16 (ARRIVALS 3.1 and 12.3) |
 | Writer | Names and lines in EXPANSION 15.4, and Pip's arrival lines, the "?" notes and the plain words for shop items (ARRIVALS 12.4) |
 | Audio Director | The sound plan, still owed from Phase 0: the sounds in EXPANSION 15.5 and the arrival sounds in ARRIVALS 12.5 |
 | Content Builder | The Phase 3 rows, from EXPANSION's patterns |
@@ -179,7 +179,7 @@ Design 0.6 adds these, from Phase 1 on (ARRIVALS 12.6). Check 1 above, the odds 
 
 9. **Never two arrivals at once,** and never two full arrivals inside the gap, in a scripted first session and in a scripted first week.
 10. **Every arrival shows its line and its arrow,** and its try-it action works on a phone and on a PC, with Reduce motion on and off.
-11. **The bar never holds more than five tabs,** and a tab never more than four pages.
+11. **The bar never holds more than five tabs,** a tab never more than four pages, and a page never more than three sections.
 12. **Every feature that can be earned has a home or is fenced.**
 13. **Arrivals survive** a reload, an export and import, and every reset layer. A new save plays them all again.
 14. **A hand-played first hour** logs the player level by time, so level-gated arrivals can be tuned (ARRIVALS 11.2, flag 6).

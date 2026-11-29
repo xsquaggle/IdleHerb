@@ -58,17 +58,37 @@ Nothing ever overlaps another zone. The tower camera keeps the newest open floor
 |---|---|---|---|
 | Top bar | A solid strip across the top | The same | Level badge, Coins with its rate and the Boost badge, Gems, later currencies, the settings gear |
 | Goal lane | Under the top bar, one card wide | The top of the left column | The Goal card. Toasts appear here too, one at a time |
-| Tower | The middle | The middle, with at least four floors showing at 1080p | Floors, their signs and buttons |
+| Tower | The middle | The middle, with about four floors showing at 1080p (see the PC view below) | Floors, their signs and buttons |
 | Left edge | Above the bar, left | The left column | The chest pile, the Morning Basket, Pip and Pip's bubble |
 | Right edge | Above the bar, right | The right column | The Growth Spurt ring, the ability strip |
-| Bar | Across the bottom, in thumb reach | Bottom centre | Up to five tabs and the buy dial |
+| Bar | Across the bottom, in thumb reach | The foot of the right column, with the pages it opens docked above it. Under the tower where the column is too narrow | Up to five tabs and the buy dial |
 
 - Pip's bubble opens on the side away from whatever the arrow is pointing at. It never covers the target.
 - A toast for the same thing replaces the one before it. A button the player cannot afford shakes and makes a soft thud. It does not raise a toast.
 - **Touch sizes.** On a touch screen no text that must be read is smaller than capital height 7 art pixels, and no target is smaller than 44 by 44 points. The bar is 48 tall. The style bible's button sizes (16 to 24 tall) are mouse sizes.
-- **PC view.** The view is 540 to 720 art pixels tall at a whole-number scale (2× at 1080p), so four or more floors show. The side columns use the width that was empty.
+- **PC view.** The tech plan picks the largest whole-number scale at which a 640 by 360 view fits (docs/tech/03), so 1080p, 1440p and 4K all show the same view, 360 tall: two floors. From design 0.6 a screen that is `VIEW_TALL_FROM = 1080` device pixels tall or more aims for a taller view, at least `VIEW_TALL_HEIGHT = 540` art pixels. A smaller screen keeps the tech plan's rule, because no whole-number scale gives it more: 2× is 360 to 539 tall, and 1× would halve every sprite.
 
-The last two points change style bible sections 3 and 16. The Art Director owns those sections and is asked to update them (section 12).
+  ```
+  base  = 540 when the screen is 1080 device pixels tall or more, else 360
+  scale = max(1, floor(min(deviceWidth / 640, deviceHeight / base)))
+  ```
+
+  | Screen | Scale | View, art pixels | The bar | Floors of 120 showing |
+  |---|---|---|---|---|
+  | 1280×720, the smallest window | 2× | 640×360 | under the tower | about 2.6 |
+  | 1366×768 | 2× | 683×384 | under the tower | about 2.8 |
+  | 1600×900 | 2× | 800×450 | under the tower | about 3.3 |
+  | 1920×1080 | 2× (was 3×) | 960×540 | right column | about 4.3 |
+  | 2560×1440 | 2× (was 4×) | 1280×720 | right column | about 5.8 |
+  | 3840×2160 | 4× (was 6×) | 960×540 | right column | about 4.3 |
+
+  The floor counts assume a top bar 24 tall and, where the bar is under the tower, a mouse-size bar 28 tall. With bars as tall as the slice's are today (about 86 in all), a 540 view would show 3.8 floors and a 360 view 2.3. Docking the bar and a slimmer top bar are what make it four.
+- **On PC and landscape the bar docks in the right column** when the view is `BAR_DOCK_FROM = 960` art pixels wide or more, and the pages it opens dock above it. Nothing then covers the tower, and the tower column runs from the top bar to the bottom edge. On a narrower view the bar sits under the tower as on a phone, at mouse size.
+- **Small windows stay small.** Under 1080 the view shows two and a half to three and a half floors. That is accepted. A tap anywhere on the tower harvests the floor that has been ready longest (GDD 6.1), the camera follows the Goal card's target, and managers soon run the lower floors.
+- The tech plan's UI scale setting stays: a player on a big screen can pick the larger scale and the old view.
+- These numbers are held as data until the Art Director (style bible section 3) and the engine (docs/tech/03 and 08) settle them.
+
+The touch sizes and the PC view change style bible sections 3 and 16, and the tech plan's pixel grid rule. The Art Director owns the bible and the engine thread owns the tech plan. Both are asked to update them (section 12).
 
 ### 3.2 The bar: five tabs
 
@@ -76,11 +96,11 @@ A tab appears by an arrival and never before. Its pages appear the same way.
 
 | Slot | Tab | Arrives (active player) | Pages, in the order they arrive |
 |---|---|---|---|
-| 1 | **Cards** | about 1:50, after the first hire | Gardeners (1:50), Plants (about 3:00), Heirlooms (third Replant), Style (the first cosmetic) |
+| 1 | **Cards** | about 1:50, after the first hire | Managers (1:50), Plants (about 3:00), Heirlooms (third Replant), Style (the first cosmetic) |
 | 2 | **Goals** | 5:00 to 7:00 | Today (story, daily goals, later the Baron's Challenges), Trophies (14:00), Week (Loomington), Calendar (day 2: the Garden Diary, later the Season Almanac and the weekend calendar) |
 | 3 | **Learn** | about 16:00, player level 6 | Skills, Research (when the first project can be afforded) |
 | 4 | **Replant**, renamed **Seasons** when the Harvest Festival arrives | a Seedling at 20:00, the tab at about 40:00 | Replant with the Compost Shop, Festival with the Ribbon Shop, later Generation with the Laurel Shop and Bloom with the Constellation map |
-| 5 | **Map** | player level 14, about 1.5 hours of play | Places: the worlds, the field spots, the Workbench shed, the Museum, and the fairground at weekends |
+| 5 | **Map** | player level 14, about two hours of play | Places: the worlds, the field spots, the Workbench shed, the Museum, and the fairground at weekends |
 
 ### 3.3 Things on the edges
 
@@ -126,6 +146,7 @@ A chip appears the first time the player earns that currency in play, and flies 
 3. A new system never gets a new tab once five exist. It becomes a page, a place on the Map, or a button on the thing it acts on. Tier Up is a button on the card. Restoring is a button on the heirloom. Full Bloom is a button on the plant.
 4. Only one locked thing is shown per tab: the next page to come, as a Seedling page-tab with one line of hint. The bar shows one Seedling for the next tab.
 5. Settings is a gear in the top bar. It holds settings only. Debug tools, the reveal theatre included, live behind the debug bridge.
+6. A page holds at most `PAGE_SECTIONS_MAX = 3` systems. Each is a section with its own header. When the page opens, the section with something to do is open at the top, and the others are folded to one line each with their badge. So the cap counts what a page holds, not only how many pages there are. By week one the fullest pages are at the cap: Today (the story, daily goals, the Baron's Challenges), Calendar (the Garden Diary, the Season Almanac, the weekend calendar) and Plants (the plants, the Pollination Bench, Mutation). A fourth system on a page means a new page or a place on the Map.
 
 ### 3.7 What is no longer a screen
 
@@ -203,7 +224,7 @@ Arrivals use the `moment(tier, place, form)` call of EXPANSION 4.2. New rows for
 1. **One at a time.** An arrival is open from its Herald until its action is done or it closes by itself.
 2. **Calm.** An arrival starts only in a calm moment (section 2) that has lasted `ARRIVAL_CALM = 2 s`.
 3. **The gap.** After a full arrival closes, the next full arrival waits for this much play time: `ARRIVAL_GAP_EARLY = 20 s` in the first five minutes, `ARRIVAL_GAP_FIRST_RUN = 45 s` until the first Replant, and `ARRIVAL_GAP = 15 min` after it. A short arrival waits 20 s after any arrival, and 60 s after the first Replant.
-4. **Chains have no gap.** The steps of one chain follow each other at once, because each step is one action.
+4. **Chains have no gap, and never block.** The steps of one chain follow each other at once, because each step is one action. If the player does not take a step, it closes like any arrival (section 4.1), and whatever the step was holding back appears anyway.
 5. **Nothing waits long.** Once earned, a feature waits for the gap for at most `ARRIVAL_MAX_WAIT_FIRST_RUN = 90 s` before the first Replant and `ARRIVAL_MAX_WAIT = 30 min` of play after it. Past that, only rules 1 and 2 hold it.
 6. **Order.** When several wait, the lowest row number of GDD 16 and EXPANSION 13 goes first.
 7. **A return opens gently.** The Welcome Back card comes first. Then at most one full arrival plays in the first 60 s of a session.
@@ -211,6 +232,7 @@ Arrivals use the `moment(tier, place, form)` call of EXPANSION 4.2. New rows for
 9. **What runs while a feature waits.** Everything passive: the tap bonus, Bumper chance, XP, timers, Insight, goal progress, a Mastery star's profit. Only its buttons and screens wait.
 10. **Rewards wait to be collected.** Daily goals, weekly goals and trophies keep their rewards until the player collects them with a tap. A trophy's profit bonus starts with the tap as well. Nothing expires, and a page with three or more rewards waiting has a "Collect all" button. A story step pays at once, on the Goal card. The simulator collects at once, so its runs do not move.
 11. **Fenced features do not join the queue** (section 10).
+12. **Home first.** A feature never arrives before its home. If its home is a tab, a page or a place that has not arrived yet, the feature waits for it, and the home goes first in the queue once both are earned. Its rules run in the meantime, and what it earns waits to be collected (rules 9 and 10). Where a feature has two homes, the first one to exist is enough.
 
 ## 6. Guidance
 
@@ -268,7 +290,7 @@ Times are targets for a new player. "Earned" names the GDD 16 row, whose conditi
 | 5 | 0:40, 1:05 | row 4 | Floors 2 and 3, with the construction scene as it is. Pip's hemp line on floor 3 | | tower | | |
 | 6 | 1:30 | row 5 | **The manager chain.** Step 1: the Welcome Chest lands in the middle of the screen | full, chain | chest stage | Tap the chest open | Nana Sprig, Basil Brumble and Rowan Rake, two copies each |
 | 7 | 1:40 | row 5 | Step 2: the Hire button on floor 1 only | chain | floor 1 | Hire Nana Sprig | The windowsill harvests itself. The income rate appears on the Coins chip. 5 Gems, and the Gems chip flies in |
-| 8 | 1:50 | row 5 | Step 3: the **Cards** tab, the first tab on the bar, with a gold "1" | chain | bar, slot 1 | Open Cards and level up Nana | Nana at level 2. The Hire buttons of floors 2 and 3 appear now, with no ceremony |
+| 8 | 1:50 | row 5 | Step 3: the **Cards** tab, the first tab on the bar, with a gold "1" | chain | bar, slot 1 | Open Cards and level up Nana | Nana at level 2. The Hire buttons of floors 2 and 3 appear now, with no ceremony. They also appear if this step closes without the level-up, so hiring never waits on it |
 | 9 | 2:00 | row 6 | The Combo meter. The tap bonus has been paid since the hire | short | under Coins | Tap five times | The first Combo step |
 | 10 | 2:15 | row 5 | The **chest pile**: the first Hiring Crate lands on it | short | left edge | Tap the pile | Posy Seedwell and two more cards |
 | 11 | 3:00 | row 8 | **Plants.** The seed packet lands on the pile. After its reveal the Cards tab gains the Plants page and the windowsill's planter glows | full | Cards, and the planters | Plant Garden Mint on the windowsill | Mint is at home there. 10 Gems |
@@ -288,6 +310,8 @@ Times are targets for a new player. "Earned" names the GDD 16 row, whose conditi
 
 Row 13 of GDD 16, the Morning Basket, is earned at 15:00 and arrives with its first full basket, four hours later (section 8).
 
+**The stretch to watch.** Rows 6 to 10 are the densest part of the session: one chain of three single actions and two short arrivals in about 45 seconds, because GDD 16 rows 5 and 6 are earned together and the first Hiring Crate follows at floor 4. It is five new things, each taught by doing it once. The first playtest should watch this stretch before anything else. If it reads as too much, the Combo meter (row 9) is the one to hold back, until floor 4 is open and the chest pile has been used once (section 11.2, flag 7).
+
 What the player sees per stretch: three new things in the first minute and a half (all of them the core loop), then one chain, then one arrival about every 60 to 90 seconds until minute 7, then one every two to four minutes, then twenty quiet minutes of pushing floors toward the first Replant with the heap piling up on the bar.
 
 ## 8. After the first Replant
@@ -303,7 +327,7 @@ What the player sees per stretch: three new things in the first minute and a hal
 | **Research** | row 18. Insight grows from the first Replant | When Insight first covers the cheapest project, and it is calm. The Insight chip arrives with it | Learn, the Research page | Sturdy Baskets can be started. 10 Gems |
 | **Heirlooms** | row 19, the third Replant | As a chain after that Replant's ceremony | Cards, the Heirlooms page | The Sprouting Trowel, to equip |
 | **Fishing**, and the Map | EXPANSION row 35, player level 14 | From the queue | The **Map** tab, slot 5, with Thymeford and the Millpond | The Bamboo Rod and a first cast |
-| Weekend events | row 22, player level 12 | In the first session of the first weekend after it | The fairground on the Map, and the Calendar page | Step 1 of the fair's track |
+| Weekend events | row 22, player level 12 | In the first session of the first weekend after it, once the Map has arrived (level 14; section 5 rule 12). A weekend that falls between the two still counts: its track fills and its steps wait to be collected | The fairground on the Map. The Calendar page lists it too, once that page exists | Step 1 of the fair's track |
 | **Loomington** | row 20, the ticket | The world's own ceremony. Only the world arrives | The Map | Eight new floors |
 | Customers | row 20 | With the first customer in the queue, short, on the event | The door of the Loomington tower | A tip |
 | World Mastery | row 20 | From the queue, 15 minutes or more after Loomington. Thymeford's first star is already earned and waiting | Stars on the Map and on the roof sign | The star, and 1,000 XP |
@@ -367,7 +391,7 @@ The first Replant is the finale of the first session. It plays for about eight s
 1. **Dusk.** The sky turns to dusk. From the top floor down, each floor's plants sweep away as a stream of leaves that runs down the tower to the compost heap at its foot. The workers wave.
 2. **Night.** One quiet second. Fireflies gather over the heap, it glows gold, and the Compost counts up.
 3. **Dawn.** The sun comes up, a gold ripple climbs the tower, and a title card reads "Season 2" with the gain in one line: "+440 Compost. Every floor earns ×9.8".
-4. **The summary.** One card with three short lists: what the gardeners kept (cards, plants, card levels, Gems), what starts fresh (floor levels, hires), and what is new (the Compost Shop). One button: "Start Season 2".
+4. **The summary.** One card with three short lists: what you keep (cards, plants, card levels, Gems), what starts fresh (floor levels, hires), and what is new (the Compost Shop). One button: "Start Season 2".
 5. **The first harvests** of the new season pop in gold with the multiplier beside them, so the player sees the soil is richer.
 
 - The roof sign shows "Season N" for the world from then on. A reset reads as a step forward.
@@ -441,6 +465,7 @@ These would touch version 0.4's frozen run or need a measurement. They wait for 
 4. **The first cast always bites:** one Common fish, once per save.
 5. **Waiting in the queue** delays the use of a feature by 90 seconds at most before the first Replant and by 30 minutes of play at most after it. The simulator has no queue. This is far inside its error, and it is recorded here so nobody is surprised.
 6. **Player level in a real first hour.** The game audit's player was level 2 at 9:36, where the design says level 3 at 7:00, and its own log shows the story parked on step 9 (fill the Combo meter) at 5:43. Without hold-to-tap that step is hard, and every story XP after it waits. Measure levels by time in a hand-played first hour once hold-to-tap works, before tuning any level-gated arrival.
+7. **Rows 6 to 10 of section 7 are still five new things in 45 seconds.** Watch them in the first playtest. The fallback is to hold the Combo meter back until floor 4 is open.
 
 ## 12. For the other threads
 
@@ -453,6 +478,7 @@ The ordered work list is in `docs/audit/SECOND_PASS_2026-11-29.md`, section 5. I
 3. **Collecting:** the core holds the rewards of daily goals, weekly goals and trophies until a collect command. The simulator collects at once. The Welcome Chest, Hiring Crates and the seed packet become chests the player opens.
 4. The bar, the Goal card, the chest pile and stage, the floor sheet and the Start-here pattern.
 5. The fence, and its test.
+6. The tech plan follows once the view is settled (section 3.1): docs/tech/03 (the pixel grid rule, its table of screens and the UI scale setting) and docs/tech/08 (the screens of the crispness test). docs/tech/08 also still says the phone preview asks for the phone to be turned sideways, which Lawson's "playable on phone and PC" and the upright layout here replace.
 
 ### 12.2 Balance simulator
 
@@ -460,7 +486,7 @@ Nothing to rerun now. The flags of section 11.2 are yours when their systems are
 
 ### 12.3 Art Director
 
-- Update style bible section 3 (the PC view and the whole-screen push-in for staged scenes) and section 16 (touch sizes).
+- Update style bible section 3 (the PC view of section 3.1, with sprites at 2× on a 1080p screen, and the whole-screen push-in for staged scenes) and section 16 (touch sizes), or counter them.
 - The arrivals kit, in the order the build needs it:
   1. **Tab and widget icons** at 24 and 32: the Map (a signpost), Learn (the sprout lightbulb exists), the chest pile, the Morning Basket empty and full, the buy dial, the Gem Shop.
   2. **The seed and the sprout:** a seed packet for Pip to hold (and Pip holding it, one pose), a seed, a shoot coming up in five frames at 32×32, and a leaf burst in four frames.
@@ -482,7 +508,7 @@ For the sound plan: the Herald chime, the seed's toss and landing, the shoot and
 
 1. A scripted first session never has two arrivals open at once, and never two full arrivals inside the gap.
 2. Every arrival shows its line and its arrow, and its try-it action works on a phone and on a PC.
-3. The bar never holds more than five tabs, and a tab never more than four pages.
+3. The bar never holds more than five tabs, a tab never more than four pages, and a page never more than three sections.
 4. Every feature that can be earned has a home or is fenced.
 5. Arrivals survive a reload, an export and import, and a reset layer. A new save plays them all again.
 6. A screenshot of every arrival, on a phone and on a PC, joins the screenshot tour.
@@ -493,6 +519,9 @@ For the sound plan: the Herald chime, the seed's toss and landing, the shoot and
 |---|---|---|
 | `BAR_TABS_MAX` | 5 | 3.6 |
 | `TAB_PAGES_MAX` | 4 | 3.6 |
+| `PAGE_SECTIONS_MAX` | 3 | 3.6 |
+| `VIEW_TALL_FROM`, `VIEW_TALL_HEIGHT` | 1080 device pixels, 540 art pixels | 3.1 |
+| `BAR_DOCK_FROM` | 960 art pixels wide | 3.1 |
 | `ARRIVAL_CALM` | 2 s | 5 |
 | `ARRIVAL_GAP_EARLY` | 20 s, in the first 5 minutes | 5 |
 | `ARRIVAL_GAP_FIRST_RUN` | 45 s, until the first Replant | 5 |
@@ -521,7 +550,7 @@ For the sound plan: the Herald chime, the seed's toss and landing, the shoot and
 | Hire | Hire Nana Sprig, and the windowsill harvests itself! |
 | The Cards tab | Two copies make a card stronger. Level up Nana! |
 | Combo | Taps pay a bonus now. Keep tapping to build Combo! |
-| The chest pile | New floors bring new gardeners. Chests wait here for you. |
+| The chest pile | New floors bring new managers. Chests wait here for you. |
 | Plants | Plants help a floor. Mint feels at home on the windowsill! |
 | The level badge | Level 2! Every level brings Gems and a chest. |
 | A Bumper tap | A Bumper! Lucky taps pay ten times as much. |
@@ -536,7 +565,7 @@ For the sound plan: the Herald chime, the seed's toss and landing, the shoot and
 | The Replant Seedling | The compost heap! When growth slows, it becomes richer soil. |
 | Replant | The heap is ready! Replant, and everything grows back faster. |
 | The Compost Shop | Spend Compost here. Rich Soil first! |
-| Welcome Back | Welcome back! Your gardeners kept working. |
+| Welcome Back | Welcome back! Your managers kept working. |
 | The Morning Basket | This basket fills every four hours, even while you're away. |
 | Floor Improvements | A floor at level 25 can be improved. Build it for double profit! |
 | Research | You've learned a lot! Start your first project. |
