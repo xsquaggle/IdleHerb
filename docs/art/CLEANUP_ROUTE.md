@@ -162,6 +162,17 @@ Pass: `docs/art/tools/clean_batch03.py`. Review sheets, the floor mock-ups, the 
 - **Cards and heirlooms (images 15 to 17)** came back far bigger than their slots: plants 89 to 187 tall for a 108×100 picture, icons 58 to 86 for 48×48. Dropping rows would lose every other line at half size, so reductions below two thirds use `cleanlib.shrink_pixels`: each new pixel takes the colour that covers most of its patch, and a dark line colour wins once it covers 30% of the patch, so outlines survive. No colour is blended. Plants stand 94 tall with their base on row 96, like the World 1 cards; icons sit inside 2 to 45, like the Batch 2 icons.
 - **Gate B notes:** the street does not yet join itself cleanly where it repeats (a dark notch at the seam), Mayor Thyme's face is a little mottled and lighter in the cheer pose (his head is redrawn from the Face Kit anyway), the tailor's hair picked up two sage pixels, faces were shrunk with the rest and get their fixed heads from the Face Kit, the kiosk wall's lit window reads pale gold, and the strips need a seam pass to loop perfectly.
 
+## Batch 4, Part 1: the Loomington workers and managers and Mayor Thyme's crowning
+
+Pass: `docs/art/tools/clean_batch04.py`, then `docs/art/tools/edit_olive_mint.py art/actors/w2_floor02_manager`. Review sheets, the room mock-up, the mint edit and the report are in `docs/art/cleanup/batch04/`. Image 12 (Baron Fauxliage) waits for a redo.
+
+- **Every pose came as a tight crop with a pivot.** The pivot is the centre of the pose's grid cell on its row's floor line, the same point for every pose in a column, so it is the anchor: it goes to the middle of the frame on the feet line. Cheering hops keep their hop. The feet centre is not used, because a watering can or kite pulls it off the body.
+- **Sizes came back as asked,** at one pixel per art pixel: workers 60 to 68 tall, managers 67 to 88, the Mayor 96 (115 with the crown raised). Nothing is scaled. Two big moments did not fit 96×96: Bjorn Barrow's stack of four blocks (100 tall) loses one block, and Madame Loom's golden thread loop (104 wide) is drawn tighter at both ends by merging thread-only columns, so the line stays joined; she stands 5 pixels left of the middle in that pose.
+- **The workers replace the single standing poses** that Batch 3 cut from the room pictures (`actors/w2_floorNN_<room>/`, removed). Each room's `floor.json` now points its two worker parts at the new idle frames, feet on y 112, centred where the old poses stood.
+- **New colour rules:** olive cloth (hue 98 to 106) counts as warm and went mustard, so the kiosk worker's green beret and apron go to `leaf`; the waiter's almost grey dark olive waistcoat goes to dark `leaf`; the bald weaver's sky-blue shirt sat between `sky` and `steel` and speckled, so it goes to `sky`; grey-teal cloth (the papermaker's apron, Kit Foldaway's neckerchief) went blue and goes to `sage-2` and `teal` (not together with the tin rule, which claims the same greys for `steel`); the bistro cook's dusty pink dress went orange and goes to `blush` and `rose`; Mayor Thyme's coat came back more lavender than in Batch 3, so his coat rule reaches to hue 295 and he stays blue. His skin moves one step darker, as in Batch 3.
+- **Hand edit:** Olive Ledger's mint in her big moment came back as one flat leaf with pointed leaflets from one point, which reads as the wrong plant. `edit_olive_mint.py` removes it and draws a bunch of mint in her fist (three stems, paired round leaves, a tuft on each) in the `leaf` ramp.
+- **Gate B notes:** the lavender smock of the paper workshop's kite maker landed on grey-lavender `stone-4` (the palette's lavenders are much stronger than her dusty mauve); black hair reads a little blue on `stone-1`; the grandmother of the rooftop keeps a green rather than teal dress; Olive's and Tansy's hair accessories and all faces come from the Face Kit with the hand-drawn heads.
+
 ## What this means for each asset class
 
 | Class | Route | Hand work |
@@ -200,7 +211,7 @@ If the count is over budget, lower the number of colour families or narrow the r
 
 | Stage | Location |
 |---|---|
-| Raw generated images, exactly as downloaded | Project files under `art/batchNN/`, by round or prompt (`art/batch01/round1_raw/`, `art/batch02/raw_prompt01/`, `art/batch03/raw/`). Not in git |
+| Raw generated images, exactly as downloaded | Project files under `art/batchNN/`, by round or prompt (`art/batch01/round1_raw/`, `art/batch02/raw_prompt01/`, `art/batch03/raw/`, `art/batch04/raw/`). Not in git |
 | Cleaned 1× sprites | Repo, under `art/<class>/` |
 | Pivots and part lists | JSON next to the sprites |
 | Atlases | Built by script at build time. Never committed |

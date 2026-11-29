@@ -1,0 +1,50 @@
+{
+ "who": "Spice Kitchen Bistro, lead: the young cook in the white cap (new)",
+ "world": 2,
+ "floor": 5,
+ "frame": [
+  80,
+  80
+ ],
+ "baseline_y": 76,
+ "source": "b04_05_workers_w2_floor05_bistro.png",
+ "frames": [
+  {
+   "name": "idle",
+   "file": "01_idle_80x80.png"
+  },
+  {
+   "name": "blink",
+   "file": "02_blink_80x80.png"
+  },
+  {
+   "name": "cheer_hop",
+   "file": "03_cheer_hop_80x80.png"
+  },
+  {
+   "name": "walk_right_leg_forward",
+   "file": "04_walk_right_leg_forward_80x80.png"
+  },
+  {
+   "name": "walk_passing",
+   "file": "05_walk_passing_80x80.png"
+  },
+  {
+   "name": "walk_left_leg_forward",
+   "file": "06_walk_left_leg_forward_80x80.png"
+  },
+  {
+   "name": "toss_basil_in_skillet",
+   "file": "07_toss_basil_in_skillet_80x80.png"
+  },
+  {
+   "name": "stir_saucepan",
+   "file": "08_stir_saucepan_80x80.png"
+  },
+  {
+   "name": "walk_with_saucepan",
+   "file": "09_walk_with_saucepan_80x80.png"
+  }
+ ],
+ "note": "Flip-book frames: idle, blink, cheer, three walk frames, three work frames. The face is replaced later by one hand-drawn head per person."
+}

@@ -1,0 +1,36 @@
+{
+ "who": "Madame Loom",
+ "id": "card.manager.madame_loom",
+ "rarity": "exotic",
+ "world": 2,
+ "floor": 8,
+ "frame": [
+  96,
+  96
+ ],
+ "baseline_y": 92,
+ "source": "b04_11_managers_w2_floors07_08.png",
+ "frames": [
+  {
+   "name": "stand",
+   "file": "01_stand_96x96.png",
+   "pose": "idle_with_spool_cane"
+  },
+  {
+   "name": "work",
+   "file": "02_work_96x96.png",
+   "pose": "inspect_cloth"
+  },
+  {
+   "name": "cheer",
+   "file": "03_cheer_96x96.png",
+   "pose": "cheer_raise_cane"
+  },
+  {
+   "name": "big_moment",
+   "file": "04_big_moment_96x96.png",
+   "pose": "golden_thread"
+  }
+ ],
+ "note": "Manager frames: stand, work, cheer, big moment. Stand at the manager spot at the right end of the floor. The face is replaced later by one hand-drawn head; the stand frame is also the card picture. Big moment: her golden thread loop fills the frame edge to edge, and she stands 5 pixels left of the middle in that pose."
+}

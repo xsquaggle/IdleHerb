@@ -22,17 +22,18 @@
    ],
    "cls": "prop"
   },
-  "weaving_worker": {
-   "file": "../../actors/w2_floor03_weaving_mill/weaving_worker_35x65.png",
+  "worker1": {
+   "file": "../../actors/w2_floor03_worker1/01_idle_80x80.png",
    "size": [
-    35,
-    65
+    80,
+    80
    ],
    "origin_on_floor": [
-    72,
-    47
+    49,
+    36
    ],
-   "cls": "actor"
+   "cls": "actor",
+   "frames": "../../actors/w2_floor03_worker1/frames.json"
   },
   "canvas_floor_loom": {
    "file": "canvas_floor_loom_65x72.png",
@@ -46,17 +47,18 @@
    ],
    "cls": "prop"
   },
-  "canvas_carrying_worker": {
-   "file": "../../actors/w2_floor03_weaving_mill/canvas_carrying_worker_43x64.png",
+  "worker2": {
+   "file": "../../actors/w2_floor03_worker2/01_idle_80x80.png",
    "size": [
-    43,
-    64
+    80,
+    80
    ],
    "origin_on_floor": [
-    189,
-    48
+    170,
+    36
    ],
-   "cls": "actor"
+   "cls": "actor",
+   "frames": "../../actors/w2_floor03_worker2/frames.json"
   },
   "canvas_bolts_shuttles": {
    "file": "canvas_bolts_shuttles_49x45.png",
@@ -83,5 +85,5 @@
    "cls": "prop"
   }
  },
- "note": "Loomington. Drawn on a finer pixel than the game grid, so every item was brought to five sixths in the clean-up. The two workers are single standing frames until their Batch 4 sheets. Workers are drawn after the props."
+ "note": "Loomington. Drawn on a finer pixel than the game grid, so every item was brought to five sixths in the clean-up. The two workers are the Batch 4 flip-books (worker1 and worker2, 80x80, feet on the floor line); the layout shows their idle frame. Workers are drawn after the props."
 }

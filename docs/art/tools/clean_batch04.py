@@ -30,7 +30,8 @@ What came back and what this pass does about it:
 - Colour pass as in Batch 3: fold near-equal export colours (unify), snap to the master palette inside each
   person's ramps with the colour rules of Batches 2 and 3, hold the budget (24 for the person alone over the
   idle, blink, cheer and walk frames, 32 for every frame with its prop; managers and the Mayor 32), rebuild the
-  ink outline.
+  ink outline. New rules for this batch, each written where it is defined: OLIVE_CLOTH, DARK_OLIVE, SKY_SHIRT,
+  GREY_TEAL, PINK_DRESS, and the Mayor's COAT reaching to hue 295.
 - Olive Ledger's mint (manager pose 4) came back as one flat fan-shaped leaf. It is redrawn by hand after this pass
   as a bunch of mint (edit_olive_mint.py).
 """
@@ -182,8 +183,23 @@ SAGE_DRESS = (lambda L, C, h: 75 <= h < 135 and 0.04 < C < 0.12 and 0.4 < L < 0.
               {'sage-2', 'sage-3', 'sage-4', 'sage-5'})
 # Mayor Thyme, as in Batch 3: light tan skin snaps to skin and then moves one step darker; periwinkle coat; red sash
 MAYOR_SKIN = (lambda L, C, h: 35 <= h < 68 and 0.06 < C < 0.17 and 0.45 < L < 0.9, {'skin'})
-COAT = (lambda L, C, h: 255 <= h < 285 and C > 0.06 and L > 0.36, {'sky-2', 'sky-3', 'sky-4'})
+# Batch 4: his coat came back more lavender (hue 288), so the coat rule reaches to 295 to keep the Batch 3 blue
+COAT = (lambda L, C, h: 255 <= h < 295 and C > 0.06 and L > 0.36, {'sky-2', 'sky-3', 'sky-4'})
 RIBBON = (lambda L, C, h: (h < 32 or h >= 350) and C > 0.15, {'red'})
+# Batch 4: olive cloth (hue 98 to 106) counts as warm, so it went mustard-gold: the kiosk worker's green beret and
+# striped apron. Olive is green in the briefs, and the palette's greens are the leaf ramp
+OLIVE_CLOTH = (lambda L, C, h: 92 <= h < 135 and C > 0.04 and L < 0.7, {'leaf-1', 'leaf-2', 'leaf-3', 'leaf-4'})
+# Batch 4: the kiosk waiter's dark green waistcoat came back an almost grey dark olive (hue 81 to 91) and went to
+# stone and brown
+DARK_OLIVE = (lambda L, C, h: 75 <= h < 100 and C < 0.05 and L < 0.45, {'leaf-1', 'leaf-2', 'sage-1'})
+# Batch 4: the weaver's sky-blue shirt sat between sky and steel and came out speckled
+SKY_SHIRT = (lambda L, C, h: 245 <= h < 270 and C > 0.04 and L > 0.45, {'sky-3', 'sky-4', 'sky-5'})
+# Batch 4: grey-teal cloth (the papermaker's rubber apron, Kit Foldaway's neckerchief, hue 180 to 210) went blue.
+# Not together with TIN, which claims the same greys for steel
+GREY_TEAL = (lambda L, C, h: 160 <= h < 215 and C > 0.015 and 0.3 < L < 0.62, {'sage-2', 'teal-1', 'teal-2'})
+# Batch 4: the bistro cook's dusty pink dress (#c0635e, hue 24) went orange on clay
+PINK_DRESS = (lambda L, C, h: 15 <= h < 32 and 0.075 < C < 0.13 and 0.48 < L < 0.7,
+              {'blush', 'rose-1', 'rose-2', 'clay-2'})
 
 PEOPLE = {'skin', 'blush', 'ash', 'white', 'cream', 'gold', 'wood', 'clay', 'stone', 'steel'}
 
@@ -197,24 +213,24 @@ WORKERS = {
          {'teal', 'leaf', 'sage'}, {'teal'}, [BROWN_SKIN, YELLOW], 'seedling_tray_worker')]),
     'b04_02_workers_w2_floor02_kiosk': (2, 'w2_floor02_herb_kiosk', [
         ('w2_floor02_worker1', 'Corner Herb Kiosk, lead: the young woman in the green beret',
-         {'leaf', 'sage', 'red'}, {'red'}, None, 'mint_bundling_worker'),
+         {'leaf', 'sage', 'red'}, {'red', 'leaf'}, [OLIVE_CLOTH], 'mint_bundling_worker'),
         ('w2_floor02_worker2', 'Corner Herb Kiosk, second: the young man in the green waistcoat and bow tie',
-         {'leaf', 'sage', 'teal'}, {'leaf'}, [BROWN_SKIN], 'mint_serving_worker')]),
+         {'leaf', 'sage', 'teal'}, {'leaf'}, [BROWN_SKIN, DARK_OLIVE, OLIVE_CLOTH], 'mint_serving_worker')]),
     'b04_03_workers_w2_floor03_mill': (3, 'w2_floor03_weaving_mill', [
         ('w2_floor03_worker1', 'Canvas Weaving Mill, lead: the young woman at the loom in the red headscarf',
          {'red', 'rose-1'}, {'red'}, None, 'weaving_worker'),
         ('w2_floor03_worker2', 'Canvas Weaving Mill, second: the bald weaver carrying a bolt of canvas',
-         {'sky'}, {'sky'}, [BROWN_SKIN], 'canvas_carrying_worker')]),
+         {'sky'}, {'sky'}, [BROWN_SKIN, SKY_SHIRT], 'canvas_carrying_worker')]),
     'b04_04_workers_w2_floor04_paper': (4, 'w2_floor04_paper_workshop', [
         ('w2_floor04_worker1', 'Paper Workshop, lead: the young papermaker in glasses',
-         {'teal'}, {'teal'}, [YELLOW, TIN], 'papermaking_worker'),
+         {'teal', 'sage'}, {'teal', 'sage'}, [YELLOW, GREY_TEAL], 'papermaking_worker'),
         ('w2_floor04_worker2', 'Paper Workshop, second: the young woman with the kite',
          {'lavender', 'red'}, {'red', 'lavender'}, [PLUMCLOTH, DUSTYPLUM, YELLOW], 'kite_worker')]),
     'b04_05_workers_w2_floor05_bistro': (5, None, [
         ('w2_floor05_worker1', 'Spice Kitchen Bistro, lead: the young cook in the white cap (new)',
          {'red', 'leaf'}, {'red', 'leaf'}, None, None),
         ('w2_floor05_worker2', 'Spice Kitchen Bistro, second: the cook in the yellow headscarf (from v2 floor 08)',
-         {'leaf', 'sage', 'rose'}, {'leaf', 'rose'}, [YELLOW, OLIVE], None)]),
+         {'leaf', 'sage', 'rose'}, {'leaf', 'rose'}, [YELLOW, OLIVE, PINK_DRESS], None)]),
     'b04_06_workers_w2_floor06_atelier': (6, 'w2_floor06_atelier', [
         ('w2_floor06_worker1', "Tailor's Atelier, lead: the older tailor in the lavender waistcoat",
          {'lavender'}, {'lavender'}, [BROWN_SKIN, YELLOW, PLUMCLOTH, DUSTYPLUM], 'sewing_worker_machine'),
@@ -319,8 +335,8 @@ MANAGERS = {
     'Olive Ledger': (2, 'card.manager.olive_ledger', 'common', {'leaf', 'sage', 'lavender'}, {'leaf', 'lavender'},
                      [OLIVE]),
     'Tansy Treadle': (3, 'card.manager.tansy_treadle', 'uncommon', {'sky', 'red'}, {'red', 'sky'}, None),
-    'Kit Foldaway': (4, 'card.manager.kit_foldaway', 'uncommon', {'teal', 'sky'}, {'teal', 'sky'},
-                     [BROWN_SKIN, YELLOW]),
+    'Kit Foldaway': (4, 'card.manager.kit_foldaway', 'uncommon', {'teal', 'sky', 'sage'}, {'teal', 'sky'},
+                     [BROWN_SKIN, YELLOW, GREY_TEAL]),
     'Barley Biggs': (5, 'card.manager.barley_biggs', 'rare', {'leaf', 'red'}, {'leaf', 'red'}, [YELLOW]),
     'Hazel Thimble': (6, 'card.manager.hazel_thimble', 'epic', {'red'}, {'red'}, None),
     'Bjorn Barrow': (7, 'card.manager.bjorn_barrow', 'legendary', {'red', 'leaf'}, {'red'}, [YELLOW, TIN]),

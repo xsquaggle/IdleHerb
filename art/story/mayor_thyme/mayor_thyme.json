@@ -25,5 +25,32 @@
    "file": "04_ribbon_cutting_96x104.png"
   }
  ],
- "note": "Built like a manager, but his top hat needs a taller frame: 96x104 with the feet on y 100. Body about 76 tall, 94 to 98 with the hat. Skin moved one step darker in the clean-up, as the brief asked for warm brown skin. The face is replaced later by one hand-drawn head."
+ "note": "Built like a manager, but his top hat needs a taller frame: 96x104 with the feet on y 100. Body about 76 tall, 94 to 98 with the hat. Skin moved one step darker in the clean-up, as the brief asked for warm brown skin. The face is replaced later by one hand-drawn head.",
+ "crowning": {
+  "frame": [
+   96,
+   128
+  ],
+  "baseline_y": 124,
+  "source": "b04_13_mayor_thyme_crowning.png",
+  "frames": [
+   {
+    "name": "present_crown_on_cushion",
+    "file": "05_present_crown_on_cushion_96x128.png"
+   },
+   {
+    "name": "crown_head",
+    "file": "06_crown_head_96x128.png"
+   },
+   {
+    "name": "raise_crown_overhead",
+    "file": "07_raise_crown_overhead_96x128.png"
+   },
+   {
+    "name": "clap_with_cushion",
+    "file": "08_clap_with_cushion_96x128.png"
+   }
+  ],
+  "note": "The crowning at the Harvest Festival, when a world earns its tenth Mastery star and its Head becomes Godly. A taller frame than his first four poses (96x128, feet on y 124) because he raises the crown over his head. Skin moved one step darker, as in Batch 3."
+ }
 }
